@@ -1,0 +1,7 @@
+pillow==13.0.0
+numpy==2.6.0
+scipy==1.18.1
+opencv-python==5.1.0.95
+onnxruntime==1.32.0
+rapidocr-onnxruntime==1.4.4
+windows-capture==2.0.1 ; sys_platform == "win32"

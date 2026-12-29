@@ -1,0 +1,38 @@
+{
+  "enabled": true,
+  "window_s": 24,
+  "iterations": 64,
+  "timeout_s": 2.8,
+  "cycles": true,
+  "cycle_iterations": 16,
+  "cycle_window_s": 60,
+  "compare_teams": true,
+  "target_level": 100,
+  "resist": 0.1,
+  "reference": {
+    "level": 80,
+    "max_level": 90,
+    "talent": [
+      6,
+      8,
+      8
+    ],
+    "weapons": {
+      "WEAPON_CATALYST": "favoniuscodex",
+      "WEAPON_CLAYMORE": "favoniusgreatsword",
+      "WEAPON_POLE": "favoniuslance",
+      "WEAPON_SWORD_ONE_HAND": "favoniussword",
+      "WEAPON_BOW": "favoniuswarbow"
+    },
+    "weapon_level": 80,
+    "weapon_max": 90,
+    "stats": {
+      "atk": 311,
+      "hp": 4780,
+      "er": 0.5,
+      "cr": 0.3,
+      "cd": 0.5,
+      "atk%": 0.35
+    }
+  }
+}

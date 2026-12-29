@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "season_id": "synthetic-demo",
+  "season_revision": "1",
+  "demo": true,
+  "sources": [],
+  "stages": [
+    {
+      "reference": "fixture-a",
+      "act": "1",
+      "features": {
+        "enemies": ["纸偶巡卫"],
+        "objective": ["守护纸灯"],
+        "arena": ["水镜回廊"],
+        "text": ["演练：镜面回声"]
+      }
+    },
+    {
+      "reference": "fixture-b",
+      "act": "1",
+      "features": {
+        "enemies": ["纸偶巡卫"],
+        "objective": ["守护纸灯"],
+        "arena": ["木纹庭院"],
+        "text": ["演练：松木回声"]
+      }
+    },
+    {
+      "reference": "fixture-c",
+      "act": "2",
+      "features": {
+        "enemies": ["纸偶巡卫"],
+        "objective": ["守护纸灯"],
+        "arena": ["水镜回廊"]
+      }
+    }
+  ]
+}

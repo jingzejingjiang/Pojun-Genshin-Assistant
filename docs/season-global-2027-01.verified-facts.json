@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "season_id": "global-2027-01",
+  "region": "global",
+  "revision": "official-7.3-facts-1",
+  "record_status": "partial_reference_not_runtime_rules",
+  "starts_on": "2027-01-01",
+  "game_version": "7.3",
+  "sources": [
+    "https://genshin.hoyoverse.com/en/news/detail/168359"
+  ],
+  "verified_facts": {
+    "required_elements": [
+      "electro",
+      "cryo",
+      "anemo"
+    ],
+    "opening_characters": [
+      "Yae Miko",
+      "Beidou",
+      "Sandrone",
+      "Charlotte",
+      "Yumemizuki Mizuki",
+      "Jahoda"
+    ],
+    "special_guest_stars": [
+      "Nicole",
+      "Durin",
+      "Xilonen",
+      "Aino"
+    ]
+  },
+  "unverified_for_runtime": [
+    "regional_start_time",
+    "stage_nodes",
+    "boons",
+    "enemies",
+    "vigor_and_difficulty_constraints"
+  ]
+}

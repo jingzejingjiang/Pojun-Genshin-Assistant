@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "season_id": "global-2026-12",
+  "region": "global",
+  "revision": "official-7.2-facts-1",
+  "record_status": "partial_reference_not_runtime_rules",
+  "starts_on": "2026-12-01",
+  "game_version": "7.2",
+  "sources": ["https://genshin.hoyoverse.com/en/news/detail/167187"],
+  "verified_facts": {
+    "required_elements": ["pyro", "hydro", "geo"],
+    "opening_characters": ["Arlecchino", "Bennett", "Furina", "Xingqiu", "Navia", "Illuga"],
+    "special_guest_stars": ["Chasca", "Varesa", "Kinich", "Iansan"]
+  },
+  "unverified_for_runtime": ["regional_start_time", "stage_nodes", "boons", "enemies", "vigor_and_difficulty_constraints"]
+}

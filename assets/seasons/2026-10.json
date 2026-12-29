@@ -1,0 +1,15 @@
+{
+  "season_id": "2026-10",
+  "season_number": 30,
+  "version": "live",
+  "display_name": "第30期 · 2026-10 (Hydro/Anemo/Cryo)",
+  "elements": [
+    "Hydro",
+    "Anemo",
+    "Cryo"
+  ],
+  "updated_at": "2026-12-21T10:43:58Z",
+  "source": "https://raw.githubusercontent.com/SnapHutaoRemasteringProject/Snap.Metadata/main/Genshin/CHS/RoleCombatSchedule.json",
+  "stages": [],
+  "blessings": []
+}

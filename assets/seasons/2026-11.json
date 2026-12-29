@@ -1,0 +1,15 @@
+{
+  "season_id": "2026-11",
+  "season_number": 31,
+  "version": "live",
+  "display_name": "第31期 · 2026-11 (Hydro/Electro/Geo)",
+  "elements": [
+    "Hydro",
+    "Electro",
+    "Geo"
+  ],
+  "updated_at": "2026-12-21T10:43:58Z",
+  "source": "https://raw.githubusercontent.com/SnapHutaoRemasteringProject/Snap.Metadata/main/Genshin/CHS/RoleCombatSchedule.json",
+  "stages": [],
+  "blessings": []
+}

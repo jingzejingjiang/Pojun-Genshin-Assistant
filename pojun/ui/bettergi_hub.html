@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>破军 · 原神配队与自动战斗助手</title>
+<link rel="icon" href="/favicon.ico" />
+<style>
+/* =====================================================================
+   BetterGI (WPF-UI / WinUI 3 Fluent Design Dark Theme) Replica
+   Reference: babalae/better-genshin-impact · Wpf.Ui 4.x Dark Mica tokens
+   ===================================================================== */
+:root {
+  /* WinUI 3 Dark Mica surfaces */
+  --bg-base: #202020;
+  --bg-mica-top: #24262b;
+  --bg-sidebar: rgba(28, 28, 28, 0.72);
+  --bg-card: rgba(255, 255, 255, 0.0512);
+  --bg-card-hover: rgba(255, 255, 255, 0.075);
+  --bg-card-pressed: rgba(255, 255, 255, 0.04);
+  --bg-subcard: rgba(255, 255, 255, 0.032);
+  --bg-input: rgba(255, 255, 255, 0.0605);
+  --bg-input-focus: #1f1f1f;
+  --bg-footer: rgba(24, 24, 24, 0.88);
+
+  /* Borders / Hairlines */
+  --stroke-card: rgba(255, 255, 255, 0.075);
+  --stroke-divider: rgba(255, 255, 255, 0.068);
+  --stroke-control: rgba(255, 255, 255, 0.14);
+  --stroke-control-bottom: rgba(255, 255, 255, 0.09);
+
+  /* Typography */
+  --text-primary: rgba(255, 255, 255, 0.96);
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-tertiary: rgba(255, 255, 255, 0.50);
+
+  /* Fluent Accent & Semantic */
+  --accent: #60CDFF;
+  --accent-hover: #70D3FF;
+  --accent-pressed: #4BB8EA;
+  --accent-text-on: #001018;
+  --gold: #C8A96A;
+
+  --ok-bg: rgba(108, 203, 95, 0.12);
+  --ok-fg: #6CCB5F;
+  --ok-bd: rgba(108, 203, 95, 0.28);
+
+  --warn-bg: rgba(252, 225, 0, 0.10);
+  --warn-fg: #FCE100;
+  --warn-bd: rgba(252, 225, 0, 0.26);
+
+  --err-bg: rgba(255, 153, 164, 0.12);
+  --err-fg: #FF99A4;
+  --err-bd: rgba(255, 153, 164, 0.28);
+
+  --info-bg: rgba(96, 205, 255, 0.11);
+  --info-fg: #60CDFF;
+  --info-bd: rgba(96, 205, 255, 0.26);
+
+  --nav-w: 224px;
+  --nav-w-collapsed: 52px;
+  --radius-card: 8px;
+  --radius-ctrl: 4px;
+  --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --mono: "Cascadia Code", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text-primary);
+  background:
+    radial-gradient(1100px 520px at 8% -10%, rgba(96, 205, 255, 0.08), transparent 60%),
+    radial-gradient(900px 480px at 92% 0%, rgba(200, 169, 106, 0.05), transparent 55%),
+    linear-gradient(180deg, var(--bg-mica-top) 0%, var(--bg-base) 260px);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* Main workspace split */
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* ==================== NavigationView Left Rail ==================== */
+.nav {
+  width: var(--nav-w);
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--stroke-divider);
+  display: flex;
+  flex-direction: column;
+  padding: 8px 6px 10px;
+  transition: width 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+.nav.collapsed { width: var(--nav-w-collapsed); }
+
+.nav-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 4px;
+  margin-bottom: 6px;
+}
+.nav-toggle {
+  width: 36px; height: 32px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-ctrl);
+  background: transparent;
+  color: var(--text-primary);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: background 120ms;
+}
+.nav-toggle:hover { background: rgba(255,255,255,0.06); }
+.nav-brand {
+  white-space: nowrap;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.nav-brand .name { font-size: 13px; font-weight: 600; letter-spacing: 0.2px; }
+.nav-brand .ver  { font-size: 11px; color: var(--text-tertiary); }
+.nav.collapsed .nav-brand,
+.nav.collapsed .nav-label,
+.nav.collapsed .nav-sep-label { opacity: 0; pointer-events: none; }
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: background 110ms, color 110ms;
+}
+.nav-item:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--text-primary);
+}
+.nav-item.active {
+  background: rgba(255,255,255,0.068);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.nav-icon {
+  width: 18px; height: 18px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  color: currentColor;
+}
+.nav-item.active .nav-icon { color: var(--accent); }
+.nav-footer-divider {
+  height: 1px;
+  background: var(--stroke-divider);
+  margin: 6px 8px;
+}
+
+/* ==================== Main Content Canvas ==================== */
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 20px 28px 24px;
+}
+.content::-webkit-scrollbar { width: 8px; }
+.content::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.16);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.content::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.28); background-clip: padding-box; }
+
+.page { display: none; max-width: 980px; }
+.page.active { display: block; animation: pageIn 160ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-header { margin-bottom: 16px; }
+.page-title { font-size: 26px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.25; }
+.page-sub { font-size: 12.5px; color: var(--text-tertiary); margin-top: 3px; }
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 18px 2px 8px;
+}
+
+/* ==================== WinUI 3 CardControl / CardExpander ==================== */
+.card-stack { display: flex; flex-direction: column; gap: 4px; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--stroke-card);
+  border-radius: var(--radius-card);
+  transition: background 110ms;
+}
+.card-row {
+  min-height: 64px;
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.card-row.clickable { cursor: pointer; }
+.card-row.clickable:hover { background: var(--bg-card-hover); border-radius: var(--radius-card); }
+.card-icon {
+  width: 24px; height: 24px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+.card-icon.accent { color: var(--accent); }
+.card-icon.gold   { color: var(--gold); }
+.card-meta { flex: 1; min-width: 0; }
+.card-title { font-size: 13.5px; font-weight: 500; color: var(--text-primary); line-height: 1.35; }
+.card-desc  { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; line-height: 1.4; }
+.card-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.account-sync .card-row { gap: 10px; }
+.account-sync .card-meta { min-width: min(166px, 100%); }
+.account-sync #btnSyncLocal { margin-left: auto; }
+.account-sync .card-row + .card-row { border-top: 1px solid var(--stroke-divider); }
+.account-sync .card-desc { overflow-wrap: anywhere; }
+.account-sync .sync-counts { display: flex; flex-wrap: wrap; gap: 4px 13px; align-items: baseline; }
+.account-sync .sync-counts span { color: var(--text-tertiary); font-size: 12px; white-space: nowrap; }
+.account-sync strong { color: var(--text-primary); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.account-sync #syncObserved { color: var(--accent); }
+.account-sync #syncMessage { color: var(--text-secondary); }
+.account-sync #syncMessage.warn { color: var(--gold); }
+.inventory-card .card-meta { min-width: min(240px, 100%); }
+.inventory-card .card-row + .card-row { border-top: 1px solid var(--stroke-divider); }
+.inventory-card .scan-warning { color: var(--gold); }
+#inventoryStatus { color: var(--accent); overflow-wrap: anywhere; }
+#inventoryStatus.warn { color: #ffb3ab; }
+
+/* CardExpander */
+.expander-body {
+  display: none;
+  border-top: 1px solid var(--stroke-divider);
+  background: var(--bg-subcard);
+  border-bottom-left-radius: var(--radius-card);
+  border-bottom-right-radius: var(--radius-card);
+}
+.expander.open .expander-body { display: block; }
+.expander-chevron {
+  width: 20px; height: 20px;
+  display: grid; place-items: center;
+  color: var(--text-secondary);
+  transition: transform 160ms;
+}
+.expander.open .expander-chevron { transform: rotate(180deg); }
+.sub-row {
+  min-height: 52px;
+  padding: 10px 18px 10px 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--stroke-divider);
+}
+.sub-row:first-child { border-top: none; }
+
+/* Telemetry Grid (Home) */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.tile {
+  background: var(--bg-card);
+  border: 1px solid var(--stroke-card);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+}
+.tile-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 6px;
+}
+.tile-label { font-size: 12px; color: var(--text-tertiary); }
+.tile-val { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.tile-sub { font-size: 11.5px; color: var(--text-tertiary); margin-top: 3px; }
+
+/* ==================== InfoBar ==================== */
+.infobar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--info-bd);
+  background: var(--info-bg);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.infobar.ok   { background: var(--ok-bg);   border-color: var(--ok-bd); }
+.infobar.warn { background: var(--warn-bg); border-color: var(--warn-bd); }
+.infobar.err  { background: var(--err-bg);  border-color: var(--err-bd); }
+.infobar-dot  { margin-top: 2px; flex-shrink: 0; }
+.infobar.ok .infobar-dot   { color: var(--ok-fg); }
+.infobar.warn .infobar-dot { color: var(--warn-fg); }
+.infobar.err .infobar-dot  { color: var(--err-fg); }
+.infobar.info .infobar-dot { color: var(--info-fg); }
+
+/* ==================== Badges / Pills ==================== */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+.badge.ok   { background: var(--ok-bg);   color: var(--ok-fg);   border-color: var(--ok-bd); }
+.badge.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+.badge.err  { background: var(--err-bg);  color: var(--err-fg);  border-color: var(--err-bd); }
+.badge.info { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
+.badge.neutral { background: rgba(255,255,255,0.06); color: var(--text-secondary); border-color: var(--stroke-card); }
+.badge.gold { background: rgba(200,169,106,0.14); color: #E5C88B; border-color: rgba(200,169,106,0.32); }
+
+/* ==================== Controls: Buttons, Inputs, ToggleSwitch ==================== */
+.btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--stroke-control);
+  border-bottom-color: var(--stroke-control-bottom);
+  background: rgba(255,255,255,0.06);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: background 110ms, border-color 110ms, transform 60ms;
+  white-space: nowrap;
+}
+.btn:hover { background: rgba(255,255,255,0.095); }
+.btn:active { transform: scale(0.985); background: rgba(255,255,255,0.04); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text-on);
+  font-weight: 600;
+}
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.primary:active { background: var(--accent-pressed); }
+.btn.danger {
+  background: rgba(255, 107, 117, 0.16);
+  border-color: rgba(255, 107, 117, 0.35);
+  color: #FFA6AC;
+}
+.btn.danger:hover { background: rgba(255, 107, 117, 0.24); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.input, .select {
+  height: 32px;
+  min-width: 0;
+  width: 240px;
+  max-width: 100%;
+  padding: 0 10px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid var(--stroke-control);
+  border-bottom-color: rgba(255,255,255,0.32);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 12.5px;
+  outline: none;
+  user-select: text;
+}
+.input:focus, .select:focus {
+  background: var(--bg-input-focus);
+  border-bottom: 2px solid var(--accent);
+}
+.select option { background: #2b2b2b; color: #fff; }
+
+/* Fluent ToggleSwitch */
+.switch {
+  position: relative;
+  width: 40px; height: 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.54);
+  background: transparent;
+  cursor: pointer;
+  transition: background 140ms, border-color 140ms;
+  flex-shrink: 0;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.82);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background 140ms;
+}
+.switch.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.switch.on::after {
+  transform: translateX(20px);
+  background: #001018;
+}
+.switch:disabled { opacity: .5; cursor: default; }
+.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ==================== Tables & Console ==================== */
+.table-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--stroke-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-top: 8px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left;
+  padding: 9px 14px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--stroke-divider);
+  background: rgba(255,255,255,0.02);
+}
+td {
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text-primary);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.028); }
+
+.pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+.console {
+  background: #141414;
+  border: 1px solid var(--stroke-card);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #D4D4D4;
+  height: 330px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+.log-err  { color: #FF8E99; }
+.log-warn { color: #FCE100; }
+.log-ok   { color: #7EE06F; }
+.log-tag  { color: #60CDFF; }
+
+/* ==================== Bottom Status Bar (BetterGI style) ==================== */
+.statusbar {
+  height: 28px;
+  flex-shrink: 0;
+  background: var(--bg-footer);
+  border-top: 1px solid var(--stroke-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+.sb-group { display: flex; align-items: center; gap: 14px; }
+.sb-item { display: inline-flex; align-items: center; gap: 5px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-tertiary); }
+.dot.ok { background: var(--ok-fg); box-shadow: 0 0 6px rgba(108,203,95,0.5); }
+.dot.warn { background: var(--warn-fg); }
+.dot.run { background: var(--accent); box-shadow: 0 0 8px rgba(96,205,255,0.65); }
+
+/* ==================== Snackbar ==================== */
+.snackbar-wrap {
+  position: fixed;
+  right: 20px;
+  bottom: 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  pointer-events: none;
+}
+.snackbar {
+  min-width: 240px;
+  max-width: 380px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #2C2C2C;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  display: flex; align-items: center; gap: 8px;
+  animation: snackIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes snackIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== Scoped Roster Import & Irminsul Card (.tv-ri-*) ==================== */
+.tv-ri-card {
+  --ri-bg: #0D1522;
+  --ri-surface: #121D2E;
+  --ri-surface-hover: #18273D;
+  --ri-border: #2E4A6B;
+  --ri-border-soft: rgba(46, 74, 107, 0.55);
+  --ri-text: #EAF1FA;
+  --ri-sub: #8FA6C4;
+  --ri-accent: #60CDFF;
+  --ri-accent-soft: rgba(96, 205, 255, 0.14);
+  --ri-ok: #4CD495;
+  --ri-ok-soft: rgba(76, 212, 149, 0.14);
+  --ri-warn: #F5B84B;
+  --ri-warn-soft: rgba(245, 184, 75, 0.14);
+  --ri-err: #F87171;
+  --ri-err-soft: rgba(248, 113, 113, 0.14);
+  background: var(--ri-bg);
+  border: 1px solid var(--ri-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--ri-text);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.tv-ri-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.tv-ri-row-divider {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ri-border-soft);
+}
+.tv-ri-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  background: var(--ri-surface);
+  border: 1px solid var(--ri-border-soft);
+  border-radius: 999px;
+  padding: 5px 11px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tv-ri-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: var(--ri-warn);
+  box-shadow: 0 0 0 3px var(--ri-warn-soft);
+}
+.tv-ri-dot.ok { background: var(--ri-ok); box-shadow: 0 0 0 3px var(--ri-ok-soft); }
+.tv-ri-dot.accent { background: var(--ri-accent); box-shadow: 0 0 0 3px var(--ri-accent-soft); }
+.tv-ri-dot.err { background: var(--ri-err); box-shadow: 0 0 0 3px var(--ri-err-soft); }
+.tv-ri-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tv-ri-btn {
+  appearance: none;
+  border: 1px solid var(--ri-border);
+  background: var(--ri-surface);
+  color: var(--ri-text);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.tv-ri-btn:hover { background: var(--ri-surface-hover); border-color: var(--ri-accent); }
+.tv-ri-btn-accent { background: var(--ri-accent-soft); border-color: var(--ri-accent); color: var(--ri-accent); }
+.tv-ri-btn-ok { background: var(--ri-ok-soft); border-color: var(--ri-ok); color: var(--ri-ok); }
+.tv-ri-meta { font-size: 11.5px; color: var(--ri-sub); min-width: 0; word-break: break-word; }
+.tv-ri-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ri-border-soft);
+  min-width: 0;
+}
+.tv-ri-drawer.open { display: flex; }
+.tv-ri-quick-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.tv-ri-quick-bar .input { flex: 1 1 150px; min-width: 120px; }
+.tv-ri-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.tv-ri-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  background: var(--ri-surface);
+  border: 1px solid var(--ri-border-soft);
+  border-radius: 999px;
+  padding: 3px 9px;
+  min-width: 0;
+}
+.tv-ri-chip button { background: none; border: none; color: var(--ri-err); cursor: pointer; padding: 0 2px; font-size: 12px; }
+@media (max-width: 820px) {
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+}
+@media (max-width: 600px) {
+  .grid-3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="workspace">
+    <!-- Left NavigationView -->
+    <aside class="nav" id="sidebar">
+      <div class="nav-top">
+        <button class="nav-toggle" id="btnNavToggle" title="折叠/展开导航栏"></button>
+        <div class="nav-brand">
+          <span class="name">破军 · Pojun</span>
+          <span class="ver" id="brandVer">v0.6.0 · 原神战术助手</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="home">
+          <span class="nav-icon" data-icon="home"></span>
+          <span class="nav-label">首页</span>
+        </button>
+        <button class="nav-item" data-page="accounts">
+          <span class="nav-icon" data-icon="people"></span>
+          <span class="nav-label">账号与角色</span>
+        </button>
+        <button class="nav-item" data-page="gateway">
+          <span class="nav-icon" data-icon="brain"></span>
+          <span class="nav-label">大脑与网关</span>
+        </button>
+        <button class="nav-item" data-page="season">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span class="nav-label">赛季数据</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon" data-icon="sliders"></span>
+          <span class="nav-label">浮窗设置</span>
+        </button>
+
+        <div class="nav-footer-divider"></div>
+
+        <button class="nav-item" data-page="logs">
+          <span class="nav-icon" data-icon="terminal"></span>
+          <span class="nav-label">自检与日志</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- ==================== PAGE: HOME ==================== -->
+      <section class="page active" id="page-home">
+        <div class="page-header">
+          <h1 class="page-title">首页</h1>
+          <p class="page-sub">原神配队与自动战斗助手 · 幻想真境剧诗与日常遇敌</p>
+        </div>
+
+        <div id="homeInfoBarContainer"></div>
+
+        <div class="card-stack">
+          <div class="card">
+            <div class="card-row">
+              <div class="card-icon accent" data-icon="play"></div>
+              <div class="card-meta">
+                <div class="card-title" id="heroTitle">金色浮窗 · 待机中</div>
+                <div class="card-desc">本机识别角色头像和画面文字，在线大模型根据文字数据推荐配队与选卡。</div>
+              </div>
+              <div class="card-actions">
+                <button class="btn" id="btnRecognizeNow">重新读取文字</button>
+                <button class="btn primary" id="btnToggleOverlay">启动浮窗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="tile">
+            <div class="tile-top">
+              <span class="tile-label">原神窗口</span>
+              <span class="badge neutral" id="tileGenshinBadge">检测中</span>
+            </div>
+            <div class="tile-val" id="tileGenshinVal">--</div>
+            <div class="tile-sub" id="tileGenshinSub">自动检测 YuanShen.exe / GenshinImpact.exe 窗口句柄，无需手动填写安装目录；仅外部只读抓帧，不修改游戏文件</div>
+          </div>
+          <div class="tile">
+            <div class="tile-top">
+              <span class="tile-label">OCR 识别引擎</span>
+              <span class="badge neutral" id="tileOcrBadge">检测中</span>
+            </div>
+            <div class="tile-val" id="tileOcrVal">--</div>
+            <div class="tile-sub" id="tileOcrSub">RapidOCR / ONNX Runtime</div>
+          </div>
+          <div class="tile">
+            <div class="tile-top">
+              <span class="tile-label">大脑网关</span>
+              <span class="badge neutral" id="tileGwBadge">检测中</span>
+            </div>
+            <div class="tile-val" id="tileGwVal">--</div>
+            <div class="tile-sub" id="tileGwSub">--</div>
+          </div>
+        </div>
+
+        <div class="section-label">运行与热键设置</div>
+        <div class="card-stack">
+          <div class="card expander open" id="expQuick">
+            <div class="card-row clickable" data-toggle-exp="expQuick">
+              <div class="card-icon" data-icon="sliders"></div>
+              <div class="card-meta">
+                <div class="card-title">快速启动与合规选项</div>
+                <div class="card-desc">F8 开关自动战斗，暂停或失焦时松键，确认战斗后自动恢复。使用自动输入有账号风险。</div>
+              </div>
+              <div class="card-actions">
+                <span class="badge info">前台操作</span>
+                <span class="expander-chevron" data-icon="chevron"></span>
+              </div>
+            </div>
+            <div class="expander-body">
+              <div class="sub-row">
+                <div class="card-meta">
+                  <div class="card-title">右侧出招顺序浮窗</div>
+                  <div class="card-desc">可在战斗时单独显示后续动作和按键，默认关闭。</div>
+                </div>
+                <button class="btn" id="openOverlaySettings">浮窗设置</button>
+              </div>
+              <div class="sub-row">
+                <div class="card-meta">
+                  <div class="card-title">全局热键</div>
+                  <div class="card-desc"><b>F8</b> 开关本场自动切人、技能与攻击，<b>F9</b> 读图并发送一张遮挡 UID 的截图，<b>F10 / F11</b> 调整幕次</div>
+                </div>
+                <span class="badge neutral">Esc 急停</span>
+              </div>
+              <div class="sub-row">
+                <div class="card-meta">
+                  <div class="card-title">零记忆读取 / 零注入</div>
+                  <div class="card-desc">仅通过外部截屏 + BetterGI 1080p 坐标基准工作，不修改任何游戏文件与进程</div>
+                </div>
+                <button class="btn" id="btnQuickSelfCheck">执行合成画面自检</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-header">
+          <h1 class="page-title">浮窗设置</h1>
+          <p class="page-sub">设置保存在本机，切换后立即生效。</p>
+        </div>
+        <div class="section-label">战斗提示</div>
+        <div class="card-stack">
+          <div class="card">
+            <div class="card-row">
+              <div class="card-icon" data-icon="sliders"></div>
+              <div class="card-meta">
+                <div class="card-title" id="rotationPanelTitle">右侧出招顺序浮窗</div>
+                <div class="card-desc" id="rotationPanelDesc">仅在战斗中显示接下来的角色、按键和动作时长。默认关闭，不影响主浮窗或自动战斗。</div>
+              </div>
+              <div class="card-actions">
+                <span class="badge neutral" id="rotationPanelState" aria-live="polite">读取中</span>
+                <button type="button" class="switch" id="rotationPanelSwitch" role="switch" data-setting="show_rotation_panel"
+                        aria-checked="false" aria-labelledby="rotationPanelTitle"
+                        aria-describedby="rotationPanelDesc" disabled></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-label">推荐方式</div>
+        <div class="card-stack">
+          <div class="card">
+            <div class="card-row">
+              <div class="card-icon" data-icon="brain"></div>
+              <div class="card-meta">
+                <div class="card-title" id="autoPartyTitle">自动选满四人</div>
+                <div class="card-desc" id="autoPartyDesc">剧诗配队页收到在线推荐后自动补齐空位，保留手选角色。每场只填一次，按 F7 停止或重试。开战仍需手动确认或按 F8。</div>
+              </div>
+              <div class="card-actions">
+                <span class="badge neutral" aria-live="polite">读取中</span>
+                <button type="button" class="switch" role="switch" data-setting="auto_select_party"
+                        aria-checked="false" aria-labelledby="autoPartyTitle" aria-describedby="autoPartyDesc" disabled></button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-row">
+              <div class="card-icon" data-icon="brain"></div>
+              <div class="card-meta">
+                <div class="card-title" id="offlineRulesTitle">离线规则</div>
+                <div class="card-desc" id="offlineRulesDesc">在线推荐失败时，用本地规则辅助选择事件或伙伴，仅供参考。默认关闭。</div>
+              </div>
+              <div class="card-actions">
+                <span class="badge neutral" id="offlineRulesState" aria-live="polite">读取中</span>
+                <button type="button" class="switch" id="offlineRulesSwitch" role="switch" data-setting="offline_rules"
+                        aria-checked="false" aria-labelledby="offlineRulesTitle"
+                        aria-describedby="offlineRulesDesc" disabled></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="page-sub" id="rotationPanelNotice" role="status"></p>
+      </section>
+
+      <!-- ==================== PAGE: ACCOUNTS ==================== -->
+      <section class="page" id="page-accounts">
+        <div class="page-header">
+          <h1 class="page-title">账号与角色</h1>
+          <p class="page-sub">助手通过游戏画面核对 UID，只自动导入能匹配该 UID 的本地 GOOD 文件。也可直接从公开展示柜生成 GOOD。</p>
+        </div>
+
+        <div class="card-stack">
+          <section class="card account-sync" aria-label="自动导入与本局剧诗" aria-live="polite">
+            <div class="card-row">
+              <div class="card-icon accent" data-icon="folder"></div>
+              <div class="card-meta">
+                <div class="card-title">从游戏账号导出并导入 GOOD</div>
+                <div class="card-desc">向 Enka.Network 发送游戏 UID，只读取公开展示角色和已穿戴装备。自动保存文件并回读，不操作背包。</div>
+                <div class="card-desc" style="overflow-wrap:anywhere;user-select:text" id="showcaseResult">未执行导出</div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn primary" id="tv-ri-enka-sync" disabled>导出并导入</button>
+                <label><input type="checkbox" id="autoShowcase" disabled /> 登录时自动执行</label>
+              </div>
+            </div>
+            <div class="card-row">
+              <div class="card-icon gold" data-icon="folder"></div>
+              <div class="card-meta">
+                <div class="card-title">本地 GOOD 自动导入</div>
+                <div class="card-desc" id="syncMessage">正在读取导入状态…</div>
+              </div>
+              <div class="sync-counts" aria-label="GOOD 数据量">
+                <span>角色 <strong id="syncCharacters">—</strong></span>
+                <span>武器 <strong id="syncWeapons">—</strong></span>
+                <span>圣遗物 <strong id="syncArtifacts">—</strong></span>
+              </div>
+              <button type="button" class="btn" id="btnSyncLocal" title="重新核对游戏 UID 和本地 GOOD 文件">重新核对</button>
+            </div>
+            <div class="card-row">
+              <div class="card-icon accent" data-icon="star"></div>
+              <div class="card-meta">
+                <div class="card-title">本局剧诗</div>
+                <div class="card-desc">没有导出 GOOD 也能从已打开的剧诗页面读取角色和等级。这里的人数不计入账号拥有数量。</div>
+              </div>
+              <div class="sync-counts"><span>已读 <strong id="syncObserved">—</strong> 人</span></div>
+              <button class="btn" type="button" id="btnExportSeen">导出已见角色</button>
+            </div>
+            <div class="card-desc" id="seenExportResult" role="status">只导出剧诗里看见的角色和等级，可能包含试用或助演，不计入个人 GOOD。</div>
+          </section>
+
+          <section class="card inventory-card" aria-labelledby="inventoryTitle">
+            <div class="card-row">
+              <div class="card-icon accent" data-icon="folder"></div>
+              <div class="card-meta">
+                <h2 class="card-title" id="inventoryTitle">游戏内背包识别</h2>
+                <div class="card-desc" id="inventorySetup">以管理员身份运行控制中心，在安全的大世界停下，使用简体中文、16:9，并清空背包筛选。手动扫描请先关闭浮窗。自动扫描可保留浮窗，关闭 F8 自动战斗并保持游戏在前台，倒计时 5 秒内按 Esc 取消。扫描工具支持角色、武器和圣遗物，武器从三星起，圣遗物从四星起。</div>
+                <div class="card-desc scan-warning" id="inventoryWarning">扫描会操作鼠标。扫描时请勿操作，单击鼠标右键可中断。自动扫描期间切出游戏会停止。</div>
+                <div class="card-desc" id="inventoryStatus" role="status">正在读取扫描状态…</div>
+              </div>
+              <button type="button" class="btn primary" id="btnScanInventory" disabled
+                      aria-describedby="inventorySetup inventoryWarning inventoryStatus">OCR 扫描背包</button>
+            </div>
+            <div class="card-row">
+              <div class="card-icon" data-icon="sliders"></div>
+              <div class="card-meta">
+                <div class="card-title" id="inventoryAutoTitle">登录时缺装备自动扫描</div>
+                <div class="card-desc" id="inventoryAutoDesc">默认关闭。70 级及以上角色缺少武器或五个圣遗物部位时补扫。两种自动扫描方式只能选一种，关闭此项仍会自动导入本地 GOOD。</div>
+              </div>
+              <div class="card-actions">
+                <span id="inventoryAutoState" class="badge neutral">读取中</span>
+                <button type="button" id="inventoryAutoSwitch" class="switch" role="switch" disabled
+                        aria-checked="false" aria-labelledby="inventoryAutoTitle"
+                        aria-describedby="inventoryAutoDesc inventoryWarning"></button>
+              </div>
+            </div>
+            <div class="card-row">
+              <div class="card-icon" data-icon="sliders"></div>
+              <div class="card-meta">
+                <div class="card-title" id="inventoryRefreshTitle">每次启动游戏都更新装备</div>
+                <div class="card-desc" id="inventoryRefreshDesc">默认关闭。即使已有装备，登录后也会自动操作鼠标扫描一次。请保持控制中心开启。已登录可点「重新核对」。</div>
+                <div class="card-desc" id="inventoryCoverage"></div>
+              </div>
+              <div class="card-actions">
+                <span id="inventoryRefreshState" class="badge neutral">读取中</span>
+                <button type="button" id="inventoryRefreshSwitch" class="switch" role="switch" disabled
+                        aria-checked="false" aria-labelledby="inventoryRefreshTitle"
+                        aria-describedby="inventoryRefreshDesc inventoryWarning"></button>
+              </div>
+            </div>
+          </section>
+
+          <div class="card">
+            <div class="card-row" style="width:100%;flex-wrap:nowrap;align-items:center;gap:12px;">
+              <div class="card-icon" data-icon="people"></div>
+              <div class="card-meta" style="width:100%;min-width:0;flex:1 1 auto;">
+                <div class="card-title">当前激活账号</div>
+                <div class="card-desc" id="accActiveDesc">尚未导入账号数据</div>
+              </div>
+            </div>
+            <div style="display:flex;width:100%;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px 12px 54px;border-top:1px solid rgba(255,255,255,0.06);">
+              <input class="input" id="inpManualUid" placeholder="输入 9 位 UID（如 100000001）" style="flex:0 1 190px;min-width:140px;max-width:240px;" />
+              <button class="btn primary" id="btnLockUid" style="flex:0 0 auto;white-space:nowrap;">锁定 UID</button>
+              <select class="select" id="selAccount" style="flex:1 1 160px;min-width:140px;max-width:240px;"></select>
+              <button class="btn" id="btnExportGood" type="button">导出 GOOD.json</button>
+            </div>
+            <div style="padding:0 18px 12px 54px;overflow-wrap:anywhere;">
+              <div class="card-desc" id="goodExportDesc">开幕试用角色不会写入个人角色库。</div>
+              <div class="card-desc" id="goodExportResult" role="status" style="user-select:text;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-row">
+              <div class="card-icon gold" data-icon="folder"></div>
+              <div class="card-meta">
+                <div class="card-title">导入 GOOD.json</div>
+                <div class="card-desc" id="goodDiscoverDesc">自动核对本地 GOOD 文件的账号归属</div>
+                <div class="card-desc">文件不含 UID 时，可放在 data/imports/你的数字UID/ 下。登录后新增或更新文件会自动核对，账号冲突时不会合并。</div>
+              </div>
+              <div class="card-actions">
+                <input class="input" id="inpGoodPath" placeholder="留空则使用自动发现路径" style="flex:1 1 180px;min-width:0;max-width:260px;" />
+                <button class="btn primary" id="btnImportGood">导入</button>
+              </div>
+            </div>
+          </div>
+
+          <section class="tv-ri-card" id="tv-roster-import-card" aria-label="角色练度导入与 Irminsul 导号">
+            <div class="tv-ri-row tv-ri-row-divider">
+              <div class="tv-ri-status" id="tv-ri-status">
+                <span class="tv-ri-dot" id="tv-ri-dot"></span>
+                <span id="tv-ri-status-text">正在读取账号数据</span>
+              </div>
+              <div class="tv-ri-actions">
+                <button class="btn primary tv-ri-btn-accent" id="tv-ri-irminsul-scan" type="button" style="display:none" hidden disabled>Irminsul 导出账号</button>
+                <button class="tv-ri-btn" id="tv-ri-irminsul-cancel" type="button" style="display:none;border-color:rgba(255,107,107,0.5);color:#ff8a8a;">取消导出</button>
+                <button class="tv-ri-btn" id="tv-ri-auto-import" type="button">自动导入最新 GOOD</button>
+                <label class="tv-ri-btn" for="tv-ri-good-file">选择 GOOD.json</label>
+                <button class="tv-ri-btn" id="tv-ri-paste-good" type="button">从剪贴板导入 GOOD</button>
+                <input id="tv-ri-good-file" type="file" accept=".json,application/json" hidden />
+                <button class="tv-ri-btn" id="tv-ri-toggle-quick" type="button">快速勾选兜底</button>
+              </div>
+            </div>
+            <div class="tv-ri-row" id="tv-ri-firstrun-banner" style="display:none;background:rgba(96,205,255,0.08);border:1px solid rgba(96,205,255,0.26);border-radius:6px;padding:7px 10px;margin:2px 0;">
+              <span class="tv-ri-meta" style="color:var(--text-primary);">也可使用 Irminsul 导出账号，或选择已有的 GOOD.json 文件导入。</span>
+              <button class="btn primary tv-ri-btn-accent" id="tv-ri-firstrun-btn" type="button" style="flex:0 0 auto;">首次使用 Irminsul</button>
+            </div>
+            <div class="tv-ri-row">
+              <span class="tv-ri-meta" id="tv-ri-meta">正在核对可导入的 GOOD 数据</span>
+              <span class="tv-ri-meta" id="tv-ri-issues"></span>
+            </div>
+            <div class="tv-ri-drawer" id="tv-ri-quick-drawer">
+              <div class="tv-ri-quick-bar">
+                <input class="input" id="tv-ri-char-key" type="text" placeholder="角色中文名或 GOOD key（零预置）" />
+                <select class="select" id="tv-ri-cons" aria-label="命座" style="flex:0 0 auto;min-width:68px;">
+                  <option value="0">C0</option><option value="1">C1</option><option value="2">C2</option>
+                  <option value="3">C3</option><option value="4">C4</option><option value="5">C5</option><option value="6">C6</option>
+                </select>
+                <select class="select" id="tv-ri-tier" aria-label="练度档位" style="flex:0 0 auto;min-width:110px;">
+                  <option value="ready">可用 (80级)</option>
+                  <option value="main">主力 (90级)</option>
+                  <option value="graduated">毕业</option>
+                </select>
+                <button class="tv-ri-btn tv-ri-btn-accent" id="tv-ri-add-entry" type="button">加入</button>
+                <button class="tv-ri-btn tv-ri-btn-ok" id="tv-ri-save-quick" type="button">保存到 accounts.db</button>
+              </div>
+              <div class="tv-ri-chips" id="tv-ri-entry-chips"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="section-label" id="rosterLabel">已同步角色（0）</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>角色名称</th><th>等级</th><th>命座</th><th>元素</th></tr>
+            </thead>
+            <tbody id="rosterTbody">
+              <tr><td colspan="4" style="color:var(--text-tertiary);">尚无已导入的账号角色。本局剧诗已读人数单独显示在上方。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: GATEWAY ==================== -->
+      <section class="page" id="page-gateway">
+        <div class="page-header">
+          <h1 class="page-title">大脑与网关</h1>
+          <p class="page-sub">自动模式在本机识别头像和文字，只发送规划所需的文字。点击浮窗「立即识别」或按 F9 时，还会将一帧遮挡 UID 的游戏画面发给当前在线模型复核。</p>
+        </div>
+
+        <div class="card-stack">
+          <div class="card">
+            <div class="card-row" style="align-items:flex-start;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;flex-wrap:wrap;">
+                <div style="flex:1 1 220px;min-width:180px;">
+                  <div class="card-title">选择在线模型服务</div>
+                  <div class="card-desc" id="gwPresetHint">请选择支持文字对话的在线服务。</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <select class="select" id="selGwProvider" aria-label="选择在线模型服务" style="width:280px;"></select>
+                  <span class="badge info" id="gwActiveTierBadge">在线规划</span>
+                </div>
+              </div>
+              <div class="card-desc" id="gwKeyGuide" style="display:none;color:var(--text-secondary);"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-row">
+              <div class="card-icon accent" data-icon="sliders"></div>
+              <div class="card-meta">
+                <div class="card-title" id="fastRequestsTitle">快速请求</div>
+                <div class="card-desc" id="fastRequestsDesc">默认开启，使用精简流式请求。关闭后使用兼容请求。切换后从下一次选卡、选人、配队或手法规划开始生效。</div>
+                <div class="card-desc" id="fastRequestsNotice" role="status"></div>
+              </div>
+              <div class="card-actions">
+                <span class="badge neutral" id="fastRequestsState" aria-live="polite">读取中</span>
+                <button type="button" class="switch" id="fastRequestsSwitch" role="switch" data-setting="fast_requests"
+                        aria-checked="false" aria-labelledby="fastRequestsTitle"
+                        aria-describedby="fastRequestsDesc fastRequestsNotice" disabled></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card expander open" id="expGateway">
+            <div class="card-row clickable" data-toggle-exp="expGateway">
+              <div class="card-icon accent" data-icon="brain"></div>
+              <div class="card-meta">
+                <div class="card-title">API 接口与模型参数</div>
+                <div class="card-desc" id="gwStatusDesc">检查配置中…</div>
+              </div>
+              <div class="card-actions">
+                <span class="badge neutral" id="gwKeyBadge">待配置 Key</span>
+                <span class="expander-chevron" data-icon="chevron"></span>
+              </div>
+            </div>
+            <div class="expander-body">
+              <div class="sub-row">
+                <div class="card-meta">
+                  <div class="card-title">Base URL</div>
+                  <div class="card-desc" id="gwUrlDesc">OpenAI 兼容的 HTTPS 对话接口地址</div>
+                </div>
+                <input class="input" id="inpBaseUrl" placeholder="https://api.deepseek.com/v1" />
+              </div>
+              <div class="sub-row">
+                <div class="card-meta">
+                  <div class="card-title">模型名称</div>
+                  <div class="card-desc">切换预设时自动填入推荐默认值，也可自行修改</div>
+                </div>
+                <input class="input" id="inpModel" placeholder="填写文字模型名称" />
+              </div>
+              <div class="sub-row">
+                <div class="card-meta">
+                  <div class="card-title">API Key</div>
+                  <div class="card-desc" id="gwApiKeyDesc">密钥保存在本机，调用时发往所选网关。更换地址需重新填写。</div>
+                </div>
+                <input class="input" id="inpApiKey" type="password" placeholder="sk-..." />
+              </div>
+              <div class="sub-row">
+                <div class="card-meta">
+                  <div class="card-title">保存与连通性验证</div>
+                  <div class="card-desc" id="gwTestResult">尚未测试连接</div>
+                </div>
+                <div class="card-actions">
+                  <button class="btn" id="btnTestGw">测试连接</button>
+                  <button class="btn primary" id="btnSaveGw">保存并启用</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card" id="planningRoutesCard">
+            <div class="card-row">
+              <div class="card-icon accent" data-icon="sliders"></div>
+              <div class="card-meta">
+                <div class="card-title">分阶段规划</div>
+                <div class="card-desc">各阶段共用已保存的网关和密钥。仅填写该网关支持的模型 ID，留空沿用默认模型。保存后重启浮窗生效。</div>
+              </div>
+            </div>
+            <div class="sub-row">
+              <label class="card-meta card-title" for="routeChoice">全局选角与选卡</label>
+              <input class="input" id="routeChoice" maxlength="128" autocomplete="off" placeholder="沿用默认模型" disabled />
+            </div>
+            <div class="sub-row">
+              <label class="card-meta card-title" for="routeTeam">本关配队</label>
+              <input class="input" id="routeTeam" maxlength="128" autocomplete="off" placeholder="沿用默认模型" disabled />
+            </div>
+            <div class="sub-row">
+              <label class="card-meta card-title" for="routeRotation">战斗手法</label>
+              <input class="input" id="routeRotation" maxlength="128" autocomplete="off" placeholder="沿用默认模型" disabled />
+            </div>
+            <div class="sub-row">
+              <label class="card-meta card-title" for="routeGuide">赛季攻略模型</label>
+              <input class="input" id="routeGuide" maxlength="128" autocomplete="off" placeholder="沿用默认模型" disabled />
+            </div>
+            <div class="sub-row">
+              <div class="card-meta">
+                <label class="card-title" for="routePrecompute">缺少赛季搭配包时在本机生成</label>
+                <div class="card-desc" id="precomputeDesc">默认关闭，优先读取随版本提供的搭配包。开启后只发送当期公开角色池里的角色名，账号角色变化不会触发重新生成。</div>
+              </div>
+              <input type="checkbox" id="routePrecompute" aria-describedby="precomputeDesc" disabled />
+            </div>
+            <div class="sub-row">
+              <div class="card-meta">
+                <label class="card-title" for="routeSplit">先配队，再为四人生成手法</label>
+                <div class="card-desc">默认开启。配队与手法使用不同模型时始终拆分请求。</div>
+              </div>
+              <input type="checkbox" id="routeSplit" checked disabled />
+            </div>
+            <div class="sub-row">
+              <div class="card-meta">
+                <label class="card-title" for="routeThinkingOff">请求关闭模型思考</label>
+                <div class="card-desc">默认关闭此选项，实际支持情况取决于网关和模型。</div>
+              </div>
+              <input type="checkbox" id="routeThinkingOff" disabled />
+            </div>
+            <div class="sub-row">
+              <div class="card-desc" id="routeNotice" role="status">正在读取分阶段设置…</div>
+              <button class="btn primary" type="button" id="btnSaveRoutes" disabled>保存分阶段设置</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: SEASON ==================== -->
+      <section class="page" id="page-season">
+        <div class="page-header">
+          <h1 class="page-title">赛季数据</h1>
+          <p class="page-sub">由 SeasonDatabase 动态注入，严禁在提示词或界面写死当月 Boss 与固定阵容</p>
+        </div>
+
+        <div class="card-stack">
+          <div class="card">
+            <div class="card-row">
+              <div class="card-icon gold" data-icon="calendar"></div>
+              <div class="card-meta">
+                <div class="card-title" id="seasonTitle">加载中…</div>
+                <div class="card-desc" id="seasonElements">--</div>
+              </div>
+              <div class="card-actions">
+                <select class="select" id="selSeason" style="flex:1 1 180px;min-width:0;max-width:260px;"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-row" style="align-items:flex-start;">
+              <div class="card-icon" data-icon="star"></div>
+              <div class="card-meta">
+                <div class="card-title">开幕角色 & 特邀角色</div>
+                <div class="pill-list" id="seasonOpening"></div>
+                <div class="pill-list" id="seasonGuests" style="margin-top:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label">关卡与首领机制（动态表）</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:70px;">幕次</th><th style="width:170px;">关卡</th><th>怪物 / 机制说明</th></tr>
+            </thead>
+            <tbody id="seasonStagesTbody">
+              <tr><td colspan="3" style="color:var(--text-tertiary);">暂无数据</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: LOGS ==================== -->
+      <section class="page" id="page-logs">
+        <div class="page-header">
+          <h1 class="page-title">自检与日志</h1>
+          <p class="page-sub">实时查看控制中心、双脑浮窗子进程输出与合成画面自检结果</p>
+        </div>
+
+        <div class="card-stack" style="margin-bottom:10px;">
+          <div class="card">
+            <div class="card-row">
+              <div class="card-icon accent" data-icon="sliders"></div>
+              <div class="card-meta">
+                <label class="card-title" for="diagnosticLevel">实机诊断日志等级</label>
+                <div class="card-desc" id="diagnosticLevelDesc" role="status">正在读取日志设置…</div>
+                <div class="card-desc" id="diagnosticLimits">诊断日志仅保存在本机，不保存截图。</div>
+              </div>
+              <select class="select" id="diagnosticLevel" aria-describedby="diagnosticLevelDesc diagnosticLimits" disabled>
+                <option value="compact">精简</option>
+                <option value="standard">标准</option>
+                <option value="detailed" selected>详细（默认）</option>
+                <option value="full" disabled>全量（FULL）</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-row">
+              <div class="card-icon accent" data-icon="terminal"></div>
+              <div class="card-meta">
+                <div class="card-title">运行诊断</div>
+                <div class="card-desc" id="selfCheckDesc">使用合成画面检查识别链路，网关连接请前往大脑与网关测试</div>
+              </div>
+              <div class="card-actions">
+                <span class="badge neutral" id="selfCheckBadge">待执行</span>
+                <button class="btn primary" id="btnRunSelfCheck">合成画面自检</button>
+                <button class="btn" id="btnClearLogs">清空日志</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="console" id="logConsole"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bottom Status Bar -->
+  <footer class="statusbar">
+    <div class="sb-group">
+      <span class="sb-item"><span class="dot" id="sbRunDot"></span><span id="sbRunText">待机</span></span>
+      <span class="sb-item"><span class="dot" id="sbGenshinDot"></span><span id="sbGenshinText">原神: 未检测</span></span>
+      <span class="sb-item" id="sbAdminText">权限: 普通</span>
+    </div>
+    <div class="sb-group">
+      <span class="sb-item">F8 开关自动战斗 · Esc 暂停 · F9 发图复核 · F10/F11 调幕</span>
+      <span class="sb-item" id="sbVer">v0.6.0</span>
+    </div>
+  </footer>
+</div>
+
+<div class="snackbar-wrap" id="snackWrap"></div>
+
+<script>
+/* =====================================================================
+   Modular Fluent-style Icon Map (easy to swap/redraw individually)
+   ===================================================================== */
+const ICONS = {
+  menu:     '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>',
+  home:     '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 9.5L10 3.5l7 6v7a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1z"/></svg>',
+  people:   '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="6.5" r="3"/><path d="M4 16.5c0-3 2.7-5 6-5s6 2 6 5"/></svg>',
+  brain:    '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 3.5a3 3 0 0 0-3 3v.5a2.5 2.5 0 0 0-2 4 2.5 2.5 0 0 0 1 4.5 2.5 2.5 0 0 0 4 1zM10 3.5a3 3 0 0 1 3 3v.5a2.5 2.5 0 0 1 2 4 2.5 2.5 0 0 1-1 4.5 2.5 2.5 0 0 1-4 1z"/></svg>',
+  calendar: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 3v3M13 3v3"/></svg>',
+  terminal: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M6 8.5l2.5 2L6 12.5M10.5 12.5H14"/></svg>',
+  play:     '<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.5l9.5 5.5L6 15.5z"/></svg>',
+  sliders:  '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/><circle cx="7" cy="6" r="1.6" fill="#202020"/><circle cx="13" cy="10" r="1.6" fill="#202020"/><circle cx="9" cy="14" r="1.6" fill="#202020"/></svg>',
+  folder:   '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 6a1.5 1.5 0 0 1 1.5-1.5h3.8l1.6 1.8h5.6A1.5 1.5 0 0 1 17 7.8v6.7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/></svg>',
+  star:     '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 3l2.1 4.4 4.9.7-3.5 3.4.8 4.8L10 14l-4.3 2.3.8-4.8L3 8.1l4.9-.7z"/></svg>',
+  chevron:  '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l5 5 5-5"/></svg>',
+};
+
+function mountIcons() {
+  document.getElementById("btnNavToggle").innerHTML = ICONS.menu;
+  document.querySelectorAll("[data-icon]").forEach(el => {
+    const key = el.getAttribute("data-icon");
+    if (ICONS[key]) el.innerHTML = ICONS[key];
+  });
+}
+
+function toast(msg, kind = "info") {
+  const wrap = document.getElementById("snackWrap");
+  const el = document.createElement("div");
+  el.className = "snackbar";
+  const color = kind === "ok" ? "#6CCB5F" : kind === "err" ? "#FF99A4" : kind === "warn" ? "#FCE100" : "#60CDFF";
+  el.innerHTML = `<span style="width:7px;height:7px;border-radius:50%;background:${color};flex-shrink:0;"></span><span></span>`;
+  el.lastElementChild.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 180ms"; setTimeout(() => el.remove(), 200); }, 2800);
+}
+
+async function api(path, body = null) {
+  const opts = body === null ? { method: "GET" } : {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  };
+  const res = await fetch(path, opts);
+  const text = await res.text();
+  let data = null;
+  if (text) {
+    try { data = JSON.parse(text); } catch (_err) { data = null; }
+  }
+  if (!res.ok) {
+    const errMsg = (data && (data.error || data.message)) || `HTTP ${res.status}${text ? ": " + text.slice(0, 160) : ""}`;
+    return { ok: false, status: res.status, error: errMsg, inventory_scan: data?.inventory_scan };
+  }
+  return data !== null ? data : { ok: true, status: res.status };
+}
+
+async function withBusy(btn, fn) {
+  if (!btn) return await fn();
+  if (btn.dataset.busy === "1") return;
+  btn.dataset.busy = "1";
+  const prevDisabled = btn.disabled;
+  btn.disabled = true;
+  try {
+    return await fn();
+  } finally {
+    btn.dataset.busy = "0";
+    btn.disabled = prevDisabled;
+  }
+}
+
+let stateCache = null;
+let lastLogSeq = 0;
+let _irminsulWatchTimer = null;
+let _irminsulWatchCount = 0;
+let _irminsulWatchSince = 0;
+
+function renderHome(s) {
+  document.getElementById("brandVer").textContent = `v${s.version} · 原神战术助手`;
+  document.getElementById("sbVer").textContent = `v${s.version}`;
+
+  const btn = document.getElementById("btnToggleOverlay");
+  const heroTitle = document.getElementById("heroTitle");
+  const sbRunDot = document.getElementById("sbRunDot");
+  const sbRunText = document.getElementById("sbRunText");
+  if (s.overlay_running) {
+    heroTitle.textContent = "金色浮窗 · 运行中";
+    btn.textContent = "停止浮窗";
+    btn.className = "btn danger";
+    sbRunDot.className = "dot run";
+    sbRunText.textContent = "浮窗运行中";
+  } else {
+    heroTitle.textContent = "金色浮窗 · 待机中";
+    btn.textContent = "启动浮窗";
+    btn.className = "btn primary";
+    sbRunDot.className = "dot";
+    sbRunText.textContent = "待机";
+  }
+
+  // Genshin tile
+  const g = s.genshin || {};
+  const gBadge = document.getElementById("tileGenshinBadge");
+  const gVal = document.getElementById("tileGenshinVal");
+  const gSub = document.getElementById("tileGenshinSub");
+  const sbGDot = document.getElementById("sbGenshinDot");
+  const sbGText = document.getElementById("sbGenshinText");
+  if (g.found) {
+    gBadge.textContent = "已检测"; gBadge.className = "badge ok";
+    gVal.textContent = `${g.width}×${g.height}`;
+    gSub.textContent = `${g.title} · DPI ${g.dpi} (${g.scale_pct}%)`;
+    sbGDot.className = "dot ok";
+    sbGText.textContent = `原神: ${g.width}×${g.height}`;
+  } else {
+    gBadge.textContent = "未打开"; gBadge.className = "badge warn";
+    gVal.textContent = "未检测到窗口";
+    gSub.textContent = "打开原神后将自动识别";
+    sbGDot.className = "dot warn";
+    sbGText.textContent = "原神: 未打开";
+  }
+
+  // OCR tile
+  const ocr = s.ocr || {};
+  const oBadge = document.getElementById("tileOcrBadge");
+  const oVal = document.getElementById("tileOcrVal");
+  if (ocr.ready) {
+    oBadge.textContent = "就绪"; oBadge.className = "badge ok";
+    oVal.textContent = "RapidOCR 已安装";
+  } else {
+    oBadge.textContent = "缺少依赖"; oBadge.className = "badge warn";
+    oVal.textContent = "需安装 OCR";
+  }
+
+  // Gateway tile
+  const gw = s.gateway || {};
+  const gwBadge = document.getElementById("tileGwBadge");
+  const gwReady = gw.has_api_key && !gw.error;
+  document.getElementById("tileGwVal").textContent = gwReady ? gw.model : "请配置在线规划";
+  document.getElementById("tileGwSub").textContent = gw.error || (gwReady ? gw.base_url : "请在大脑与网关中填写文字模型和密钥");
+  gwBadge.textContent = gwReady ? "已配置" : "待配置";
+  gwBadge.className = gwReady ? "badge ok" : "badge err";
+
+  // Admin status
+  document.getElementById("sbAdminText").textContent = s.is_admin ? "权限: 管理员" : "权限: 普通（若热键失效请以管理员运行）";
+
+  // InfoBars
+  const ib = document.getElementById("homeInfoBarContainer");
+  const bars = [];
+  if (!s.is_admin) {
+    bars.push(`<div class="infobar warn"><span class="infobar-dot">⚠</span><span>当前为普通权限。若原神以管理员权限运行，Windows UIPI 可能会拦截 Alt/F9/F10/F11 热键或浮窗置顶，建议右键以管理员身份运行 Pojun.exe。</span></div>`);
+  }
+  if (!ocr.ready) {
+    bars.push(`<div class="infobar warn"><span class="infobar-dot">⚠</span><span>当前 Python 环境缺少 rapidocr_onnxruntime / onnxruntime / numpy / cv2，实时卡牌 OCR 前需补装这些依赖。</span></div>`);
+  }
+  if (s.accounts && (s.accounts.accounts || []).length === 0) {
+    bars.push(`<div class="infobar info"><span class="infobar-dot">ℹ</span><span>尚无账号角色数据。启动助手后可在「账号与角色」查看 GOOD 自动导入进度。没有 GOOD 也能从已打开的剧诗页面读取角色等级。</span></div>`);
+  }
+  ib.innerHTML = bars.join("");
+}
+
+function escapeHtml(val) {
+  return String(val ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function renderAccountSync(sync) {
+  const message = document.getElementById("syncMessage");
+  const text = sync?.message || "当前服务暂未提供自动导入状态。";
+  if (message.textContent !== text) message.textContent = text;
+  message.classList.toggle("warn", ["failed", "error", "mismatch", "uid_mismatch"].includes(sync?.status));
+  const counts = sync?.counts;
+  for (const [id, value] of [
+    ["syncCharacters", counts?.characters],
+    ["syncWeapons", counts?.weapons],
+    ["syncArtifacts", counts?.artifacts],
+    ["syncObserved", sync?.observed_count],
+  ]) {
+    const field = document.getElementById(id);
+    const count = Number.isSafeInteger(value) && value >= 0 ? String(value) : "—";
+    if (field.textContent !== count) field.textContent = count;
+  }
+}
+
+function renderAccounts(acc) {
+  const sel = document.getElementById("selAccount");
+  const list = acc.accounts || [];
+  sel.innerHTML = "";
+  const inpUid = document.getElementById("inpManualUid");
+  if (inpUid && !inpUid.matches(":focus") && acc.active_uid) {
+    inpUid.value = acc.active_uid;
+  }
+  if (list.length === 0) {
+    const opt = document.createElement("option");
+    opt.value = ""; opt.textContent = "（暂无账号）";
+    sel.appendChild(opt);
+    document.getElementById("accActiveDesc").textContent = acc.active_uid
+      ? `已锁定 UID: ${acc.active_uid}（尚未导入角色练度）`
+      : "尚未导入账号数据";
+  } else {
+    list.forEach(a => {
+      const opt = document.createElement("option");
+      opt.value = a.uid;
+      opt.textContent = a.owned_count == null ? a.uid : `${a.uid}（规划库 ${a.owned_count} 名）`;
+      if (a.uid === acc.active_uid) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    document.getElementById("accActiveDesc").textContent = `UID: ${acc.active_uid || list[0].uid} · 共 ${list.length} 个本地账号`;
+  }
+  document.getElementById("goodDiscoverDesc").textContent = acc.discovered_good_json
+    ? `已自动发现：${acc.discovered_good_json}`
+    : "已有文件时可直接选择，或填写文件路径。";
+
+  const roster = acc.active_roster || [];
+  const summary = acc.roster_summary || {};
+  const trials = acc.trial_count || 0;
+  const local = summary.exists ? summary.characters_count : (acc.owned_count ?? Math.max(0, roster.length - trials));
+  const activeUid = acc.active_uid || sel.value || "";
+  const exportBtn = document.getElementById("btnExportGood");
+  if (exportBtn.dataset.uid !== activeUid) document.getElementById("goodExportResult").textContent = "";
+  exportBtn.dataset.uid = activeUid;
+  document.getElementById("goodExportDesc").textContent =
+    `本地可导出  ${local} 角色 · ${summary.weapons_count || 0} 武器 · ${summary.artifacts_count || 0} 圣遗物` +
+    (trials ? `。已排除 ${trials} 名开幕试用角色，请导入个人 GOOD 文件。` : "。保存到 data/exports。");
+  document.getElementById("rosterLabel").textContent =
+    trials && acc.owned_count == null ? `本地角色（含 ${trials} 名试用）` : `规划角色（${roster.length}）`;
+  const riDot = document.getElementById("tv-ri-dot");
+  const riStatus = document.getElementById("tv-ri-status-text");
+  const riMeta = document.getElementById("tv-ri-meta");
+  if (riDot && riStatus && !_irminsulWatchTimer) {
+    const irm = acc.irminsul || {};
+    const job = irm.job || {};
+    const headlessOk = Boolean(irm.headless_supported);
+    const variantLabel = irm.binary_variant_label || (headlessOk ? "无头核心 (tv_capture_core)" : "未部署无头核心");
+    const sum = acc.roster_summary || {};
+    const charCnt = local;
+    const scanBtn = document.getElementById("tv-ri-irminsul-scan");
+    scanBtn.hidden = !headlessOk;
+    scanBtn.style.display = headlessOk ? "" : "none";
+    scanBtn.disabled = !headlessOk || Boolean(job.running);
+    scanBtn.title = headlessOk ? "使用 Irminsul 重新导出" : "未安装 Irminsul 核心，请选择已有 GOOD 文件";
+    const scanState = irm.initial_scan_done ? "已导出" : "尚未导出";
+    const firstRunBanner = document.getElementById("tv-ri-firstrun-banner");
+    if (firstRunBanner) {
+      const hasAccounts = Array.isArray(acc.accounts) && acc.accounts.length > 0;
+      firstRunBanner.style.display = (headlessOk && !hasAccounts && !irm.initial_scan_done) ? "flex" : "none";
+    }
+    const cancelBtn = document.getElementById("tv-ri-irminsul-cancel");
+    if (cancelBtn) cancelBtn.style.display = job.running ? "inline-flex" : "none";
+    if (job.running) {
+      riDot.className = "tv-ri-dot accent";
+      riStatus.textContent = job.message || "无头导出进行中…";
+      if (typeof startIrminsulJobPoll === "function") startIrminsulJobPoll();
+    } else if (charCnt > 0) {
+      riDot.className = "tv-ri-dot ok";
+      riStatus.textContent = `本地已有 ${charCnt} 名角色 · ${sum.artifacts_count || 0} 件圣遗物`;
+    } else if (headlessOk) {
+      riDot.className = "tv-ri-dot accent";
+      riStatus.textContent = `accounts.db 待导入 · ${variantLabel}（${scanState}）`;
+    } else {
+      riDot.className = "tv-ri-dot";
+      riStatus.textContent = acc.discovered_good_json ? "已发现 GOOD 文件，待核对账号" : "未找到本账号的 GOOD 装备数据";
+    }
+    if (riMeta && !job.running) {
+      const tip = headlessOk
+        ? "无头静默导出已就绪（抓包就绪 → 已捕获数据包 → 等待稳定 → 自动导入）"
+        : "可在上方从公开展示柜导出并导入。已有完整 GOOD 时可直接选择文件或从剪贴板导入。";
+      riMeta.textContent = irm.last_good_path
+        ? `最近导入：${irm.last_good_path} · ${tip}`
+        : tip;
+    }
+  }
+  const tb = document.getElementById("rosterTbody");
+  if (roster.length === 0) {
+    const emptyMessage = local ? "GOOD 角色已入库。规划列表仅列出 70 级及以上角色。" : "尚无已导入的账号角色。本局剧诗已读人数单独显示在上方。";
+    tb.innerHTML = `<tr><td colspan="4" style="color:var(--text-tertiary);">${emptyMessage}</td></tr>`;
+    return;
+  }
+  tb.innerHTML = roster.map(ch =>
+    `<tr><td>${escapeHtml(ch.name)}</td><td>Lv.${escapeHtml(ch.level)}</td><td>${escapeHtml(ch.constellation)} 命</td><td>${escapeHtml(ch.element || "-")}</td></tr>`
+  ).join("");
+}
+
+let _gwPresets = [];
+let _selectedGwProvider = "siliconflow";
+let _gwDirty = false;
+let _gwListenersBound = false;
+
+function _tierBadgeClass(tier) {
+  return tier === "cloud" ? "badge info" : "badge neutral";
+}
+
+const _GW_TIER_GROUPS = [
+  { tier: "cloud", label: "在线文字模型" },
+  { tier: "custom", label: "自定义网关" },
+];
+
+function applyGwPresetUI(providerId, fillInputs = true) {
+  const preset = _gwPresets.find(p => p.id === providerId) || _gwPresets[0];
+  if (!preset) return;
+  _selectedGwProvider = preset.id;
+  const sel = document.getElementById("selGwProvider");
+  if (sel && sel.value !== preset.id) sel.value = preset.id;
+  const tierBadge = document.getElementById("gwActiveTierBadge");
+  if (tierBadge) {
+    tierBadge.textContent = preset.badge || "自定义";
+    tierBadge.className = _tierBadgeClass(preset.tier);
+  }
+  const hint = document.getElementById("gwPresetHint");
+  if (hint) hint.textContent = preset.note || "";
+  const guide = document.getElementById("gwKeyGuide");
+  if (guide) {
+    if (preset.key_url) {
+      guide.style.display = "block";
+      guide.textContent = `获取地址 / 官方说明：${preset.key_url}（本工具不内置任何真实密钥）`;
+    } else {
+      guide.style.display = "none";
+      guide.textContent = "";
+    }
+  }
+  const inpUrl = document.getElementById("inpBaseUrl");
+  const inpModel = document.getElementById("inpModel");
+  const inpKey = document.getElementById("inpApiKey");
+  if (fillInputs) {
+    if (inpUrl) inpUrl.value = preset.base_url || "";
+    if (inpModel) inpModel.value = preset.model || "";
+    if (inpKey) inpKey.value = "";
+  }
+  if (inpUrl) inpUrl.placeholder = preset.base_url || "https://.../v1";
+  if (inpModel) inpModel.placeholder = preset.model || "输入文字模型名称";
+  if (inpKey) inpKey.placeholder = preset.placeholder_key || "sk-...";
+}
+
+function renderGateway(gw) {
+  const sel = document.getElementById("selGwProvider");
+  const inpUrl = document.getElementById("inpBaseUrl");
+  const inpModel = document.getElementById("inpModel");
+  const inpKey = document.getElementById("inpApiKey");
+  if (Array.isArray(gw.presets) && gw.presets.length > 0) {
+    _gwPresets = gw.presets;
+    if (sel && sel.options.length !== _gwPresets.length) {
+      const grouped = _GW_TIER_GROUPS.map(g => {
+        const items = _gwPresets.filter(p => (p.tier || "custom") === g.tier);
+        if (!items.length) return "";
+        const opts = items.map(p =>
+          `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}（${escapeHtml(p.badge)}）</option>`
+        ).join("");
+        return `<optgroup label="${escapeHtml(g.label)}">${opts}</optgroup>`;
+      }).join("");
+      sel.innerHTML = grouped;
+    }
+  }
+  if (!_gwListenersBound) {
+    _gwListenersBound = true;
+    sel?.addEventListener("change", () => {
+      _gwDirty = true;
+      applyGwPresetUI(sel.value, true);
+    });
+    [inpUrl, inpModel, inpKey].forEach(el => {
+      el?.addEventListener("input", () => { _gwDirty = true; });
+    });
+  }
+  const activeId = gw.provider || "siliconflow";
+  const userEditing = _gwDirty
+    || document.activeElement === sel
+    || document.activeElement === inpUrl
+    || document.activeElement === inpModel
+    || document.activeElement === inpKey;
+  if (!userEditing) {
+    applyGwPresetUI(activeId, false);
+    if (inpUrl) inpUrl.value = gw.base_url || "";
+    if (inpModel) inpModel.value = gw.model || "";
+  }
+  const badge = document.getElementById("gwKeyBadge");
+  const ready = gw.has_api_key && !gw.error;
+  badge.textContent = ready ? "已配置" : "待配置";
+  badge.className = ready ? "badge ok" : "badge err";
+  document.getElementById("gwStatusDesc").textContent =
+    gw.error || (ready ? `当前网关 ${gw.provider_label || activeId} · ${gw.model}` : "请保存在线文字模型和有效的 API Key");
+}
+
+function renderSeason(sea) {
+  const a = sea.active || {};
+  document.getElementById("seasonTitle").textContent = a.label || a.season_id || "未知赛季";
+  document.getElementById("seasonElements").textContent = `限定元素：${(a.elements || []).join(" / ") || "--"} · ${sea.auto_latest ? "自动跟随最新" : "手动锁定"}`;
+
+  const sel = document.getElementById("selSeason");
+  sel.innerHTML = `<option value="">自动跟随最新赛季</option>`;
+  (sea.seasons || []).forEach(item => {
+    const opt = document.createElement("option");
+    opt.value = item.season_id;
+    opt.textContent = `${item.label} (${item.season_id})`;
+    if (!sea.auto_latest && item.season_id === a.season_id) opt.selected = true;
+    sel.appendChild(opt);
+  });
+
+  const op = document.getElementById("seasonOpening");
+  op.innerHTML = (a.opening_characters || []).map(n => `<span class="badge gold">开幕 · ${escapeHtml(n)}</span>`).join("");
+  const gu = document.getElementById("seasonGuests");
+  gu.innerHTML = (a.special_guests || []).map(n => `<span class="badge info">特邀 · ${escapeHtml(n)}</span>`).join("");
+
+  const tb = document.getElementById("seasonStagesTbody");
+  const stages = a.stages || [];
+  if (stages.length === 0) {
+    tb.innerHTML = `<tr><td colspan="3" style="color:var(--text-tertiary);">当前赛季无预设关卡表</td></tr>`;
+    return;
+  }
+  tb.innerHTML = stages.map(st =>
+    `<tr><td>第 ${escapeHtml(st.act || "?")} 幕</td><td>${escapeHtml(st.title || "-")}</td><td>${escapeHtml((st.monsters || []).join("、") || st.notes || "-")}</td></tr>`
+  ).join("");
+}
+
+function colorizeLog(line) {
+  const esc = escapeHtml(line);
+  if (/\[ERROR\]|FAIL|Exception/i.test(line)) return `<span class="log-err">${esc}</span>`;
+  if (/\[WARN\]|缺少/i.test(line)) return `<span class="log-warn">${esc}</span>`;
+  if (/PASS|OK|已启动|已保存/i.test(line)) return `<span class="log-ok">${esc}</span>`;
+  return esc.replace(/(\[[A-Za-z0-9_]+\])/g, '<span class="log-tag">$1</span>');
+}
+
+async function pollLogs() {
+  try {
+    const res = await api(`/api/logs?since=${lastLogSeq}`);
+    if (res.lines && res.lines.length > 0) {
+      const box = document.getElementById("logConsole");
+      const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+      const frag = document.createDocumentFragment();
+      res.lines.forEach(line => {
+        const div = document.createElement("div");
+        div.innerHTML = colorizeLog(line);
+        frag.appendChild(div);
+      });
+      box.appendChild(frag);
+      if (nearBottom) box.scrollTop = box.scrollHeight;
+    }
+    if (typeof res.seq === "number") lastLogSeq = res.seq;
+  } catch {}
+}
+
+let inventoryState = null;
+let inventoryPending = "";
+let inventoryRevision = 0;
+
+function renderInventoryScan(scan, env, error = "") {
+  inventoryState = scan;
+  const launch = document.getElementById("btnScanInventory");
+  const toggle = document.getElementById("inventoryAutoSwitch");
+  const badge = document.getElementById("inventoryAutoState");
+  const status = document.getElementById("inventoryStatus");
+  const supported = typeof scan?.enabled === "boolean" && typeof scan?.available === "boolean";
+  const refresh = document.getElementById("inventoryRefreshSwitch");
+  const refreshBadge = document.getElementById("inventoryRefreshState");
+  const eachLogin = supported && scan.enabled && scan.each_login === true;
+  const enabled = supported && scan.enabled && !eachLogin;
+  const running = scan?.running === true;
+  let blocked = "";
+  if (!supported) blocked = "当前控制中心未提供 OCR 扫描，请重新打开控制中心。";
+  else if (!scan.available) blocked = scan.message || "背包扫描工具暂不可用。";
+  else if (env.is_admin === false) blocked = "请以管理员身份重新打开控制中心。";
+  else if (env.overlay_running) blocked = "手动扫描请先关闭浮窗。自动扫描可保留浮窗，回到安全的大世界并关掉 F8 自动战斗。";
+  else if (env.genshin?.found === false || env.genshin?.is_minimized) blocked = "请打开游戏并保持窗口可见。";
+
+  launch.disabled = !!inventoryPending || running || !!blocked;
+  launch.textContent = running ? "正在扫描…" : inventoryPending === "scan" ? "正在启动…" : "OCR 扫描背包";
+  toggle.disabled = !!inventoryPending || !supported || (!enabled && (running || !scan.available));
+  toggle.setAttribute("aria-checked", String(enabled));
+  toggle.classList.toggle("on", enabled);
+  badge.className = enabled ? "badge info" : "badge neutral";
+  badge.textContent = !supported ? "不可用" : enabled ? "已开启" : "已关闭";
+  const canRefresh = supported && typeof scan.each_login === "boolean";
+  refresh.disabled = !!inventoryPending || !canRefresh || (!eachLogin && (running || !scan.available));
+  refresh.setAttribute("aria-checked", String(eachLogin));
+  refresh.classList.toggle("on", eachLogin);
+  refreshBadge.className = eachLogin ? "badge info" : "badge neutral";
+  refreshBadge.textContent = !canRefresh ? "不可用" : eachLogin ? "已开启" : "已关闭";
+  const coverage = scan?.coverage;
+  document.getElementById("inventoryCoverage").textContent = coverage ?
+    `上次核对的 70 级及以上角色中，${coverage.equipped}/${coverage.eligible} 人有武器和五件圣遗物记录。` : "";
+  const warning = ["error", "failed", "cancelled", "blocked"].includes(scan?.status);
+  const text = error || (running ? scan.message || "扫描中，请勿操作鼠标。" :
+    [scan?.message, blocked].filter((s, i, all) => s && all.indexOf(s) === i).join(" ") || "可以开始扫描。");
+  status.classList.toggle("warn", !!error || warning);
+  if (status.textContent !== text) status.textContent = text;
+}
+
+async function requestInventoryScan(action) {
+  const refresh = action === "refresh";
+  const settings = action === "settings" || refresh;
+  const button = document.getElementById(refresh ? "inventoryRefreshSwitch" : settings ? "inventoryAutoSwitch" : "btnScanInventory");
+  if (inventoryPending || button.disabled || !inventoryState) return;
+  const path = settings ? "/api/account/inventory-settings" : "/api/account/scan-inventory";
+  const payload = settings ? {enabled: !inventoryState.enabled || refresh !== !!inventoryState.each_login} : {};
+  if (refresh) payload.each_login = payload.enabled;
+  inventoryPending = action;
+  inventoryRevision++;
+  renderInventoryScan(inventoryState, stateCache);
+  let error = "";
+  try {
+    const result = await api(path, payload);
+    if (result.inventory_scan) inventoryState = result.inventory_scan;
+    if (!result.ok || !result.inventory_scan) {
+      error = result.status === 404 ? "请重新打开控制中心以使用背包扫描。" :
+        result.error || (settings ? "未能保存自动扫描设置。" : "未能启动背包扫描。");
+    } else if (settings) {
+      toast(!inventoryState.enabled ? "已关闭自动扫描" :
+        inventoryState.each_login ? "已开启每次启动游戏都更新装备" : "已开启登录时缺装备自动扫描", "ok");
+    }
+  } catch {
+    error = "无法连接控制中心，请稍后重试。";
+  } finally {
+    inventoryPending = "";
+    inventoryRevision++;
+    renderInventoryScan(inventoryState, stateCache, error);
+    if (error) toast(error, "err");
+  }
+}
+
+let accountSyncRequested = false;
+let lastGoodRevision;
+let lastGamePid;
+
+async function syncLocalAccount(manual = false) {
+  const button = document.getElementById("btnSyncLocal");
+  if (button.disabled) return;
+  accountSyncRequested = true;
+  button.disabled = true;
+  button.textContent = "核对中…";
+  try {
+    const result = await api("/api/account/sync-local", {});
+    if (result.account_sync) renderAccountSync(result.account_sync);
+    if (manual) {
+      if (result.status === 404) toast("请重新打开控制中心以使用本地核对功能", "warn");
+      else if (!result.ok) toast(result.error || result.message || "暂时无法核对账号", "warn");
+      else toast(result.message || result.account_sync?.message || "已请求重新核对", "ok");
+    }
+  } catch {
+    if (manual) toast("无法连接控制中心，请稍后重新核对", "err");
+  } finally {
+    button.disabled = false;
+    button.textContent = "重新核对";
+  }
+}
+
+function syncAccountOnGameOpen(s) {
+  // A fast restart may reuse the same title without an intermediate closed frame.
+  if (s.genshin?.found === false) {
+    accountSyncRequested = false;
+    lastGamePid = undefined;
+    return;
+  }
+  if (s.inventory_scan?.running) return;
+  if (s.genshin?.pid && lastGamePid !== s.genshin.pid) {
+    lastGamePid = s.genshin.pid;
+    accountSyncRequested = false;
+  }
+  if (s.good_revision !== undefined && s.good_revision !== lastGoodRevision) {
+    if (document.getElementById("btnSyncLocal").disabled ||
+        ["waiting","importing"].includes(s.account_sync?.status) && accountSyncRequested) return;
+    lastGoodRevision = s.good_revision;
+    accountSyncRequested = false;
+  }
+  if (!accountSyncRequested && !s.overlay_running && s.genshin?.found && !s.genshin?.is_minimized) {
+    void syncLocalAccount();
+  }
+}
+
+let showcasePending = false;
+function renderShowcase(s) {
+  const opt = document.getElementById("autoShowcase");
+  const btn = document.getElementById("tv-ri-enka-sync");
+  const output = document.getElementById("showcaseResult");
+  const sync = s.account_sync || {};
+  const info = sync.showcase || {};
+  const supported = typeof s.auto_showcase === "boolean";
+  const busy = sync.status === "importing" || (sync.status === "waiting" && sync.message?.startsWith("正在"));
+  const remaining = Math.max(0, Math.ceil((info.retry_at || 0) - Date.now()/1000));
+  if (!showcasePending) opt.checked = s.auto_showcase === true;
+  opt.disabled = !supported || showcasePending;
+  btn.disabled = !supported || showcasePending || busy || remaining > 0 || s.inventory_scan?.running === true;
+  btn.textContent = busy ? "核对中…" : "导出并导入";
+  const note = info.message || "只包含已公开的角色，不含未装备物品。";
+  output.textContent = !supported ? "请重开控制中心以启用导出" :
+    busy || ["timeout","waiting_game","error"].includes(sync.status) ? sync.message :
+    note + (info.file ? " · " + info.file : "") + (remaining ? " · " + remaining + " 秒后可刷新" : "");
+}
+
+async function requestShowcase(saveSetting) {
+  if (showcasePending) return;
+  showcasePending = true;
+  const opt = document.getElementById("autoShowcase");
+  const enabled = opt.checked;
+  try {
+    if (saveSetting) {
+      const result = await api("/api/account/showcase-settings", {enabled});
+      if (!result.ok) throw new Error(result.error || "无法保存开关");
+      if (!enabled) return;
+    }
+    const r = await api("/api/account/showcase-export", {});
+    if (!r.ok) throw new Error(r.error || "无法启动导出");
+    if (r.already_running) toast("正在核对账号，请稍后查看导出结果", "warn");
+  } catch (err) { toast(err.message, "err"); }
+  finally { showcasePending = false; await refreshState(); }
+}
+async function refreshState() {
+  try {
+    const revision = inventoryRevision;
+    const s = await api("/api/state");
+    stateCache = s;
+    if (!inventoryPending && revision === inventoryRevision) renderInventoryScan(s.inventory_scan, s);
+    renderAccountSync(s.account_sync);
+    renderShowcase(s);
+    syncAccountOnGameOpen(s);
+    renderHome(s);
+    renderAccounts(s.accounts || {});
+    renderGateway(s.gateway || {});
+    renderSeason(s.season || {});
+  } catch {}
+}
+
+async function overlaySettings(page, changed = null) {
+  const controls = document.querySelectorAll("#page-" + page + " [data-setting]");
+  const note = document.getElementById(page === "gateway" ? "fastRequestsNotice" : "rotationPanelNotice");
+  if (changed && changed.disabled) return;
+  if (note.dataset.busy === "1") return;
+  note.dataset.busy = "1";
+  const enabledBefore = Array.from(controls).filter(c => !c.disabled);
+  controls.forEach(c => { c.disabled = true; });
+  note.textContent = "";
+  try {
+    const payload = changed ? { [changed.dataset.setting]: changed.getAttribute("aria-checked") !== "true" } : null;
+    const result = await api("/api/overlay/settings", payload);
+    if (!result.ok && result.status !== 404) {
+      throw new Error(result.error || "无法读取助手设置");
+    }
+    for (const control of controls) {
+      const state = control.parentElement.querySelector(".badge");
+      const enabled = result[control.dataset.setting];
+      if (typeof enabled !== "boolean") {
+        state.textContent = "需重开";
+        note.textContent = "当前控制中心仍在运行旧版服务。请在战斗结束后退出并重新打开控制中心，再调整灰色选项。";
+        continue;
+      }
+      control.setAttribute("aria-checked", String(enabled));
+      control.classList.toggle("on", enabled);
+      state.textContent = enabled ? "已开启" : "已关闭";
+      state.className = enabled ? "badge info" : "badge neutral";
+      control.disabled = false;
+      if (control === changed) {
+        const title = document.getElementById(control.getAttribute("aria-labelledby")).textContent;
+        toast(title + state.textContent, "ok");
+      }
+    }
+  } catch (err) {
+    if (changed) enabledBefore.forEach(c => { c.disabled = false; });
+    else controls.forEach(c => { c.parentElement.querySelector(".badge").textContent = "读取失败"; });
+    note.textContent = changed ? "保存失败，请重试。" : "无法读取设置，请重新进入此页。";
+  } finally {
+    note.dataset.busy = "0";
+  }
+}
+
+const diagnosticDescriptions = {
+  compact: "保留关键动作、推荐与错误。",
+  standard: "在精简基础上记录场景识别和请求耗时。",
+  detailed: "额外记录识别细节，战斗状态每秒最多采样 2 次，适合经常调试。",
+  full: "记录全量结构化事件和每帧战斗 HUD 数据，血量每秒最多采样 4 次。",
+};
+
+async function diagnosticSettings(save = false) {
+  const selector = document.getElementById("diagnosticLevel");
+  const desc = document.getElementById("diagnosticLevelDesc");
+  if (selector.dataset.busy === "1") return;
+  selector.dataset.busy = "1";
+  selector.disabled = true;
+  try {
+    const response = await api("/api/diagnostics/settings", save ? {level: selector.value} : null);
+    if (response.status === 404) {
+      desc.textContent = "请在战斗结束后重新打开控制中心以更改日志等级。";
+      return;
+    }
+    if (!response.ok || !Object.hasOwn(diagnosticDescriptions, response.level)) throw new Error();
+    if (!save) {
+      const full = selector.querySelector('option[value="full"]');
+      full.disabled = !response.levels?.includes("full");
+      full.textContent = full.disabled ? "全量（需重开控制中心）" : "全量（FULL）";
+    }
+    selector.dataset.saved = selector.value = response.level;
+    desc.textContent = diagnosticDescriptions[response.level];
+    document.getElementById("diagnosticLimits").textContent =
+      "诊断日志仅保存在本机，不保存截图。" + (response.level === "full"
+        ? "每日上限 256 MiB，最后 16 MiB 留给关键记录。"
+        : "每日上限 32 MiB。");
+    selector.disabled = false;
+    if (save) toast("日志等级已保存，运行中生效", "ok");
+  } catch {
+    if (save) {
+      selector.value = selector.dataset.saved;
+      selector.disabled = false;
+      toast("未能保存日志等级，已恢复原设置", "err");
+    } else {
+      desc.textContent = "无法读取日志等级，请重新进入此页。";
+    }
+  } finally {
+    selector.dataset.busy = "0";
+  }
+}
+
+async function planningRoutes(save = false) {
+  const el = id => document.getElementById(id);
+  const note = el("routeNotice"), button = el("btnSaveRoutes");
+  if (note.dataset.busy === "1" || (save && button.disabled)) return;
+  const fields = {choice:el("routeChoice"), team:el("routeTeam"), rotation:el("routeRotation"),
+                  guide:el("routeGuide"), precompute:el("routePrecompute"),
+                  split:el("routeSplit"), thinking_off:el("routeThinkingOff")};
+  const inputs = [...Object.values(fields), button];
+  const key = field => field.type === "checkbox" ? "checked" : "value";
+  const payload = save ? Object.fromEntries(Object.entries(fields).map(([k,v]) => [k,v[key(v)]])) : null;
+  note.dataset.busy = "1";
+  note.textContent = save ? "正在保存…" : "正在读取…";
+  inputs.forEach(e => e.disabled = true);
+  let available = save;
+  try {
+    const result = await api("/api/gateway/routes", payload);
+    if (!result.ok || !Object.entries(fields).every(([k,e]) =>
+        typeof result.routes?.[k] === (key(e) === "checked" ? "boolean" : "string"))) {
+      note.textContent = result.error || "当前控制中心不支持分阶段设置。";
+      return;
+    }
+    for (const [k,e] of Object.entries(fields)) e[key(e)] = result.routes[k];
+    available = true;
+    note.textContent = save ? "已保存，重启浮窗后生效。" : "更改只影响本机的在线规划。";
+  } catch {
+    note.textContent = save ? "保存失败，请重试。" : "读取失败，请重新进入此页。";
+  } finally {
+    note.dataset.busy = "0";
+    inputs.forEach(e => e.disabled = !available);
+  }
+}
+
+function switchPage(key) {
+  if (key === "gateway") planningRoutes();
+  if (key === "logs") diagnosticSettings();
+  if (key === "settings" || key === "gateway") overlaySettings(key);
+  document.querySelectorAll(".nav-item[data-page]").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-page") === key);
+  });
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.toggle("active", p.id === `page-${key}`);
+  });
+}
+
+function bindEvents() {
+  document.getElementById("btnSaveRoutes").addEventListener("click", () => planningRoutes(true));
+  document.getElementById("btnScanInventory").addEventListener("click", () => requestInventoryScan("scan"));
+  document.getElementById("inventoryAutoSwitch").addEventListener("click", () => requestInventoryScan("settings"));
+  document.getElementById("inventoryRefreshSwitch").addEventListener("click", () => requestInventoryScan("refresh"));
+  document.getElementById("diagnosticLevel").addEventListener("change", () => diagnosticSettings(true));
+  document.getElementById("btnSyncLocal").addEventListener("click", () => syncLocalAccount(true));
+  document.getElementById("autoShowcase").addEventListener("change", () => requestShowcase(true));
+  document.getElementById("tv-ri-enka-sync").addEventListener("click", () => requestShowcase(false));
+  document.getElementById("openOverlaySettings").addEventListener("click", () => switchPage("settings"));
+  document.querySelectorAll(".page [data-setting]").forEach(control => {
+    control.addEventListener("click", () => overlaySettings(control.closest(".page").id.slice(5), control));
+  });
+  document.getElementById("btnNavToggle").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("collapsed");
+  });
+  document.querySelectorAll(".nav-item[data-page]").forEach(b => {
+    b.addEventListener("click", () => switchPage(b.getAttribute("data-page")));
+  });
+  document.querySelectorAll("[data-toggle-exp]").forEach(el => {
+    el.addEventListener("click", () => {
+      document.getElementById(el.getAttribute("data-toggle-exp")).classList.toggle("open");
+    });
+  });
+
+  document.getElementById("btnRecognizeNow")?.addEventListener("click", async () => {
+    try {
+      const r = await api("/api/overlay/recognize_now", {});
+      toast(r.ok ? "已触发强制立即识别" : (r.error || "触发失败"), r.ok ? "ok" : "err");
+    } catch (e) {
+      toast("触发识别请求失败", "err");
+    }
+  });
+  const btnToggleOverlay = document.getElementById("btnToggleOverlay");
+  btnToggleOverlay.addEventListener("click", () => withBusy(btnToggleOverlay, async () => {
+    if (stateCache && stateCache.overlay_running) {
+      const r = await api("/api/overlay/stop", {});
+      toast(r.ok ? "已停止金色浮窗" : (r.error || "停止失败"), r.ok ? "info" : "err");
+    } else {
+      const r = await api("/api/overlay/start", {});
+      toast(r.ok ? "已启动金色浮窗" : (r.error || "启动失败"), r.ok ? "ok" : "err");
+    }
+    await refreshState();
+  }));
+
+  document.getElementById("btnLockUid").addEventListener("click", async () => {
+    const uid = (document.getElementById("inpManualUid").value || "").trim();
+    if (!/^\d{6,12}$/.test(uid)) { toast("请输入有效的数字 UID（6-12 位）", "err"); return; }
+    const r = await api("/api/accounts/select", { uid });
+    if (r.ok) { renderAccounts(r.accounts); toast(`已锁定 UID ${uid}`, "ok"); }
+    else toast(r.error || "锁定失败", "err");
+  });
+
+  document.getElementById("selAccount").addEventListener("change", async (e) => {
+    if (!e.target.value) return;
+    const r = await api("/api/accounts/select", { uid: e.target.value });
+    if (r.ok) { renderAccounts(r.accounts); toast(`已切换账号 ${e.target.value}`, "ok"); }
+    else toast(r.error || "切换失败", "err");
+  });
+
+  const btnExportGood = document.getElementById("btnExportGood");
+  const btnExportSeen = document.getElementById("btnExportSeen");
+  btnExportSeen.addEventListener("click", () => withBusy(btnExportSeen, async () => {
+    const uid = btnExportGood.dataset.uid || "";
+    const output = document.getElementById("seenExportResult");
+    try {
+      const result = await api("/api/accounts/export_sightings", {uid});
+      if (btnExportGood.dataset.uid !== uid) return;
+      output.textContent = result.ok ? "已导出 " + result.count + " 名已见角色到 " + result.path : result.error;
+    } catch {
+      output.textContent = "导出失败，请核对当前账号和目录权限";
+    }
+  }));
+  btnExportGood.addEventListener("click", () => withBusy(btnExportGood, async () => {
+    const uid = btnExportGood.dataset.uid || "";
+    const output = document.getElementById("goodExportResult");
+    if (!/^\d{6,12}$/.test(uid)) { toast("请先锁定 UID", "warn"); return; }
+    output.textContent = "正在检查本地数据…";
+    try {
+      const result = await api("/api/accounts/export_good", { uid });
+      if (btnExportGood.dataset.uid !== uid) return;
+      if (!result.ok) {
+        output.textContent = result.error || "导出失败";
+        toast(output.textContent, "warn");
+        return;
+      }
+      output.textContent = "文件已保存到 " + result.path;
+      toast("已导出 GOOD.json，文件路径可复制", "ok");
+    } catch (err) {
+      output.textContent = "导出失败 " + err.message;
+    }
+  }));
+
+  const btnImportGood = document.getElementById("btnImportGood");
+  btnImportGood.addEventListener("click", () => withBusy(btnImportGood, async () => {
+    const path = document.getElementById("inpGoodPath").value.trim();
+    const uid = (document.getElementById("inpManualUid").value || "").trim();
+    const payload = uid ? { path, uid } : { path };
+    const r = await api("/api/accounts/import_good", payload);
+    if (r.ok) { renderAccounts(r.accounts); toast(`导入成功：${r.count} 个角色`, "ok"); }
+    else toast(r.error || "导入失败", "err");
+  }));
+
+  const btnSaveGw = document.getElementById("btnSaveGw");
+  btnSaveGw.addEventListener("click", () => withBusy(btnSaveGw, async () => {
+    const payload = {
+      provider: _selectedGwProvider || "siliconflow",
+      base_url: document.getElementById("inpBaseUrl").value.trim(),
+      model: document.getElementById("inpModel").value.trim(),
+      api_key: document.getElementById("inpApiKey").value.trim(),
+    };
+    const r = await api("/api/gateway/save", payload);
+    if (r.ok) {
+      _gwDirty = false;
+      document.getElementById("inpApiKey").value = "";
+      renderGateway(r.gateway);
+      toast(`已切换并保存：${r.gateway.provider_label || r.gateway.provider}`, "ok");
+    } else toast(r.error || "保存失败", "err");
+  }));
+
+  const btnTestGw = document.getElementById("btnTestGw");
+  btnTestGw.addEventListener("click", () => withBusy(btnTestGw, async () => {
+    document.getElementById("gwTestResult").textContent = "测试中…";
+    const r = await api("/api/gateway/test", {});
+    if (r.ok) {
+      document.getElementById("gwTestResult").textContent = `网关响应正常 · HTTP ${r.status} · ${r.latency_ms}ms · 尚未测试文字规划`;
+      toast("网关连接成功", "ok");
+    } else {
+      document.getElementById("gwTestResult").textContent = `测试失败：${r.error || "未知错误"}`;
+      toast(r.error || "网关测试失败", "err");
+    }
+  }));
+
+  document.getElementById("selSeason").addEventListener("change", async (e) => {
+    const r = await api("/api/season/select", { season_id: e.target.value || null });
+    if (r.ok) { renderSeason(r.season); toast("赛季策略已更新", "ok"); }
+    else toast(r.error || "切换失败", "err");
+  });
+
+  async function doSelfCheck() {
+    switchPage("logs");
+    const badge = document.getElementById("selfCheckBadge");
+    badge.textContent = "检查中…"; badge.className = "badge info";
+    const r = await api("/api/self_check", {});
+    if (r.ok) {
+      badge.textContent = "PASS"; badge.className = "badge ok";
+      document.getElementById("selfCheckDesc").textContent = "合成画面自检全部通过";
+      toast("合成画面自检 PASS", "ok");
+    } else {
+      badge.textContent = "WARN/FAIL"; badge.className = "badge err";
+      document.getElementById("selfCheckDesc").textContent = r.error || `退出码 ${r.returncode}`;
+      toast("自检发现异常，请查看下方日志", "warn");
+    }
+    pollLogs();
+  }
+  const btnRunSelfCheck = document.getElementById("btnRunSelfCheck");
+  btnRunSelfCheck.addEventListener("click", () => withBusy(btnRunSelfCheck, doSelfCheck));
+  const btnQuickSelfCheck = document.getElementById("btnQuickSelfCheck");
+  btnQuickSelfCheck.addEventListener("click", () => withBusy(btnQuickSelfCheck, doSelfCheck));
+
+  document.getElementById("btnClearLogs").addEventListener("click", async () => {
+    const r = await api("/api/logs/clear", {});
+    if (r && typeof r.seq === "number") lastLogSeq = r.seq;
+    document.getElementById("logConsole").innerHTML = "";
+    toast("日志已清空", "info");
+  });
+
+  // ---- Scoped Irminsul & Roster Import handlers ----
+  const elRiDot = document.getElementById("tv-ri-dot");
+  const elRiStatus = document.getElementById("tv-ri-status-text");
+  const elRiMeta = document.getElementById("tv-ri-meta");
+  const elRiIssues = document.getElementById("tv-ri-issues");
+  const elRiDrawer = document.getElementById("tv-ri-quick-drawer");
+  const elRiChips = document.getElementById("tv-ri-entry-chips");
+  const quickEntries = [];
+
+  function setRiState(dotKind, statusText, metaText, issuesText) {
+    if (elRiDot) elRiDot.className = "tv-ri-dot" + (dotKind ? " " + dotKind : "");
+    if (elRiStatus) elRiStatus.textContent = statusText;
+    if (metaText !== undefined && elRiMeta) elRiMeta.textContent = metaText;
+    if (issuesText !== undefined && elRiIssues) elRiIssues.textContent = issuesText;
+  }
+  function getLockedUid() {
+    const uidEl = document.getElementById("inpManualUid");
+    const selEl = document.getElementById("selAccount");
+    return ((uidEl && uidEl.value) || (selEl && selEl.value) || (stateCache && stateCache.accounts && stateCache.accounts.active_uid) || "").trim();
+  }
+
+  const btnCancelScan = document.getElementById("tv-ri-irminsul-cancel");
+  function setCancelVisible(visible) {
+    if (btnCancelScan) btnCancelScan.style.display = visible ? "inline-flex" : "none";
+  }
+  function formatStageText(job) {
+    const stage = String((job && job.stage) || "");
+    const pkt = Number((job && job.packets) || 0);
+    const elapsed = Number((job && job.elapsed_sec) || 0);
+    const cnt = Number((job && job.roster_count) || 0);
+    const stageNames = {
+      starting: "正在初始化无头抓包",
+      capture_ready: "抓包就绪",
+      capturing: pkt > 0 ? `已捕获数据包（${pkt}）` : "已捕获数据包",
+      settling: "等待稳定",
+      importing: "正在自动导入",
+      done: `已自动导入 ${cnt} 个角色`,
+      cancelled: "已取消导出",
+      headless_missing: "未部署无头核心",
+      requires_admin: "需要管理员权限",
+      error: "导出出错",
+    };
+    const label = stageNames[stage] || (job && job.message) || "处理中…";
+    const metaParts = [];
+    if (job && job.running) {
+      metaParts.push("阶段：抓包就绪 → 已捕获数据包 → 等待稳定 → 自动导入");
+      if (pkt > 0) metaParts.push(`数据包 ${pkt}`);
+      if (elapsed > 0) metaParts.push(`已耗时 ${elapsed.toFixed(1)}s`);
+    } else if (job && job.message) {
+      metaParts.push(job.message);
+    }
+    return { label, meta: metaParts.join(" · ") };
+  }
+
+  function stopIrminsulAutoWatch() {
+    if (_irminsulWatchTimer) {
+      clearInterval(_irminsulWatchTimer);
+      _irminsulWatchTimer = null;
+    }
+    _irminsulWatchCount = 0;
+    _irminsulWatchSince = 0;
+    setCancelVisible(false);
+  }
+  function startIrminsulJobPoll() {
+    if (_irminsulWatchTimer) return;
+    setCancelVisible(true);
+    _irminsulWatchTimer = setInterval(async () => {
+      _irminsulWatchCount += 1;
+      try {
+        const st = await api("/api/irminsul/status");
+        const job = (st && st.job) || {};
+        if (job.running) {
+          const fmt = formatStageText(job);
+          setRiState("accent", fmt.label, fmt.meta, "");
+          setCancelVisible(true);
+          return;
+        }
+        stopIrminsulAutoWatch();
+        if (stateCache && stateCache.accounts) {
+          const accRes = await api("/api/accounts");
+          if (accRes && accRes.ok) renderAccounts(accRes);
+        }
+        if (job.status === "imported") {
+          setRiState("ok", `已自动导入 ${job.roster_count || 0} 个角色`, job.message || "导入完成", "");
+          toast(`已自动导入 ${job.roster_count || 0} 个角色`, "ok");
+        } else if (job.status === "cancelled") {
+          setRiState("warn", "已取消导出", job.message || "已清理临时文件", "");
+          toast("已取消导出", "info");
+        } else if (job.status === "headless_missing") {
+          setRiState("warn", "未部署无头核心", job.message || "请等待无头核心部署，或点击「选择 GOOD.json」手动导入", "");
+        } else if (job.status === "requires_admin") {
+          setRiState("warn", "需要管理员权限", job.message || "", "");
+        } else if (job.status === "error") {
+          setRiState("err", "无头导出失败", job.last_error || job.message || "", "");
+          toast(job.last_error || job.message || "无头导出失败", "err");
+        }
+      } catch (_err) {
+        // Keep polling gently on transient network hiccup
+      }
+    }, 1000);
+  }
+
+  function handleAsyncScanResponse(r) {
+    if (r.accounts) renderAccounts(r.accounts);
+    if (r.status === "started" || r.status === "already_running") {
+      const fmt = formatStageText(r.job || { running: true, stage: "starting", message: r.message });
+      setRiState("accent", fmt.label, fmt.meta || r.message || "", "");
+      startIrminsulJobPoll();
+    } else if (r.status === "imported") {
+      stopIrminsulAutoWatch();
+      setRiState("ok", `已自动导入 ${r.roster_count || 0} 个角色`, `来源：${r.good_path || "tv_capture_core"}`, "");
+      toast(`已自动导入 ${r.roster_count || 0} 个角色`, "ok");
+    } else if (r.status === "headless_missing") {
+      stopIrminsulAutoWatch();
+      setRiState("warn", "未部署无头核心", r.message || "请等待无头核心部署，或点击「选择 GOOD.json」手动导入", "");
+      toast(r.message || "未部署无头核心", "warn");
+    } else if (r.status === "requires_admin") {
+      stopIrminsulAutoWatch();
+      setRiState("warn", "需要管理员权限", r.message || "", "");
+      toast(r.message || "需要管理员权限", "warn");
+    } else if (r.status === "skipped_already_done" || r.status === "skipped_not_empty" || r.status === "skipped_no_confirm") {
+      stopIrminsulAutoWatch();
+      setRiState("warn", r.message || r.status, "", "");
+      toast(r.message || "已跳过本次首启扫描", "info");
+    } else {
+      stopIrminsulAutoWatch();
+      setRiState("err", r.status || "启动失败", r.message || "", "");
+      toast(r.message || "导号启动失败", "err");
+    }
+  }
+
+  const btnFirstRun = document.getElementById("tv-ri-firstrun-btn");
+  btnFirstRun?.addEventListener("click", () => withBusy(btnFirstRun, async () => {
+    const uid = getLockedUid() || "default";
+    setRiState("accent", "正在启动无头导号…", "抓包就绪 → 已捕获数据包 → 等待稳定 → 自动导入", "");
+    try {
+      const r = await api("/api/irminsul/first-run", { uid, user_confirmed: true, allow_gui_fallback: false });
+      handleAsyncScanResponse(r);
+    } catch (e) {
+      stopIrminsulAutoWatch();
+      setRiState("err", "首启扫描异常", String(e.message || e), "");
+    }
+  }));
+
+  const btnManualScan = document.getElementById("tv-ri-irminsul-scan");
+  btnManualScan?.addEventListener("click", () => withBusy(btnManualScan, async () => {
+    const uid = getLockedUid() || "default";
+    setRiState("accent", "正在启动无头导号…", "抓包就绪 → 已捕获数据包 → 等待稳定 → 自动导入", "");
+    try {
+      const r = await api("/api/irminsul/manual-scan", { uid, allow_gui_fallback: false });
+      handleAsyncScanResponse(r);
+    } catch (e) {
+      stopIrminsulAutoWatch();
+      setRiState("err", "导号请求异常", String(e.message || e), "");
+    }
+  }));
+
+  btnCancelScan?.addEventListener("click", () => withBusy(btnCancelScan, async () => {
+    try {
+      const r = await api("/api/irminsul/cancel", {});
+      stopIrminsulAutoWatch();
+      if (r && r.accounts) renderAccounts(r.accounts);
+      setRiState("warn", "已取消导出", "已终止无头抓包并清理临时文件", "");
+      toast("已取消导出", "info");
+    } catch (e) {
+      setRiState("err", "取消导出失败", String(e.message || e), "");
+    }
+  }));
+
+  document.getElementById("tv-ri-auto-import")?.addEventListener("click", async () => {
+    stopIrminsulAutoWatch();
+    const uid = getLockedUid() || "";
+    const r = await api("/api/irminsul/auto-import", { uid });
+    if (r.ok) {
+      if (r.accounts) renderAccounts(r.accounts);
+      setRiState("ok", r.message, `角色 ${r.roster_count || 0} · 武器 ${r.detailed_counts.weapons} · 圣遗物 ${r.detailed_counts.artifacts}`, "");
+      toast(r.message, "ok");
+    } else {
+      setRiState("warn", "未找到可导入的 GOOD.json", r.error || "", "");
+      toast(r.error || "未找到 GOOD.json", "warn");
+    }
+  });
+
+  async function importSelectedGood(readText, filename, fromClipboard) {
+    const uid = getLockedUid();
+    if (!/^\d{6,12}$/.test(uid)) { setRiState("err", "请先锁定有效 UID", undefined, "缺少 UID"); return; }
+    try {
+      const text = await readText();
+      if (!text || text.length > 32*1024*1024) throw new Error("数据为空或超过 32 MB");
+      let payload;
+      try { payload = JSON.parse(text.replace(/^\uFEFF/, "")); }
+      catch { throw new Error("请提供完整的 GOOD JSON 数据"); }
+      if (payload?.format !== "GOOD") throw new Error("没有识别到 GOOD 格式");
+      if (uid !== getLockedUid()) throw new Error("当前账号已变化，请重新导入");
+      if (fromClipboard && !window.confirm(`将剪贴板中的 GOOD 导入账号 ${uid}？\n角色 ${payload.characters?.length || 0} · 武器 ${payload.weapons?.length || 0} · 圣遗物 ${payload.artifacts?.length || 0}`)) return;
+      const res = await api("/api/roster/import-good", { uid, payload, filename });
+      if (!res.ok) {
+        setRiState("err", `GOOD 校验拦截（${res.error_count || 0} 错误）`, undefined, res.error || "");
+        return;
+      }
+      if (res.accounts) renderAccounts(res.accounts);
+      setRiState("ok", `已导入 ${res.counts.characters} 角色 / ${res.counts.weapons} 武器 / ${res.counts.artifacts} 圣遗物`, `来源：${res.import_source} · ${res.updated_at || "刚刚"}`, res.warning_count ? `${res.warning_count} 条校验提醒` : "");
+      toast(`GOOD 导入成功：${res.counts.characters} 角色`, "ok");
+    } catch (err) {
+      setRiState("err", "GOOD.json 读取失败", undefined, String(err.message || err));
+    }
+  }
+  document.getElementById("tv-ri-good-file")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try { await importSelectedGood(() => file.text(), file.name, false); }
+    finally { e.target.value = ""; }
+  });
+  document.getElementById("tv-ri-paste-good")?.addEventListener("click", async () => {
+    if (!navigator.clipboard?.readText) {
+      setRiState("warn", "当前窗口不支持读取剪贴板", "请改用选择 GOOD.json", "");
+      return;
+    }
+    await importSelectedGood(() => navigator.clipboard.readText(), "clipboard.json", true);
+  });
+
+
+  document.getElementById("tv-ri-toggle-quick")?.addEventListener("click", () => {
+    elRiDrawer?.classList.toggle("open");
+  });
+
+  function renderRiChips() {
+    if (!elRiChips) return;
+    elRiChips.innerHTML = "";
+    quickEntries.forEach((item, idx) => {
+      const span = document.createElement("span");
+      span.className = "tv-ri-chip";
+      span.textContent = `${item.char_key} · C${item.constellation} · ${item.tier} `;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "×";
+      del.addEventListener("click", () => { quickEntries.splice(idx, 1); renderRiChips(); });
+      span.appendChild(del);
+      elRiChips.appendChild(span);
+    });
+  }
+
+  document.getElementById("tv-ri-add-entry")?.addEventListener("click", () => {
+    const inp = document.getElementById("tv-ri-char-key");
+    const key = (inp && inp.value || "").trim();
+    if (!key) return;
+    quickEntries.push({
+      char_key: key,
+      constellation: Number(document.getElementById("tv-ri-cons").value),
+      tier: document.getElementById("tv-ri-tier").value,
+    });
+    inp.value = "";
+    renderRiChips();
+  });
+
+  document.getElementById("tv-ri-save-quick")?.addEventListener("click", async () => {
+    const uid = getLockedUid();
+    if (!/^\d{6,12}$/.test(uid)) { setRiState("err", "请先锁定有效 UID", undefined, "缺少 UID"); return; }
+    if (quickEntries.length === 0) { setRiState("warn", "请先添加至少 1 名角色", undefined, "零硬编码"); return; }
+    const res = await api("/api/roster/quick-check", { uid, entries: quickEntries });
+    if (res.ok) {
+      if (res.accounts) renderAccounts(res.accounts);
+      setRiState("ok", `快速勾选已保存：${res.counts.characters} 名角色`, "来源：manual_quick_check（估算档位）", "");
+      toast("快速勾选已保存", "ok");
+    } else {
+      setRiState("err", "保存快速勾选失败", undefined, res.error || "");
+    }
+  });
+}
+
+mountIcons();
+bindEvents();
+refreshState();
+pollLogs();
+setInterval(refreshState, 2500);
+setInterval(pollLogs, 700);
+</script>
+</body>
+</html>

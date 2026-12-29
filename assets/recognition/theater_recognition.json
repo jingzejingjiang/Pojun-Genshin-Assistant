@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "reference_resolution": [1920, 1080],
+  "debounce_frames": 2,
+  "dhash64_static_threshold": 2,
+  "states": [
+    {
+      "id": "theater_home",
+      "priority": 880,
+      "label_zh": "剧诗主页",
+      "forbid_card_ocr": true,
+      "header_keywords": ["幻想真境剧诗", "幻想真境劇詩"]
+    },
+    {
+      "id": "run_confirm_modal",
+      "priority": 1000,
+      "label_zh": "开局确认（队伍配置）",
+      "forbid_card_ocr": true,
+      "banner_keywords": ["挑战开始后", "确认开始", "装备与状态将被锁定"],
+      "mode_keywords": ["月谕模式", "卓越模式"],
+      "weak_header_hints": ["伍配", "队配", "配置"]
+    },
+    {
+      "id": "arcana_challenge",
+      "priority": 850,
+      "label_zh": "圣牌挑战",
+      "forbid_card_ocr": true,
+      "header_keywords": ["圣牌挑战", "月谕圣牌"]
+    },
+    {
+      "id": "summary",
+      "priority": 800,
+      "label_zh": "演出结算",
+      "forbid_card_ocr": true,
+      "header_keywords": ["演出结算", "挑战结束", "演出完成"]
+    },
+    {
+      "id": "stage_card_select",
+      "priority": 700,
+      "label_zh": "选卡规划",
+      "forbid_card_ocr": false,
+      "header_keywords": ["选择事件", "演出事件", "奇妙助益", "辉彩祝福"]
+    },
+    {
+      "id": "team_setup",
+      "priority": 600,
+      "label_zh": "队伍配置",
+      "forbid_card_ocr": true,
+      "header_keywords": ["队伍配置", "演出阵容", "选择演出", "角色配置", "编队", "阵容"],
+      "weak_header_hints": ["伍配", "队配", "配置"]
+    },
+    {
+      "id": "difficulty_select",
+      "priority": 500,
+      "label_zh": "难度选择",
+      "forbid_card_ocr": true,
+      "header_keywords": ["难度选择", "难度"],
+      "mode_keywords": ["月谕模式", "卓越模式"]
+    },
+    {
+      "id": "combat",
+      "priority": 400,
+      "label_zh": "战斗中",
+      "forbid_card_ocr": true
+    },
+    {
+      "id": "unknown",
+      "priority": 0,
+      "label_zh": "待命",
+      "forbid_card_ocr": true
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "season_id": "2026-12",
+  "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "game_version": "7.2"
+  },
+  "data_scope": "official_fixed_rules_only",
+  "elements": ["Pyro", "Hydro", "Geo"],
+  "elements_zh": ["火", "水", "岩"],
+  "official_opening_cast": [
+    {"slot": 1, "name_zh": "阿蕾奇诺", "name_en": "Arlecchino", "element": "Pyro"},
+    {"slot": 2, "name_zh": "班尼特", "name_en": "Bennett", "element": "Pyro"},
+    {"slot": 3, "name_zh": "芙宁娜", "name_en": "Furina", "element": "Hydro"},
+    {"slot": 4, "name_zh": "行秋", "name_en": "Xingqiu", "element": "Hydro"},
+    {"slot": 5, "name_zh": "娜维娅", "name_en": "Navia", "element": "Geo"},
+    {"slot": 6, "name_zh": "叶洛亚", "name_en": "Illuga", "element": "Geo"}
+  ],
+  "official_special_guests": [
+    {"name_zh": "恰斯卡", "name_en": "Chasca"},
+    {"name_zh": "瓦雷莎", "name_en": "Varesa"},
+    {"name_zh": "基尼奇", "name_en": "Kinich"},
+    {"name_zh": "伊安珊", "name_en": "Iansan"}
+  ],
+  "modes": {
+    "lunar": {
+      "regular_acts": 10,
+      "arcana_challenges": 2,
+      "base_roster_size": 28,
+      "max_extra_characters": 4,
+      "max_roster_size": 32,
+      "support_cast_limit": 1,
+      "support_cast_uses": 2
+    },
+    "visionary": {
+      "regular_acts": 10,
+      "arcana_challenges": 0,
+      "base_roster_size": 22,
+      "max_extra_characters": 4,
+      "max_roster_size": 26,
+      "support_cast_limit": 1,
+      "support_cast_uses": 2
+    }
+  },
+  "blessing_rules": {
+    "primary_reactions": ["Vaporize", "Lunar-Crystallize"],
+    "hydro_crystal_boon": {
+      "duration_sec": 9,
+      "hydro_geo_dmg_bonus_pct": 70,
+      "lunar_crystallize_bonus_pct": 75
+    }
+  },
+  "bosses": [
+    {
+      "act": 3,
+      "level": 90,
+      "name_zh": "实验性场力发生装置",
+      "name_en": "Experimental Field Generator",
+      "mechanics": "重力降低场便于下落攻击；芒性攻击可关闭力场",
+      "counter_tags": ["Pneuma", "Plunge", "Vaporize"]
+    },
+    {
+      "act": 6,
+      "level": 92,
+      "name_zh": "历经百战的算力增幅器",
+      "name_en": "Veteran Arithmetic Enhancer Mek",
+      "mechanics": "开场展开岩护盾且触发重力降低场，需优先破盾",
+      "counter_tags": ["Geo", "Claymore", "Plunge"]
+    },
+    {
+      "act": 8,
+      "level": 95,
+      "name_zh": "蕴光月守宫",
+      "name_en": "Radiant Moongecko",
+      "mechanics": "破盾后施加暴击率-100%减益，需全队奶满血解除",
+      "counter_tags": ["TeamHealer", "FullHP"]
+    },
+    {
+      "act": 10,
+      "level": 100,
+      "name_zh": "贪食匿叶龙山王",
+      "name_en": "Gluttonous Yumkasaur Mountain King",
+      "mechanics": "投掷火榴果，用火元素点燃可对Boss造成高额额外伤害",
+      "counter_tags": ["Pyro", "IgniteFlamegranate"]
+    }
+  ],
+  "arcana_challenges": [
+    {
+      "id": "arcana_1",
+      "level": 100,
+      "enemies_zh": ["黯色空壳·旗令", "黯色空壳·破阵", "黯色空壳·近卫"],
+      "mechanics": "限时击杀18名轮换波次敌人，需持续输出与稳定续航"
+    },
+    {
+      "id": "arcana_2",
+      "level": 100,
+      "enemies_zh": ["圣骸毒蝎", "圣骸牙兽", "圣骸角鳄", "圣骸赤鹫"],
+      "mechanics": "高血量高攻击波次，需高爆发平稳循环"
+    }
+  ],
+  "sources": [
+    "https://www.hoyolab.com/article/47342395",
+    "https://www.enjoygm.com/zh-TW/blog/genshin-impact/genshin-imaginarium-theater-guide-2026-dec",
+    "https://insider-gaming.com/genshin-impact-imaginarium-theater-7-2-guide-december-2026/",
+    "https://www.sportskeeda.com/esports/genshin-impact-imaginarium-theater-december-2026-enemies-buffs-best-characters"
+  ]
+}

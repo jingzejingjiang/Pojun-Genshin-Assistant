@@ -1,0 +1,15 @@
+{
+ "simulation_only": true,
+ "fixture_id": "synthetic-alpha",
+ "templates": {
+   "practice-intro": ["intro"],
+   "practice-wave": ["practice"],
+   "practice-guard": ["practice"],
+   "practice-final": ["final"]
+ },
+ "slots": [
+   {"name": "act-1", "requires": ["intro"], "pinned": "practice-intro"},
+   {"name": "act-2", "requires": ["practice"], "choices": ["practice-wave", "practice-guard", "practice-final"]},
+   {"name": "act-3", "requires": ["final"], "pinned": "practice-final"}
+ ]
+}

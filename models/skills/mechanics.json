@@ -1,0 +1,117 @@
+{
+  "sources": {
+    "skills": "genshin-db 5.2.18",
+    "gcsim": "https://github.com/genshinsim/gcsim/tree/f9fe5f2da083fcf4f6af957a79c309483349f3ca/internal/characters",
+    "mode": "技能条件静态核对，不代表伤害模拟或实机命中",
+    "resource_check": "docs/mavuika-gcsim.md · gcsim v2.52.1 spirit0/guide.sample.json 与 original_2.sample.json 的 energy.particle、action.swap 和战意记录",
+    "fighting_spirit": "https://github.com/genshinsim/gcsim/blob/v2.52.1/internal/characters/mavuika/burst.go"
+  },
+  "resources": {
+    "arlecchino": {
+      "kind": "ordered_state",
+      "note": "E施加勒令，可先切队友。重击回收后再普攻。Q会回收勒令并消耗契约，自疗后需重新准备。",
+      "source": "https://keqingmains.com/q/arlecchino-quickguide/",
+      "actions": {
+        "E": {"grant": ["血偿勒令"], "upgrade_after_s": 5},
+        "重击": {"consume": ["血偿勒令"], "grant": ["生命之契"]},
+        "Q": {"reset": ["血偿勒令", "生命之契"], "reset_cooldowns": ["E"]},
+        "普攻": {"requires": ["生命之契"]}
+      }
+    },
+    "bennett": {
+      "kind": "skill_particles",
+      "note": "点按E需命中产球。自充可让Q动画覆盖接球，转给队友时明确接球人。"
+    },
+    "mavuika": {
+      "kind": "alternative_burst",
+      "setup_term": "夜魂",
+      "note": "Q需至少一半战意，靠队伍消耗夜魂或普攻命中积累。元素微粒不能补战意。"
+    },
+    "skirk": {
+      "kind": "alternative_burst",
+      "note": "常态Q需至少五十点蛇之狡谋，七相一闪中替换Q，按实际状态核对。"
+    },
+    "xilonen": {
+      "kind": "on_hit",
+      "note": "转化采样至少两枚时，E后至少两次有效普攻或下落命中再切人。点按次数不证明命中。"
+    }
+  },
+  "field_modes": [
+    {
+      "actor": "chasca", "trigger": "E", "state": "夜魂加持·悬浮",
+      "attacks": ["重击"], "sustained": true, "flight_exit": "E",
+      "note": "E后同次站场用重击@秒数持续蓄力多轮射击。火水冰雷队友影响转化，核对敌方免疫。普攻点按不可替代。再次E退出悬浮，长按E为下落攻击，均不写入循环。",
+      "source": "https://keqingmains.com/q/chasca-quickguide/"
+    },
+    {
+      "actor": "zibai", "trigger": "E", "state": "月转时隙",
+      "attacks": ["普攻", "重击", "E", "长按E"], "source_files": ["skill.go", "attack.go", "burst.go"],
+      "note": "Q有独立伤害并可延长状态，不能替代灵驹飞踏或普重攻击。"
+    },
+    {"actor": "yoimiya", "trigger": "E", "state": "庭火焰硝", "attacks": ["普攻"]},
+    {"actor": "kamisatoayato", "trigger": "E", "state": "泷廻鉴花", "attacks": ["普攻"]},
+    {"actor": "clorinde", "trigger": "E", "state": "夜巡", "attacks": ["普攻", "E", "长按E"]},
+    {"actor": "wriothesley", "trigger": "E", "state": "寒烈的惩裁", "attacks": ["普攻"]},
+    {"actor": "cyno", "trigger": "Q", "state": "启途誓使", "attacks": ["普攻", "重击", "下落攻击", "E", "长按E"]},
+    {"actor": "xiao", "trigger": "Q", "state": "夜叉傩面", "attacks": ["普攻", "重击", "下落攻击"]},
+    {"actor": "aratakiitto", "trigger": "Q", "state": "怒目鬼王", "attacks": ["普攻", "重击", "下落攻击", "E", "长按E"]},
+    {"actor": "razor", "trigger": "Q", "state": "雷狼", "attacks": ["普攻"]},
+    {"actor": "sethos", "trigger": "Q", "state": "寂想瞑影", "attacks": ["普攻"]},
+    {"actor": "freminet", "trigger": "Q", "state": "潜猎模式", "attacks": ["E", "长按E", "普攻"]},
+    {
+      "actor": "raidenshogun", "trigger": "Q", "state": "梦想一心", "attacks": ["普攻", "重击", "下落攻击"],
+      "severity": "hints", "note": "可计入首刀伤害，不能计入后续命中回能。"
+    }
+  ],
+  "rules": [
+    {
+      "actor": "xilonen", "trigger": "E", "elements": "火水冰雷", "min_allies": 2,
+      "scope": "field", "requires": ["普攻", "下落攻击"], "severity": "risks",
+      "message": "可转化至少2枚采样，E后离场前没有普攻或下落攻击。常规夜魂45/90，每次天赋命中回35，需至少2次有效命中激活全采样。",
+      "min_hits": 2, "hit_frame": 37, "timing": "采样触发需要两次有效命中，当前普攻最短时间不足基础动作第2击约0.62秒，可能提前中断。",
+      "source_files": ["xilonen.go", "skill.go", "asc.go", "attack.go"]
+    },
+    {
+      "actor": "xilonen", "trigger": "E|Q", "elements": "火水冰雷", "max_allies": 1,
+      "message": "转化采样少于2枚，普攻不会通过该天赋回夜魂，Q为追加攻击。勿按后台全采样减抗或治疗计算。",
+      "source_files": ["xilonen.go", "asc.go", "burst.go"]
+    },
+    {
+      "actor": "xingqiu", "trigger": "Q", "scope": "team", "requires": ["普攻"], "severity": "risks",
+      "message": "整轮没有明确普攻，不能按普攻连携计算剑雨输出。",
+      "source_files": ["xingqiu.go", "burst.go"]
+    },
+    {
+      "actor": "yelan", "trigger": "Q", "scope": "team", "requires": ["普攻"],
+      "message": "未见普攻，核对Q协同攻击实际触发次数，不能按全程连续触发计算。",
+      "source_files": ["yelan.go", "burst.go"]
+    },
+    {
+      "actor": "zibai", "trigger": "E", "consecutive": 2,
+      "message": "月转时隙中再次E需要70浮光。1命开E可获得100，未知命座时不能假定连续E就绪。",
+      "source_files": ["zibai.go", "cons.go", "skill.go"]
+    },
+    {
+      "actor": "navia", "trigger": "E|长按E", "consecutive": 2,
+      "message": "连续射击要分别核对战技次数及弹片来源。首发通常清空弹片，6命可保留超过3枚的部分。",
+      "source_files": ["skill.go"]
+    },
+    {
+      "actor": "zibai", "trigger": "E|Q", "elements": "水", "max_allies": 0,
+      "message": "队友没有水元素来源，月结晶反应依赖环境或敌人附水。技能自带的月结晶伤害另计。"
+    },
+    {
+      "actor": "illuga", "trigger": "E", "scope": "actor", "requires": ["Q"],
+      "message": "仅E可触发天赋，但本轮未开Q，勿计入新一轮夜莺之歌层数。",
+      "source_files": ["burst.go"]
+    },
+    {
+      "actor": "zhongli", "trigger": "E", "scope": "actor", "requires": ["长按E"],
+      "message": "点按E没有玉璋护盾，若依赖护盾请确认长按或其他来源。"
+    },
+    {
+      "actor": "arlecchino", "trigger": "E", "scope": "actor", "requires": ["重击"],
+      "message": "未见重击回收勒令，核对敌人被击败或已有生命之契等来源。"
+    }
+  ]
+}

@@ -1,0 +1,1523 @@
+{
+  "UI_MonsterIcon_Lava_Liquid": {
+    "fact": "流燃体常态火抗70%。若由火伤主攻，需说明如何处理高火抗。此信息只适用于已确认的流燃体。",
+    "source": "https://wiki.biligame.com/ys/熔岩游像·流燃体",
+    "high_res": {
+      "Pyro": 70
+    }
+  },
+  "UI_MonsterIcon_Lava_Solid": {
+    "fact": "熔岩游像·蚀土者常态火抗70%、岩抗70%。建议优先使用水、冰、雷等非火岩元素主输出。",
+    "source": "https://wiki.biligame.com/ys/熔岩游像·蚀土者",
+    "high_res": {
+      "Pyro": 70,
+      "Geo": 70
+    }
+  },
+  "UI_MonsterIcon_LavaTitan": {
+    "fact": "熔岩辉龙像岩龙形态火抗较高，需要通过火元素充能触发过载或切换形态后削减全抗。仅凭图标无法确认当前形态。",
+    "source": "https://wiki.biligame.com/ys/熔岩辉龙像",
+    "high_res": {
+      "Pyro": 70
+    }
+  },
+  "UI_MonsterIcon_MachinaIustitia_Gravitas": {
+    "fact": "常态岩抗70%，宜由非岩角色主攻。开启低重力场后，可用芒性攻击中断荒性蓄能。",
+    "source": "https://wiki.biligame.com/ys/实验性场力发生装置",
+    "additional_sources": [
+      "https://www.hoyolab.com/article/21924561"
+    ],
+    "high_res": {
+      "Geo": 70
+    }
+  },
+  "UI_MonsterIcon_MachinaIustitia_Pylon": {
+    "fact": "仅凭图标无法区分变体。若关卡确认是历经百战的机关·算力增幅器，岩盾期间全抗极高，优先破盾，再用芒性攻击使其短暂瘫痪并集中输出。",
+    "source": "https://wiki.biligame.com/ys/历经百战的机关·算力增幅器",
+    "additional_sources": [
+      "https://wiki.biligame.com/ys/机关·算力增幅器"
+    ],
+    "shield": "Geo"
+  },
+  "UI_MonsterIcon_Magbeast_Gecko": {
+    "fact": "常态岩抗70%。蕴光之茧降低暴击率、伤害和受治疗加成。带足治疗，回满生命解茧后再爆发。蓄力时可破坏月锚岩打断。",
+    "source": "https://wiki.biligame.com/ys/蕴光月守宫",
+    "high_res": {
+      "Geo": 70
+    }
+  },
+  "UI_MonsterIcon_Natsaurus_Hookwalker_Primo": {
+    "fact": "常态草抗70%。召出三枚火榴果时，趁吞食前用火元素点燃，令山王吞下后掉血。注意避开爆炸。",
+    "source": "https://wiki.biligame.com/ys/贪食匿叶龙山王",
+    "high_res": {
+      "Dendro": 70
+    }
+  },
+  "UI_MonsterIcon_Crystalian_01": {
+    "fact": "攻击造成冰元素伤害。仅凭图标无法确认冰盾、冰免疫或本关特殊效果。",
+    "source": "https://wiki.biligame.com/ys/冰结镜映体"
+  },
+  "UI_MonsterIcon_MachinaIustitia_Excavator": {
+    "fact": "常态物理及各元素抗性均为10%，攻击可造成冰或火元素伤害。图标不能区分攻击属性。",
+    "source": "https://wiki.biligame.com/ys/建造特化型机关"
+  },
+  "UI_MonsterIcon_Golem_Legion": {
+    "fact": "岩盾可用钝击、大剑等削减，破盾后短暂瘫痪，恢复后会重新获得护盾。未观测到当前盾量。",
+    "source": "https://gamewith.net/genshin-impact/article/show/44485",
+    "shield": "Geo"
+  },
+  "UI_MonsterIcon_Golem_Centaur": {
+    "fact": "魔像督军具有高额岩盾，需优先使用大剑、下落攻击、岩元素或超载快速破盾后集中输出。",
+    "source": "https://wiki.biligame.com/ys/魔像督军",
+    "shield": "Geo"
+  },
+  "UI_MonsterIcon_Necalevia_Big": {
+    "fact": "免疫水伤。水伤与提供后台水附着是两种不同收益。",
+    "source": "https://www.hoyolab.com/article/41824499",
+    "immune": [
+      "Hydro"
+    ]
+  },
+  "UI_MonsterIcon_Necalevia_Normal": {
+    "fact": "浊水粉碎幻灵常态免疫水元素伤害，禁止使用水元素主输出，可改用火、草、雷、冰等元素。",
+    "source": "https://wiki.biligame.com/ys/浊水粉碎幻灵",
+    "immune": [
+      "Hydro"
+    ]
+  },
+  "UI_MonsterIcon_Oceanid": {
+    "fact": "纯水精灵本体及召唤物免疫水元素伤害，需使用非水元素输出应对，并注意对空手段。",
+    "source": "https://wiki.biligame.com/ys/纯水精灵",
+    "immune": [
+      "Hydro"
+    ]
+  },
+  "UI_MonsterIcon_Elemental_Wind_01": {
+    "fact": "狂风之核免疫风元素伤害，禁止使用风元素主输出，建议带远程或可对空的非风角色。",
+    "source": "https://wiki.biligame.com/ys/狂风之核",
+    "immune": [
+      "Anemo"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Fire_02": {
+    "fact": "火史莱姆常驻火元素附着并免疫火元素伤害，禁止使用火元素主输出，宜用水、冰、雷触发反应快速击破。",
+    "source": "https://wiki.biligame.com/ys/火史莱姆",
+    "immune": [
+      "Pyro"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Fire_03": {
+    "fact": "大型火史莱姆常驻火元素附着并免疫火元素伤害，禁止使用火元素主输出，宜用水、冰、雷触发反应。",
+    "source": "https://wiki.biligame.com/ys/大型火史莱姆",
+    "immune": [
+      "Pyro"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Water_02": {
+    "fact": "水史莱姆常驻水元素附着并免疫水元素伤害，禁止使用水元素主输出，宜用草、冰、雷、火应对。",
+    "source": "https://wiki.biligame.com/ys/水史莱姆",
+    "immune": [
+      "Hydro"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Water_03": {
+    "fact": "大型水史莱姆常驻水元素附着并免疫水元素伤害，禁止使用水元素主输出，宜用草、冰、雷、火应对。",
+    "source": "https://wiki.biligame.com/ys/大型水史莱姆",
+    "immune": [
+      "Hydro"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Electric_02": {
+    "fact": "雷史莱姆常驻雷元素附着并免疫雷元素伤害，禁止使用雷元素主输出，宜用火、冰、草应对。",
+    "source": "https://wiki.biligame.com/ys/雷史莱姆",
+    "immune": [
+      "Electro"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Electric_03": {
+    "fact": "大型雷史莱姆常驻雷元素附着并免疫雷元素伤害，禁止使用雷元素主输出，宜用火、冰、草应对。",
+    "source": "https://wiki.biligame.com/ys/大型雷史莱姆",
+    "immune": [
+      "Electro"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Electric_03_Positive": {
+    "fact": "变异雷史莱姆常驻雷元素附着并免疫雷元素伤害，会与其他雷史莱姆放电联动，禁止使用雷元素主输出。",
+    "source": "https://wiki.biligame.com/ys/变异雷史莱姆",
+    "immune": [
+      "Electro"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Ice_02": {
+    "fact": "冰史莱姆常驻冰元素附着并免疫冰元素伤害，禁止使用冰元素主输出，宜用火、雷应对。",
+    "source": "https://wiki.biligame.com/ys/冰史莱姆",
+    "immune": [
+      "Cryo"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Ice_03": {
+    "fact": "大型冰史莱姆常驻冰元素附着并免疫冰元素伤害并带冰盾，禁止使用冰元素主输出，宜用火元素优先破盾。",
+    "source": "https://wiki.biligame.com/ys/大型冰史莱姆",
+    "immune": [
+      "Cryo"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Wind_02": {
+    "fact": "风史莱姆免疫风元素伤害，禁止使用风元素主输出，宜用非风元素角色击破。",
+    "source": "https://wiki.biligame.com/ys/风史莱姆",
+    "immune": [
+      "Anemo"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Wind_03": {
+    "fact": "大型风史莱姆免疫风元素伤害，膨胀浮空时用弓箭或范围技能击落可快速秒杀，禁止使用风元素主输出。",
+    "source": "https://wiki.biligame.com/ys/大型风史莱姆",
+    "immune": [
+      "Anemo"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Rock_02": {
+    "fact": "岩史莱姆免疫岩元素伤害，禁止使用岩元素主输出，宜用非岩元素角色应对。",
+    "source": "https://wiki.biligame.com/ys/岩史莱姆",
+    "immune": [
+      "Geo"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Rock_03": {
+    "fact": "大型岩史莱姆免疫岩元素伤害并带有岩甲护盾，禁止使用岩元素主输出，宜用大剑、超载或钝击破盾。",
+    "source": "https://wiki.biligame.com/ys/大型岩史莱姆",
+    "immune": [
+      "Geo"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Grass_02": {
+    "fact": "草史莱姆免疫草元素伤害，禁止使用草元素主输出，可用火元素逼出并持续灼烧。",
+    "source": "https://wiki.biligame.com/ys/草史莱姆",
+    "immune": [
+      "Dendro"
+    ]
+  },
+  "UI_MonsterIcon_Slime_Grass_03": {
+    "fact": "大型草史莱姆免疫草元素伤害，禁止使用草元素主输出，可用火元素点燃逼出地面后集中输出。",
+    "source": "https://wiki.biligame.com/ys/大型草史莱姆",
+    "immune": [
+      "Dendro"
+    ]
+  },
+  "UI_MonsterIcon_Sylph_Fire_01": {
+    "fact": "火飘浮灵免疫火元素伤害，禁止使用火元素主输出，建议带水、雷、冰等非火角色。",
+    "source": "https://wiki.biligame.com/ys/火飘浮灵",
+    "immune": [
+      "Pyro"
+    ]
+  },
+  "UI_MonsterIcon_Sylph_Water_01": {
+    "fact": "水飘浮灵免疫水元素伤害，禁止使用水元素主输出，建议带草、雷、冰、火角色。",
+    "source": "https://wiki.biligame.com/ys/水飘浮灵",
+    "immune": [
+      "Hydro"
+    ]
+  },
+  "UI_MonsterIcon_Sylph_Electric_01": {
+    "fact": "雷飘浮灵免疫雷元素伤害，禁止使用雷元素主输出，建议带火、冰、草角色。",
+    "source": "https://wiki.biligame.com/ys/雷飘浮灵",
+    "immune": [
+      "Electro"
+    ]
+  },
+  "UI_MonsterIcon_Sylph_Ice_01": {
+    "fact": "冰飘浮灵免疫冰元素伤害，禁止使用冰元素主输出，建议带火、雷角色。",
+    "source": "https://wiki.biligame.com/ys/冰飘浮灵",
+    "immune": [
+      "Cryo"
+    ]
+  },
+  "UI_MonsterIcon_Sylph_Wind_01": {
+    "fact": "风飘浮灵免疫风元素伤害，禁止使用风元素主输出，建议带非风元素角色。",
+    "source": "https://wiki.biligame.com/ys/风飘浮灵",
+    "immune": [
+      "Anemo"
+    ]
+  },
+  "UI_MonsterIcon_Sylph_Rock_01": {
+    "fact": "岩飘浮灵免疫岩元素伤害，禁止使用岩元素主输出，建议带非岩元素角色。",
+    "source": "https://wiki.biligame.com/ys/岩飘浮灵",
+    "immune": [
+      "Geo"
+    ]
+  },
+  "UI_MonsterIcon_Sylph_Grass_01": {
+    "fact": "草飘浮灵免疫草元素伤害，禁止使用草元素主输出，建议带火、雷、水等非草角色。",
+    "source": "https://wiki.biligame.com/ys/草飘浮灵",
+    "immune": [
+      "Dendro"
+    ]
+  },
+  "UI_MonsterIcon_Effigy_Fire": {
+    "fact": "无相之火免疫火元素伤害，火盾阶段需用水元素快速破盾，禁止使用火元素主输出。",
+    "source": "https://wiki.biligame.com/ys/无相之火",
+    "immune": [
+      "Pyro"
+    ]
+  },
+  "UI_MonsterIcon_Effigy_Water": {
+    "fact": "无相之水免疫水元素伤害，濒死水滴需用冰、草元素快速清除，禁止使用水元素主输出。",
+    "source": "https://wiki.biligame.com/ys/无相之水",
+    "immune": [
+      "Hydro"
+    ]
+  },
+  "UI_MonsterIcon_Effigy_Electric": {
+    "fact": "无相之雷免疫雷元素伤害，濒死棱镜需用火、冰或草元素破坏，禁止使用雷元素主输出。",
+    "source": "https://wiki.biligame.com/ys/无相之雷",
+    "immune": [
+      "Electro"
+    ]
+  },
+  "UI_MonsterIcon_Effigy_Ice": {
+    "fact": "无相之冰免疫冰元素伤害，复苏阶段需用重击将霜实推向本体并配合火元素破盾。",
+    "source": "https://wiki.biligame.com/ys/无相之冰",
+    "immune": [
+      "Cryo"
+    ]
+  },
+  "UI_MonsterIcon_Effigy_Wind": {
+    "fact": "无相之风免疫风元素伤害，禁止使用风元素主输出，濒死风之晶球需及时吸收防止回血。",
+    "source": "https://wiki.biligame.com/ys/无相之风",
+    "immune": [
+      "Anemo"
+    ]
+  },
+  "UI_MonsterIcon_Effigy_Rock": {
+    "fact": "无相之岩免疫岩元素伤害，禁止使用岩元素主输出，岩柱与复苏阶段可用大剑或钝击高效破坏。",
+    "source": "https://wiki.biligame.com/ys/无相之岩",
+    "immune": [
+      "Geo"
+    ]
+  },
+  "UI_MonsterIcon_Effigy_Grass": {
+    "fact": "无相之草免疫草元素伤害，但复苏阶段需带草元素激活愈疗草芯（配合雷元素加速）。",
+    "source": "https://wiki.biligame.com/ys/无相之草",
+    "immune": [
+      "Dendro"
+    ]
+  },
+  "UI_MonsterIcon_Abyss_Fire_01": {
+    "fact": "火深渊法师拥有火元素护盾，优先使用水元素快速破盾。",
+    "source": "https://wiki.biligame.com/ys/火深渊法师",
+    "shield": "Pyro"
+  },
+  "UI_MonsterIcon_Abyss_Water_01": {
+    "fact": "水深渊法师拥有水元素护盾，优先使用草或冰元素快速破盾。",
+    "source": "https://wiki.biligame.com/ys/水深渊法师",
+    "shield": "Hydro"
+  },
+  "UI_MonsterIcon_Abyss_Electric_01": {
+    "fact": "雷深渊法师拥有雷元素护盾，优先使用火、冰或草元素破盾。",
+    "source": "https://wiki.biligame.com/ys/雷深渊法师",
+    "shield": "Electro"
+  },
+  "UI_MonsterIcon_Abyss_Ice_01": {
+    "fact": "冰深渊法师拥有冰元素护盾，优先使用火元素快速破盾。",
+    "source": "https://wiki.biligame.com/ys/冰深渊法师",
+    "shield": "Cryo"
+  },
+  "UI_MonsterIcon_Invoker_Deacon_Fire": {
+    "fact": "深渊咏者·渊火濒死开启厚重火元素护盾，建议队伍配置水元素高频挂水破盾。",
+    "shield_counters": ["Hydro"],
+    "source": "https://wiki.biligame.com/ys/深渊咏者·渊火",
+    "shield": "Pyro"
+  },
+  "UI_MonsterIcon_Invoker_Herald_Water_01": {
+    "fact": "深渊使徒·激流濒死开启水元素护盾，建议队伍配置草或冰元素高效破盾。",
+    "source": "https://wiki.biligame.com/ys/深渊使徒·激流",
+    "shield": "Hydro"
+  },
+  "UI_MonsterIcon_Invoker_Deacon_Electric_01": {
+    "fact": "深渊咏者·紫电濒死开启雷元素护盾，建议队伍配置火、冰或草元素高效破盾。",
+    "source": "https://wiki.biligame.com/ys/深渊咏者·紫电",
+    "shield": "Electro"
+  },
+  "UI_MonsterIcon_Invoker_Herald_Ice": {
+    "fact": "深渊使徒·霜落濒死开启冰元素护盾，建议队伍配置火元素高频破盾。",
+    "source": "https://wiki.biligame.com/ys/深渊使徒·霜落",
+    "shield": "Cryo"
+  },
+  "UI_MonsterIcon_Narcissusborn_Normal_01": {
+    "fact": "水形幻人常驻水元素附着并免疫水元素伤害，禁止使用水元素主输出。会周期性召唤半幻人，可用火、雷、冰、草反应快速清除防止强化回血。",
+    "source": "https://wiki.biligame.com/ys/水形幻人",
+    "immune": [
+      "Hydro"
+    ],
+    "tags": [
+      "immune",
+      "boss",
+      "summon",
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_Raijin": {
+    "fact": "雷音权现常驻雷元素附着并免疫雷元素伤害，禁止使用雷元素主输出。高频浮空瞬移，建议带远程或跟踪输出角色。",
+    "source": "https://wiki.biligame.com/ys/雷音权现",
+    "immune": [
+      "Electro"
+    ],
+    "tags": [
+      "immune",
+      "boss",
+      "flying"
+    ]
+  },
+  "UI_MonsterIcon_LupiBoreas": {
+    "fact": "北风的王狼免疫冰元素与风元素伤害，禁止使用冰/风主输出，宜用火、雷、水、岩、草等角色应对。",
+    "source": "https://wiki.biligame.com/ys/北风的王狼，奔狼的领主",
+    "immune": [
+      "Cryo",
+      "Anemo"
+    ],
+    "tags": [
+      "immune",
+      "weekly_boss"
+    ]
+  },
+  "UI_MonsterIcon_Brute_Ice_01": {
+    "fact": "丘丘霜铠王常态冰抗70%、物理抗性50%，进入魔化状态获得冰甲护盾并强化攻击。优先使用火元素快速破盾。",
+    "source": "https://wiki.biligame.com/ys/丘丘霜铠王",
+    "high_res": {
+      "Cryo": 70,
+      "Physical": 50
+    },
+    "shield": "Cryo",
+    "tags": [
+      "high_res",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Brute_Rock_None": {
+    "fact": "丘丘岩盔王常态岩抗70%、物理抗性50%，进入魔化状态获得岩甲护盾。宜用大剑、下落攻击、岩元素或超载高效破盾。",
+    "source": "https://wiki.biligame.com/ys/丘丘岩盔王",
+    "high_res": {
+      "Geo": 70,
+      "Physical": 50
+    },
+    "shield": "Geo",
+    "tags": [
+      "high_res",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Brute_Electric_01": {
+    "fact": "丘丘雷兜王常态雷抗70%、物理抗性50%，进入魔化状态获得雷甲护盾。优先使用火、冰或草元素破盾，避免雷元素主输出。",
+    "source": "https://wiki.biligame.com/ys/丘丘雷兜王",
+    "high_res": {
+      "Electro": 70,
+      "Physical": 50
+    },
+    "shield": "Electro",
+    "tags": [
+      "high_res",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Shaman_Water_01": {
+    "fact": "水丘丘萨满拥有50%水元素抗性，会为附近敌人持续治疗恢复生命，建议优先集火或控场打断。",
+    "source": "https://wiki.biligame.com/ys/水丘丘萨满",
+    "high_res": {
+      "Hydro": 50
+    },
+    "tags": [
+      "high_res",
+      "healing_mechanic",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Shaman_Grass_01": {
+    "fact": "草丘丘萨满拥有50%草元素抗性，会生成草场并召唤荆棘阻碍走位，可被聚怪控制。",
+    "source": "https://wiki.biligame.com/ys/草丘丘萨满",
+    "high_res": {
+      "Dendro": 50
+    },
+    "tags": [
+      "high_res",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Shaman_Wind_01": {
+    "fact": "风丘丘萨满拥有50%风元素抗性，会释放风场牵引并打断角色，建议优先击杀或聚怪控制。",
+    "source": "https://wiki.biligame.com/ys/风丘丘萨满",
+    "high_res": {
+      "Anemo": 50
+    },
+    "tags": [
+      "high_res",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Shaman_Rock_01": {
+    "fact": "岩丘丘萨满拥有50%岩元素抗性，会召唤岩柱抬升敌人并造成范围岩伤，可用钝击或大剑摧毁岩柱。",
+    "source": "https://wiki.biligame.com/ys/岩丘丘萨满",
+    "high_res": {
+      "Geo": 50
+    },
+    "tags": [
+      "high_res",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Shaman_Ice_01": {
+    "fact": "冰丘丘萨满拥有50%冰元素抗性，会生成冰柱和落冰干扰输出，可被聚怪控制。",
+    "source": "https://wiki.biligame.com/ys/冰丘丘萨满",
+    "high_res": {
+      "Cryo": 50
+    },
+    "tags": [
+      "high_res",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Shaman_Electric_01": {
+    "fact": "雷丘丘萨满拥有50%雷元素抗性，会召唤雷电法阵持续造成范围雷伤，可被聚怪控制。",
+    "source": "https://wiki.biligame.com/ys/雷丘丘萨满",
+    "high_res": {
+      "Electro": 50
+    },
+    "tags": [
+      "high_res",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Hilistray_Wind": {
+    "fact": "丘丘风行游侠拥有50%风元素抗性，会召唤风史莱姆浮空滑翔；击破史莱姆可使其坠落瘫痪。",
+    "source": "https://wiki.biligame.com/ys/丘丘风行游侠",
+    "high_res": {
+      "Anemo": 50
+    },
+    "tags": [
+      "high_res",
+      "flying"
+    ]
+  },
+  "UI_MonsterIcon_Hilistray_Water": {
+    "fact": "丘丘水行游侠拥有50%水元素抗性，会释放水泡禁锢角色，宜用非水元素远程或打断应对。",
+    "source": "https://wiki.biligame.com/ys/丘丘水行游侠",
+    "high_res": {
+      "Hydro": 50
+    },
+    "tags": [
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Gator_Sacred_Water": {
+    "fact": "圣骸角鳄常态水抗70%、其余抗性40%。攻击高且位移频繁；击破其召唤的噬骸能量块可使其短暂瘫痪并大幅降低抗性。",
+    "source": "https://wiki.biligame.com/ys/圣骸角鳄",
+    "high_res": {
+      "Hydro": 70
+    },
+    "tags": [
+      "high_res",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Panther_Sacred_Grass": {
+    "fact": "圣骸牙兽常态草抗70%、其余抗性40%。破坏其放出的噬骸能量块（对应草元素最快）可令其瘫痪并大幅降抗。",
+    "source": "https://wiki.biligame.com/ys/圣骸牙兽",
+    "high_res": {
+      "Dendro": 70
+    },
+    "tags": [
+      "high_res",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Vulture_Sacred_Fire": {
+    "fact": "圣骸赤鹫常态火抗70%、其余抗性40%。部分招式滞空，击破噬骸能量块可使其瘫痪并降抗。",
+    "source": "https://wiki.biligame.com/ys/圣骸赤鹫",
+    "high_res": {
+      "Pyro": 70
+    },
+    "tags": [
+      "high_res",
+      "flying",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Scorpion_Sacred_Electric": {
+    "fact": "圣骸毒蝎常态雷抗70%、其余抗性40%。击破其召唤的噬骸能量块可使其瘫痪并降抗。",
+    "source": "https://wiki.biligame.com/ys/圣骸毒蝎",
+    "high_res": {
+      "Electro": 70
+    },
+    "tags": [
+      "high_res",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Chrysopelea_Sacred_Wind": {
+    "fact": "圣骸飞蛇常态风抗70%、其余抗性40%。频繁钻地与滞空，击破噬骸能量块可使其瘫痪并降抗。",
+    "source": "https://wiki.biligame.com/ys/圣骸飞蛇",
+    "high_res": {
+      "Anemo": 70
+    },
+    "tags": [
+      "high_res",
+      "flying",
+      "burrowing",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Fungus_Raptor": {
+    "fact": "翠翎恐蕈常态草抗80%，避免草元素主输出。用雷元素激活后会进入活化并施放猛攻后力竭倒地；火元素则会令其枯焦并召出小蕈兽。",
+    "source": "https://wiki.biligame.com/ys/翠翎恐蕈",
+    "high_res": {
+      "Dendro": 80
+    },
+    "tags": [
+      "high_res",
+      "boss",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Wyrm_Rock": {
+    "fact": "幼岩龙蜥常态岩抗50%，会钻地位移躲避攻击，可用护盾反震其冲撞令其陷入短暂硬直。",
+    "source": "https://wiki.biligame.com/ys/幼岩龙蜥",
+    "high_res": {
+      "Geo": 50
+    },
+    "tags": [
+      "high_res",
+      "burrowing"
+    ]
+  },
+  "UI_MonsterIcon_Drake_Rock": {
+    "fact": "岩龙蜥常态岩抗50%，战斗中会汲取火/水/冰/雷元素附魔并提高对应抗性，机动性强。",
+    "source": "https://wiki.biligame.com/ys/岩龙蜥",
+    "high_res": {
+      "Geo": 50
+    },
+    "tags": [
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Drake_Primo_Rock": {
+    "fact": "古岩龙蜥常态岩抗50%、元素附魔后对应抗性大幅提升。施放「原岩喷吐」时用同元素或岩元素护盾抵挡可触发大额反噬伤害。",
+    "source": "https://wiki.biligame.com/ys/古岩龙蜥",
+    "high_res": {
+      "Geo": 50
+    },
+    "tags": [
+      "high_res",
+      "boss",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Drake_Deepsea_Water": {
+    "fact": "深海龙蜥·原种的「涤魔之浴」命中角色会流失元素能量（能量不足则扣血），需留意充能循环与躲避。",
+    "source": "https://wiki.biligame.com/ys/深海龙蜥·原种",
+    "tags": [
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Drake_Deepsea_Ice": {
+    "fact": "深海龙蜥·啮冰具有抽能攻击机制，命中会扣除元素能量，并可能附着冰元素限制走位。",
+    "source": "https://wiki.biligame.com/ys/深海龙蜥·啮冰",
+    "tags": [
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Drake_Deepsea_Electric": {
+    "fact": "深海龙蜥·吞雷具有抽能攻击机制，命中会扣除元素能量，注意及时闪避弹幕。",
+    "source": "https://wiki.biligame.com/ys/深海龙蜥·吞雷",
+    "tags": [
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Defender_Noner_01": {
+    "fact": "遗迹守卫常态物理抗性70%，避免物理主输出。弓箭射击其发光眼部弱点两次可使其瘫痪。",
+    "source": "https://wiki.biligame.com/ys/遗迹守卫",
+    "high_res": {
+      "Physical": 70
+    },
+    "tags": [
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Formathr_None": {
+    "fact": "遗迹猎者常态物理抗性50%。角色腾空时可能进入高空炮击模式，用弓箭击中发光核心可将其击落瘫痪。",
+    "source": "https://wiki.biligame.com/ys/遗迹猎者",
+    "high_res": {
+      "Physical": 50
+    },
+    "tags": [
+      "high_res",
+      "flying"
+    ]
+  },
+  "UI_MonsterIcon_Konungmathr": {
+    "fact": "遗迹重机常态物理抗性70%，避免物理主输出。可用弓箭依次射击脚部与眼部发光核心使其瘫痪。",
+    "source": "https://wiki.biligame.com/ys/遗迹重机",
+    "high_res": {
+      "Physical": 70
+    },
+    "tags": [
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Nithhoggr_None": {
+    "fact": "遗迹巨蛇常态物理抗性70%，会频繁钻地无敌拖延时间。使用流明石或打断其蓄力核心可使其瘫痪。",
+    "source": "https://wiki.biligame.com/ys/遗迹巨蛇",
+    "high_res": {
+      "Physical": 70
+    },
+    "tags": [
+      "high_res",
+      "boss",
+      "burrowing",
+      "invulnerable_window"
+    ]
+  },
+  "UI_MonsterIcon_Apparatus_Perpetual": {
+    "fact": "恒常机关阵列常态物理抗性70%，避免物理主输出。锁血后会分裂召唤遗迹机兵并进入无敌状态，击败带光环的目标即可瘫痪本体并大幅降抗。",
+    "source": "https://wiki.biligame.com/ys/恒常机关阵列",
+    "high_res": {
+      "Physical": 70
+    },
+    "tags": [
+      "high_res",
+      "boss",
+      "invulnerable_window",
+      "summon"
+    ]
+  },
+  "UI_MonsterIcon_Apparatus_Enigma_BionicDrone": {
+    "fact": "遗迹巡弋者常态物理抗性50%，常浮空远离并释放远程弹幕，宜用远程或可对空角色处理。",
+    "source": "https://wiki.biligame.com/ys/遗迹巡弋者",
+    "high_res": {
+      "Physical": 50
+    },
+    "tags": [
+      "high_res",
+      "flying"
+    ]
+  },
+  "UI_MonsterIcon_Apparatus_Enigma_BionicFlora": {
+    "fact": "遗迹歼击者常态物理抗性50%，会钻地瞬移并远程炮击。",
+    "source": "https://wiki.biligame.com/ys/遗迹歼击者",
+    "high_res": {
+      "Physical": 50
+    },
+    "tags": [
+      "high_res",
+      "burrowing"
+    ]
+  },
+  "UI_MonsterIcon_Apparatus_Enigma_BionicInsecta": {
+    "fact": "遗迹防卫者常态物理抗性50%，正面自带防护罩，宜绕背或使用范围攻击。",
+    "source": "https://wiki.biligame.com/ys/遗迹防卫者",
+    "high_res": {
+      "Physical": 50
+    },
+    "tags": [
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Apparatus_Enigma_BionicNettler": {
+    "fact": "遗迹侦察者常态物理抗性50%，会释放追踪电球并拉开距离。",
+    "source": "https://wiki.biligame.com/ys/遗迹侦察者",
+    "high_res": {
+      "Physical": 50
+    },
+    "tags": [
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Gargoyle_Fafnir": {
+    "fact": "兆载永劫龙兽常态物理抗性70%。会周期性吸收前段时间受击最高的元素并提高对应抗性，起飞时需带弓箭角色射击双翼发光弱点将其击落。",
+    "source": "https://wiki.biligame.com/ys/兆载永劫龙兽",
+    "high_res": {
+      "Physical": 70
+    },
+    "tags": [
+      "high_res",
+      "boss",
+      "flying",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Monolith_Starchild": {
+    "fact": "半永恒统辖矩阵会进入隐身状态并大幅提高全抗。推荐携带雷元素角色配合草元素触发激化，可立即解除隐身并使其瘫痪。",
+    "source": "https://wiki.biligame.com/ys/半永恒统辖矩阵",
+    "tags": [
+      "boss",
+      "invulnerable_window",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_MachinaIustitia_Nutcracker": {
+    "fact": "冰风组曲拥有70%冰元素与风元素抗性，避免冰/风主输出。歌裴莉娅/科培琉司变体取决于选关；科培琉司会开启冰盾，可用火元素或荒性攻击破除。",
+    "source": "https://wiki.biligame.com/ys/冰风组曲",
+    "high_res": {
+      "Cryo": 70,
+      "Anemo": 70
+    },
+    "shield": "Cryo",
+    "tags": [
+      "high_res",
+      "boss",
+      "shield",
+      "pneuma_ousia"
+    ]
+  },
+  "UI_MonsterIcon_MachinaIustitia_Ruggiero_01": {
+    "fact": "攻坚特化型机关可用对应始基力（芒/荒）攻击中断其增压状态并使其短暂瘫痪。",
+    "source": "https://wiki.biligame.com/ys/攻坚特化型机关",
+    "tags": [
+      "pneuma_ousia"
+    ]
+  },
+  "UI_MonsterIcon_MachinaIustitia_Ruggiero_02": {
+    "fact": "压制特化型机关可用对应始基力（芒/荒）攻击中断其增压状态并使其短暂瘫痪。",
+    "source": "https://wiki.biligame.com/ys/压制特化型机关",
+    "tags": [
+      "pneuma_ousia"
+    ]
+  },
+  "UI_MonsterIcon_MachinaIustitia_Bradamante": {
+    "fact": "歼灭特化型机关可用对应始基力（芒/荒）攻击中断其增压状态并使其短暂瘫痪。",
+    "source": "https://wiki.biligame.com/ys/歼灭特化型机关",
+    "tags": [
+      "pneuma_ousia"
+    ]
+  },
+  "UI_MonsterIcon_HermitCrab_Primo": {
+    "fact": "铁甲熔火帝皇常态火抗60%，拥有双角火甲期间全抗提高（火抗高达120%）。必须优先使用水元素快速破甲使其瘫痪，避免火元素主输出。",
+    "source": "https://wiki.biligame.com/ys/铁甲熔火帝皇",
+    "high_res": {
+      "Pyro": 60
+    },
+    "shield": "Pyro",
+    "tags": [
+      "high_res",
+      "boss",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_SeaHorse_Primo_Electric": {
+    "fact": "千年珍珠骏麟常态雷抗60%，异海珍珠雷护盾期间全抗提高并可能浮空。优先使用火、冰或草元素破坏珍珠使其瘫痪。",
+    "source": "https://wiki.biligame.com/ys/千年珍珠骏麟",
+    "high_res": {
+      "Electro": 60
+    },
+    "shield": "Electro",
+    "tags": [
+      "high_res",
+      "boss",
+      "shield",
+      "flying"
+    ]
+  },
+  "UI_MonsterIcon_Hermit": {
+    "fact": "隐山猊兽会汇集水/风仙力并大幅提高抗性。汇水时先冻结再碎冰或融化可使其瘫痪；汇风时用火/水/雷/冰击破灵风珠同样可瘫痪。",
+    "source": "https://wiki.biligame.com/ys/隐山猊兽",
+    "tags": [
+      "boss",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Striped": {
+    "fact": "玄文兽常态拥有50%水元素与50%风元素抗性，宜用非水风主输出，也可用冻结配合碎冰/融化快速击破。",
+    "source": "https://wiki.biligame.com/ys/玄文兽",
+    "high_res": {
+      "Hydro": 50,
+      "Anemo": 50
+    },
+    "tags": [
+      "high_res",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Sandworm": {
+    "fact": "风蚀沙虫常态风抗55%，会频繁钻地无敌拖延时间。浮空吐出风蚀弹时，用火/水/雷/冰攻击击破两枚风蚀弹即可击落瘫痪并大幅降低对应元素抗性。",
+    "source": "https://wiki.biligame.com/ys/风蚀沙虫",
+    "high_res": {
+      "Anemo": 55
+    },
+    "tags": [
+      "high_res",
+      "boss",
+      "burrowing",
+      "flying",
+      "invulnerable_window",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Natsaurus_Flamingo_Primo": {
+    "fact": "金焰绒翼龙暴君常态火抗70%，会飞至高空开启火元素护盾并召唤燃素羽。需用水等非火元素快速破盾/击破羽毛将其击落瘫痪。",
+    "source": "https://wiki.biligame.com/ys/金焰绒翼龙暴君",
+    "high_res": {
+      "Pyro": 70
+    },
+    "shield": "Pyro",
+    "tags": [
+      "high_res",
+      "boss",
+      "shield",
+      "flying"
+    ]
+  },
+  "UI_MonsterIcon_Regisvine_Ice": {
+    "fact": "急冻树根部或花冠拥有冰元素核心护盾，优先使用火元素快速击破使其瘫痪倒地后爆发输出。",
+    "source": "https://wiki.biligame.com/ys/急冻树",
+    "shield": "Cryo",
+    "tags": [
+      "boss",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Regisvine_Fire": {
+    "fact": "爆炎树根部或花冠拥有火元素核心护盾，优先使用水元素快速击破使其瘫痪倒地后爆发输出。",
+    "source": "https://wiki.biligame.com/ys/爆炎树",
+    "shield": "Pyro",
+    "tags": [
+      "boss",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Regisvine_Electric": {
+    "fact": "掣电树会交替生成花蕊与根部雷元素核心，优先使用火、冰或草元素破坏使其瘫痪。",
+    "source": "https://wiki.biligame.com/ys/掣电树",
+    "shield": "Electro",
+    "tags": [
+      "boss",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Hound_Planelurker": {
+    "fact": "黄金王兽常滞空并施加无视护盾的「侵蚀」掉血，建议带全队治疗与岩元素角色。锁血阶段会开启岩盾并召唤三颗兽境犬首，用岩元素击破最效率。",
+    "source": "https://wiki.biligame.com/ys/黄金王兽",
+    "shield": "Geo",
+    "tags": [
+      "boss",
+      "flying",
+      "corrosion",
+      "healing_mechanic",
+      "shield",
+      "invulnerable_window"
+    ]
+  },
+  "UI_MonsterIcon_Samurai_Ningyo": {
+    "fact": "魔偶剑鬼转阶段起身期间短暂无敌，且远距离攻击会被其面具格挡，建议贴身输出并在转阶段时留技能。",
+    "source": "https://wiki.biligame.com/ys/魔偶剑鬼",
+    "tags": [
+      "boss",
+      "invulnerable_window"
+    ]
+  },
+  "UI_MonsterIcon_Invoker_Archdeacon": {
+    "fact": "深罪浸礼者会依次开启多种元素护盾（依变体为火/水/冰/雷组合），建议携带多元素破盾角色并在开局破坏元素环以提前瘫痪。",
+    "source": "https://wiki.biligame.com/ys/深罪浸礼者",
+    "tags": [
+      "boss",
+      "shield",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_TheAbyss_Dendrite": {
+    "fact": "深邃摹结株入场开启「虚界力护罩」（次数盾），期间全抗极高（320%）。必须用高频元素攻击或夜魂加持攻击快速破盾使其瘫痪。",
+    "source": "https://wiki.biligame.com/ys/深邃摹结株·I型",
+    "tags": [
+      "boss",
+      "shield",
+      "nightsoul",
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_TheAbyss_Rhizome": {
+    "fact": "深邃拟覆叶会展开「虚界力护罩」（次数盾），建议用高频元素攻击或夜魂加持角色快速破盾。",
+    "source": "https://wiki.biligame.com/ys/深邃拟覆叶",
+    "tags": [
+      "shield",
+      "nightsoul"
+    ]
+  },
+  "UI_MonsterIcon_DragonClaw": {
+    "fact": "秘源机兵·构型械开局拥有高额全抗，利用夜魂加持角色积攒进度条后可触发「汲聚械」并瘫痪降抗。",
+    "source": "https://wiki.biligame.com/ys/秘源机兵·构型械",
+    "tags": [
+      "boss",
+      "nightsoul",
+      "high_res",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_DragonCollar": {
+    "fact": "秘源机兵·统御械进入「清扫模式」后会提高抗性并持续造成冰伤，需要高频冰元素攻击压制其「液流动量」以解除高抗并使其虚弱。",
+    "source": "https://wiki.biligame.com/ys/秘源机兵·统御械",
+    "tags": [
+      "boss",
+      "high_res",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Gastrobot_01": {
+    "fact": "重拳出击鸭周期性进入「歼灭模式」，生成护罩提升全抗并召唤冲鸭机关。使用感电/月感电快速破坏冲鸭机关使其反撞首领破盾瘫痪。",
+    "source": "https://wiki.biligame.com/ys/重拳出击鸭",
+    "tags": [
+      "boss",
+      "shield",
+      "high_res",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_HerraFrost": {
+    "fact": "霜夜巡天灵主战斗中会进入「晦隐」状态大幅提升全抗，建议使用高频元素攻击、多元素或月曜反应快速应对。",
+    "source": "https://wiki.biligame.com/ys/霜夜巡天灵主",
+    "tags": [
+      "boss",
+      "high_res",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_TribalWarrior_Udugan": {
+    "fact": "灵觉隐修的迷者会召唤带冰盾的分身并隐匿自身，优先使用火、雷、岩等破冰手段击破分身使其现身瘫痪。",
+    "source": "https://wiki.biligame.com/ys/灵觉隐修的迷者",
+    "shield": "Cryo",
+    "tags": [
+      "boss",
+      "shield",
+      "invulnerable_window"
+    ]
+  },
+  "UI_MonsterIcon_Wayob_Drillhead": {
+    "fact": "窟岩·大灵显化身常态岩抗50%。开启试炼领域时会吸走全队元素能量并生成厚重白盾，需在时限内快速打空护盾以返还能量并瘫痪。",
+    "source": "https://wiki.biligame.com/ys/窟岩·大灵显化身",
+    "high_res": {
+      "Geo": 50
+    },
+    "shield": "Geo",
+    "tags": [
+      "high_res",
+      "shield",
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Wayob_Mosasaurus": {
+    "fact": "溯流·大灵显化身常态水抗50%。开启试炼领域时会吸走全队元素能量并生成厚重白盾，需在时限内快速破盾返还能量并瘫痪。",
+    "source": "https://wiki.biligame.com/ys/溯流·大灵显化身",
+    "high_res": {
+      "Hydro": 50
+    },
+    "shield": "Hydro",
+    "tags": [
+      "high_res",
+      "shield",
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Wayob_Hookwalker": {
+    "fact": "疾叶·大灵显化身常态草抗50%。开启试炼领域时会吸走全队元素能量并生成厚重白盾，需在时限内快速破盾返还能量并瘫痪。",
+    "source": "https://wiki.biligame.com/ys/疾叶·大灵显化身",
+    "high_res": {
+      "Dendro": 50
+    },
+    "shield": "Dendro",
+    "tags": [
+      "high_res",
+      "shield",
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Wayob_Shamansaurus": {
+    "fact": "凛冽·大灵显化身常态冰抗50%。开启试炼领域时会吸走全队元素能量并生成厚重白盾，需在时限内快速破盾返还能量并瘫痪。",
+    "source": "https://wiki.biligame.com/ys/凛冽·大灵显化身",
+    "high_res": {
+      "Cryo": 50
+    },
+    "shield": "Cryo",
+    "tags": [
+      "high_res",
+      "shield",
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Wayob_Flamingo": {
+    "fact": "焚燃·大灵显化身常态火抗50%。开启试炼领域时会吸走全队元素能量并生成厚重白盾，需在时限内快速破盾返还能量并瘫痪。",
+    "source": "https://wiki.biligame.com/ys/焚燃·大灵显化身",
+    "high_res": {
+      "Pyro": 50
+    },
+    "shield": "Pyro",
+    "tags": [
+      "high_res",
+      "shield",
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Wayob_Bisonsaurus": {
+    "fact": "雳震·大灵显化身常态雷抗50%。开启试炼领域时会吸走全队元素能量并生成厚重白盾，需在时限内快速破盾返还能量并瘫痪。",
+    "source": "https://wiki.biligame.com/ys/雳震·大灵显化身",
+    "high_res": {
+      "Electro": 50
+    },
+    "shield": "Electro",
+    "tags": [
+      "high_res",
+      "shield",
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Ovacua_Order_01": {
+    "fact": "大型碎石隙境原体会开启岩元素护盾，护盾期间抗性大幅提高。优先使用大剑/钝击/岩元素破盾，或用始基力（芒/荒）一击瘫痪。",
+    "source": "https://wiki.biligame.com/ys/大型碎石隙境原体",
+    "shield": "Geo",
+    "tags": [
+      "shield",
+      "pneuma_ousia"
+    ]
+  },
+  "UI_MonsterIcon_Ovacua_Order_02": {
+    "fact": "碎石隙境原体会开启岩元素护盾，可用钝击/岩元素快速破盾，或用始基力（芒/荒）瞬间破盾并瘫痪。",
+    "source": "https://wiki.biligame.com/ys/碎石隙境原体",
+    "shield": "Geo",
+    "tags": [
+      "shield",
+      "pneuma_ousia"
+    ]
+  },
+  "UI_MonsterIcon_Ovacua_Chaos_01": {
+    "fact": "大型狂蔓隙境原体会开启草元素护盾，护盾期间抗性大幅提高。可用草元素反应破盾，或用始基力（芒/荒）瞬间瘫痪。",
+    "source": "https://wiki.biligame.com/ys/大型狂蔓隙境原体",
+    "shield": "Dendro",
+    "tags": [
+      "shield",
+      "pneuma_ousia"
+    ]
+  },
+  "UI_MonsterIcon_Ovacua_Chaos_02": {
+    "fact": "狂蔓隙境原体会开启草元素护盾，可用草元素反应破盾，或用始基力（芒/荒）瞬间破盾并瘫痪。",
+    "source": "https://wiki.biligame.com/ys/狂蔓隙境原体",
+    "shield": "Dendro",
+    "tags": [
+      "shield",
+      "pneuma_ousia"
+    ]
+  },
+  "UI_MonsterIcon_Skirmisher_Male_Fat_SprayGun_Ice_01": {
+    "fact": "愚人众先遣队·冰铳重卫士开盾期间全抗上升100%。必须优先使用火元素快速破盾，或在开盾前集火击杀。",
+    "source": "https://wiki.biligame.com/ys/愚人众先遣队·冰铳重卫士",
+    "shield": "Cryo",
+    "tags": [
+      "shield",
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Skirmisher_Male_Fat_SprayGun_Water_01": {
+    "fact": "愚人众先遣队·水铳重卫士会为队友治疗并开启水盾（开盾期间全抗上升100%）。优先集火击杀，破盾建议雷/草/冰元素。",
+    "source": "https://wiki.biligame.com/ys/愚人众先遣队·水铳重卫士",
+    "shield": "Hydro",
+    "tags": [
+      "shield",
+      "high_res",
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_Skirmisher_Male_Strong_GreatHammer_Electric_01": {
+    "fact": "愚人众先遣队·雷锤前锋军开盾期间全抗上升100%。必须优先使用冰元素快速破盾。",
+    "source": "https://wiki.biligame.com/ys/愚人众先遣队·雷锤前锋军",
+    "shield": "Electro",
+    "tags": [
+      "shield",
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Skirmisher_Male_Standard_Staff_Rock_01": {
+    "fact": "愚人众先遣队·岩使游击兵开盾期间全抗上升100%。优先使用大剑、钝击、岩元素或超载破盾。",
+    "source": "https://wiki.biligame.com/ys/愚人众先遣队·岩使游击兵",
+    "shield": "Geo",
+    "tags": [
+      "shield",
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Skirmisher_Male_Strong_Gloves_Wind_01": {
+    "fact": "愚人众先遣队·风拳前锋军会举起风护盾吸收元素伤害并反击冲拳，建议等其护盾结束或避开触发反击。",
+    "source": "https://wiki.biligame.com/ys/愚人众先遣队·风拳前锋军",
+    "shield": "Anemo",
+    "tags": [
+      "shield",
+      "counter"
+    ]
+  },
+  "UI_MonsterIcon_Skirmisher_Male_Standard_Rifle_Fire_01": {
+    "fact": "愚人众先遣队·火铳游击兵开盾期间全抗上升100%。必须优先使用水元素快速破盾。",
+    "source": "https://wiki.biligame.com/ys/愚人众先遣队·火铳游击兵",
+    "shield": "Pyro",
+    "tags": [
+      "shield",
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Fatuus_Fire_01": {
+    "fact": "愚人众·火之债务处理人常态火抗50%，会进入隐身状态绕后攻击，可用元素附着显现位置。",
+    "source": "https://wiki.biligame.com/ys/愚人众·火之债务处理人",
+    "high_res": {
+      "Pyro": 50
+    },
+    "tags": [
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Fatuus_Summoner_01": {
+    "fact": "愚人众·雷萤术士常态雷抗50%，会召唤雷萤并周期性开启雷元素护盾，建议用火、冰或草元素打断/破盾。",
+    "source": "https://wiki.biligame.com/ys/愚人众·雷萤术士",
+    "high_res": {
+      "Electro": 50
+    },
+    "shield": "Electro",
+    "tags": [
+      "high_res",
+      "shield",
+      "summon"
+    ]
+  },
+  "UI_MonsterIcon_Fatuus_Mage_Ice_01": {
+    "fact": "愚人众·冰萤术士常态冰抗50%，会靠冰萤反复刷新冰护盾；需优先清理冰萤或用火元素强破。",
+    "source": "https://wiki.biligame.com/ys/愚人众·冰萤术士",
+    "high_res": {
+      "Cryo": 50
+    },
+    "shield": "Cryo",
+    "tags": [
+      "high_res",
+      "shield",
+      "summon"
+    ]
+  },
+  "UI_MonsterIcon_Fatuus_Maiden_Water": {
+    "fact": "愚人众·藏镜仕女常态水抗50%，会释放水镜禁锢角色并频繁瞬移，宜优先击杀或用冰冻控制。",
+    "source": "https://wiki.biligame.com/ys/愚人众·藏镜仕女",
+    "high_res": {
+      "Hydro": 50
+    },
+    "tags": [
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Fatuus_Escadron_Ice": {
+    "fact": "愚人众·霜役人常态冰抗50%，攻击会施加「生命之契」并造成持续流血，建议携带强力治疗角色。",
+    "source": "https://wiki.biligame.com/ys/愚人众·霜役人",
+    "high_res": {
+      "Cryo": 50
+    },
+    "tags": [
+      "high_res",
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_Fatuus_Escadron_Wind": {
+    "fact": "愚人众·风役人常态风抗50%，攻击会施加「生命之契」并造成持续流血，建议携带强力治疗角色。",
+    "source": "https://wiki.biligame.com/ys/愚人众·风役人",
+    "high_res": {
+      "Anemo": 50
+    },
+    "tags": [
+      "high_res",
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_Hound_Kanis_Rock": {
+    "fact": "嗜岩·兽境幼兽攻击命中会触发无视护盾的全队「侵蚀」掉血，建议队伍配置治疗角色。",
+    "source": "https://wiki.biligame.com/ys/嗜岩·兽境幼兽",
+    "tags": [
+      "corrosion",
+      "healing_mechanic",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Hound_Kanis_Electric": {
+    "fact": "嗜雷·兽境幼兽攻击命中会触发无视护盾的全队「侵蚀」掉血，建议队伍配置治疗角色。",
+    "source": "https://wiki.biligame.com/ys/嗜雷·兽境幼兽",
+    "tags": [
+      "corrosion",
+      "healing_mechanic",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Hound_Riftstalker_Rock": {
+    "fact": "嗜岩·兽境猎犬攻击命中会触发无视护盾的全队「侵蚀」掉血，受到岩元素攻击后会进入噬魔状态（降低岩抗但攻击狂暴）。建议带治疗。",
+    "source": "https://wiki.biligame.com/ys/嗜岩·兽境猎犬",
+    "tags": [
+      "corrosion",
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_Hound_Riftstalker_Electric": {
+    "fact": "嗜雷·兽境猎犬攻击命中会触发无视护盾的全队「侵蚀」掉血，受到雷元素攻击后会进入噬魔状态（降低雷抗但攻击狂暴）。建议带治疗。",
+    "source": "https://wiki.biligame.com/ys/嗜雷·兽境猎犬",
+    "tags": [
+      "corrosion",
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_ForlornVessel_Strong_Warbanner_Fire": {
+    "fact": "黯色空壳·旗令命中处于护盾保护下的角色会耗血为周围空壳生成火元素护盾，建议尽量避免依赖护盾或及时闪避。",
+    "source": "https://wiki.biligame.com/ys/黯色空壳·旗令",
+    "tags": [
+      "anti_shield",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_ForlornVessel_Strong_Lance_Water": {
+    "fact": "黯色空壳·破阵命中处于护盾保护下的角色会为周围空壳持续治疗回血，建议改用治疗位或走位规避。",
+    "source": "https://wiki.biligame.com/ys/黯色空壳·破阵",
+    "tags": [
+      "anti_shield",
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_ForlornVessel_Strong_Chargebow_Ice": {
+    "fact": "黯色空壳·近卫命中处于护盾保护下的角色会耗血强化并生成冰元素护盾，建议避免护盾硬抗。",
+    "source": "https://wiki.biligame.com/ys/黯色空壳·近卫",
+    "tags": [
+      "anti_shield",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Darkwraith_Strong_Wind": {
+    "fact": "黑蛇骑士·斩风之剑命中护盾角色会强化自身攻击并提升护盾，建议避免套盾硬抗或使用闪避/冻结控制。",
+    "source": "https://wiki.biligame.com/ys/黑蛇骑士·斩风之剑",
+    "tags": [
+      "anti_shield"
+    ]
+  },
+  "UI_MonsterIcon_Darkwraith_Fat_Rock": {
+    "fact": "黑蛇骑士·摧岩之钺命中护盾角色会触发自身岩护盾与增伤效果，建议避免套盾硬抗。",
+    "source": "https://wiki.biligame.com/ys/黑蛇骑士·摧岩之钺",
+    "tags": [
+      "anti_shield",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Samurai_Kairagi_01": {
+    "fact": "海乱鬼·雷腾与另一名海乱鬼同时在场时，若先击杀其中一名，另一名会大幅回血并进入雷附魔狂暴，建议同时压血击杀。",
+    "source": "https://wiki.biligame.com/ys/海乱鬼·雷腾",
+    "tags": [
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_Samurai_Kairagi_02": {
+    "fact": "海乱鬼·炎威与另一名海乱鬼同时在场时，若先击杀其中一名，另一名会大幅回血并进入火附魔狂暴，建议同时压血击杀。",
+    "source": "https://wiki.biligame.com/ys/海乱鬼·炎威",
+    "tags": [
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_Dvalin": {
+    "fact": "裂空的魔龙（特瓦林）需要击破颈部白色护盾条使其瘫痪坠落，期间多为高空/平台攻击窗口，建议带远程或爆发角色。",
+    "source": "https://wiki.biligame.com/ys/裂空的魔龙",
+    "tags": [
+      "weekly_boss",
+      "flying",
+      "invulnerable_window",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Tartaglia": {
+    "fact": "「公子」具有三阶段切换（水/雷/魔王武装），魔王武装阶段水抗与雷抗较高，避免单一水/雷主输出，并注意断流标记反击。",
+    "source": "https://wiki.biligame.com/ys/「公子」",
+    "high_res": {
+      "Hydro": 50,
+      "Electro": 50
+    },
+    "tags": [
+      "weekly_boss",
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_Dahaka": {
+    "fact": "若陀龙王常态岩抗70%，每阶段会随机汲取两种元素并大幅提高对应抗性。战斗中建议带强力护盾防止被元素印记持续扣血。",
+    "source": "https://wiki.biligame.com/ys/若陀龙王",
+    "high_res": {
+      "Geo": 70
+    },
+    "tags": [
+      "weekly_boss",
+      "high_res"
+    ]
+  },
+  "UI_MonsterIcon_LaSignora": {
+    "fact": "「女士」一阶段冰抗较高并在锁血时开启冰茧护盾（需用火元素或击破红莲蛾破盾），二阶段切换火元素形态且火抗较高，不宜单一火/冰主输出。",
+    "source": "https://wiki.biligame.com/ys/「女士」",
+    "high_res": {
+      "Cryo": 50,
+      "Pyro": 70
+    },
+    "shield": "Cryo",
+    "tags": [
+      "weekly_boss",
+      "high_res",
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Shougun_Mitakenarukami": {
+    "fact": "祸津御建鸣神命进入「恶曜影向」形态时会生成雷元素护甲并施放即死斩击（需用元素攻击激活护罩躲避），优先非雷元素破盾。",
+    "source": "https://wiki.biligame.com/ys/祸津御建鸣神命",
+    "shield": "Electro",
+    "tags": [
+      "weekly_boss",
+      "shield",
+      "energy_drain"
+    ]
+  },
+  "UI_MonsterIcon_Nada": {
+    "fact": "「正机之神」二阶段带有高额护盾与元素机关炮台，需拾取能量块并用元素攻击破坏炮台以击破护盾使其瘫痪。",
+    "source": "https://wiki.biligame.com/ys/「正机之神」",
+    "tags": [
+      "weekly_boss",
+      "shield",
+      "invulnerable_window"
+    ]
+  },
+  "UI_MonsterIcon_Apep": {
+    "fact": "阿佩普的绿洲守望者常态草抗70%，避免草元素主输出。二阶段需保护绿洲之心并快速清理增殖生物，三阶段注意躲入护罩避开末日余波。",
+    "source": "https://wiki.biligame.com/ys/阿佩普的绿洲守望者",
+    "high_res": {
+      "Dendro": 70
+    },
+    "tags": [
+      "weekly_boss",
+      "high_res",
+      "invulnerable_window"
+    ]
+  },
+  "UI_MonsterIcon_Ptahur_Devourer": {
+    "fact": "吞星之鲸常态水抗70%，频繁游走潜水难以输出；内腔阶段需用始基力（芒/荒）或高频攻击击破幻影加速破盾。",
+    "source": "https://wiki.biligame.com/ys/吞星之鲸",
+    "high_res": {
+      "Hydro": 70
+    },
+    "tags": [
+      "weekly_boss",
+      "high_res",
+      "invulnerable_window",
+      "pneuma_ousia"
+    ]
+  },
+  "UI_MonsterIcon_Nihil": {
+    "fact": "「仆人」（阿蕾奇诺）常态火抗70%，避免火元素主输出。战斗会施加「生命之契」，需要通过治疗消除生命之契以免受到高额伤害。",
+    "source": "https://wiki.biligame.com/ys/「仆人」",
+    "high_res": {
+      "Pyro": 70
+    },
+    "tags": [
+      "weekly_boss",
+      "high_res",
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_TheAbyssXiuhcoatl": {
+    "fact": "蚀灭的源焰之主会展开「虚界力护罩」（次数盾）并周期性召唤图腾，建议使用高频元素攻击或夜魂加持角色快速破盾。",
+    "source": "https://wiki.biligame.com/ys/蚀灭的源焰之主",
+    "tags": [
+      "weekly_boss",
+      "shield",
+      "nightsoul"
+    ]
+  },
+  "UI_MonsterIcon_HermitCrab_Mature": {
+    "fact": "坚盾重甲蟹带有火元素甲壳护盾，优先使用水元素快速破盾使其陷入短暂瘫痪。",
+    "source": "https://wiki.biligame.com/ys/坚盾重甲蟹",
+    "shield": "Pyro",
+    "tags": [
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_SeaHorse_Mature": {
+    "fact": "泡泡雄海马带有雷元素珍珠护盾，优先使用火、冰或草元素破坏珍珠。",
+    "source": "https://wiki.biligame.com/ys/泡泡雄海马",
+    "shield": "Electro",
+    "tags": [
+      "shield"
+    ]
+  },
+  "UI_MonsterIcon_Aplysia_Mature": {
+    "fact": "大天使海兔会持续为附近友方原海异种恢复生命，建议优先集火击杀。",
+    "source": "https://wiki.biligame.com/ys/大天使海兔",
+    "tags": [
+      "healing_mechanic"
+    ]
+  },
+  "UI_MonsterIcon_Cicin_Thunder_01": {
+    "fact": "雷萤拥有50%雷元素抗性，体积小且持续浮空移动，适合聚怪或跟踪技能处理。",
+    "source": "https://wiki.biligame.com/ys/雷萤",
+    "high_res": {
+      "Electro": 50
+    },
+    "tags": [
+      "high_res",
+      "flying",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Cicin_Water_01": {
+    "fact": "水萤拥有50%水元素抗性，体积小且持续浮空移动，适合聚怪或跟踪技能处理。",
+    "source": "https://wiki.biligame.com/ys/水萤",
+    "high_res": {
+      "Hydro": 50
+    },
+    "tags": [
+      "high_res",
+      "flying",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Cicin_Ice_01": {
+    "fact": "冰萤拥有50%冰元素抗性，体积小且持续浮空移动，适合聚怪或跟踪技能处理。",
+    "source": "https://wiki.biligame.com/ys/冰萤",
+    "high_res": {
+      "Cryo": 50
+    },
+    "tags": [
+      "high_res",
+      "flying",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Fungus_Un_Gamma_Water": {
+    "fact": "浮游水蕈兽常驻滞空且易被聚怪吸附，可用雷/火改变其枯焦/活化状态。",
+    "source": "https://wiki.biligame.com/ys/浮游水蕈兽",
+    "tags": [
+      "flying",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Fungus_Un_Delta_Grass": {
+    "fact": "浮游草蕈兽常驻滞空且易被聚怪吸附。",
+    "source": "https://wiki.biligame.com/ys/浮游草蕈兽",
+    "tags": [
+      "flying",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Fungus_Un_Delta_Wind": {
+    "fact": "浮游风蕈兽常驻滞空且易被聚怪吸附。",
+    "source": "https://wiki.biligame.com/ys/浮游风蕈兽",
+    "tags": [
+      "flying",
+      "cc_sensitive"
+    ]
+  },
+  "UI_MonsterIcon_Fungus_Amanita_Unu_Anudatta_Grass": {
+    "fact": "有翼草本真蕈会周期性滞空飞行，建议带可对空或远程角色。",
+    "source": "https://wiki.biligame.com/ys/有翼草本真蕈",
+    "tags": [
+      "flying"
+    ]
+  },
+  "UI_MonsterIcon_Fungus_Amanita_Unu_Svarita_Ice": {
+    "fact": "有翼冰本真蕈会周期性滞空飞行，建议带可对空或远程角色。",
+    "source": "https://wiki.biligame.com/ys/有翼冰本真蕈",
+    "tags": [
+      "flying"
+    ]
+  }
+}

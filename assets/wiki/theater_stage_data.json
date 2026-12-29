@@ -1,0 +1,1064 @@
+{
+  "schema_version": 1,
+  "source": "BWIKI",
+  "api_endpoint": "https://wiki.biligame.com/ys/api.php",
+  "source_url": "https://wiki.biligame.com/ys/%E5%B9%BB%E6%83%B3%E7%9C%9F%E5%A2%83%E5%89%A7%E8%AF%97/2026",
+  "year": 2026,
+  "revid": 699884,
+  "page_timestamp": "2026-12-24T03:06:32Z",
+  "fetched_at": "2026-12-29T00:52:58Z",
+  "seasons": [
+    {
+      "season_label": "第19期",
+      "period": "2026年1月",
+      "opening_characters_zh": [
+        "玛薇卡",
+        "烟绯",
+        "希格雯",
+        "塔利雅",
+        "克洛琳德",
+        "伊安珊"
+      ],
+      "special_guests_zh": [
+        "温迪",
+        "闲云",
+        "希诺宁",
+        "柯莱"
+      ],
+      "referenced_boss_pages": [
+        "恒常机关阵列",
+        "铁甲熔火帝皇",
+        "重拳出击鸭",
+        "魔偶剑鬼",
+        "巡陆艇·尖端火力地效型"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "恒常机关阵列",
+          "wiki_pages": [
+            "恒常机关阵列"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "95秒/65秒",
+          "enemy": "铁甲熔火帝皇",
+          "wiki_pages": [
+            "铁甲熔火帝皇"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "重拳出击鸭",
+          "wiki_pages": [
+            "重拳出击鸭"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "魔偶剑鬼",
+          "wiki_pages": [
+            "魔偶剑鬼"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持挑战至倒计时结束",
+          "star_requirement": "击败17敌人",
+          "enemy": "空壳怪",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "击败敌人",
+          "star_requirement": "120秒/80秒",
+          "enemy": "超重型陆巡舰·机动战垒",
+          "wiki_pages": [
+            "巡陆艇·尖端火力地效型"
+          ]
+        }
+      ]
+    },
+    {
+      "season_label": "第20期",
+      "period": "2026年2月",
+      "opening_characters_zh": [
+        "宵宫",
+        "嘉明",
+        "夜兰",
+        "芭芭拉",
+        "千织",
+        "云堇"
+      ],
+      "special_guests_zh": [
+        "伊涅芙",
+        "菈乌玛",
+        "菲林斯",
+        "奈芙尔"
+      ],
+      "referenced_boss_pages": [
+        "恒常机关阵列",
+        "愚人众·风役人",
+        "愚人众·霜役人",
+        "金焰绒翼龙暴君",
+        "魔像督军",
+        "鳍游龙武士·穿浪之梭"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "恒常机关阵列",
+          "wiki_pages": [
+            "恒常机关阵列"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "95秒/65秒",
+          "enemy": "历经百战的愚人众·风役人 / 历经百战的愚人众·霜役人",
+          "wiki_pages": [
+            "愚人众·风役人",
+            "愚人众·霜役人"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "金焰绒翼龙暴君",
+          "wiki_pages": [
+            "金焰绒翼龙暴君"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "魔像督军",
+          "wiki_pages": [
+            "魔像督军"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持挑战至倒计时结束",
+          "star_requirement": "击败10敌人",
+          "enemy": "圣骸兽集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "首领",
+          "star_requirement": "95秒/65秒",
+          "enemy": "历经百战的穿浪之梭",
+          "wiki_pages": [
+            "鳍游龙武士·穿浪之梭"
+          ]
+        }
+      ]
+    },
+    {
+      "season_label": "第21期",
+      "period": "2026年3月",
+      "opening_characters_zh": [
+        "瓦雷莎",
+        "多莉",
+        "优菈",
+        "米卡",
+        "闲云",
+        "早柚"
+      ],
+      "special_guests_zh": [
+        "芙宁娜",
+        "杜林",
+        "哥伦比娅",
+        "班尼特"
+      ],
+      "referenced_boss_pages": [
+        "翠翎恐蕈",
+        "鳍游龙武士·穿浪之梭",
+        "十六倍曼陀草",
+        "恒常机关阵列"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "105秒/70秒",
+          "enemy": "翠翎恐蕈",
+          "wiki_pages": [
+            "翠翎恐蕈"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "100秒/65秒",
+          "enemy": "历经百战的穿浪之梭",
+          "wiki_pages": [
+            "鳍游龙武士·穿浪之梭"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "历经百战的十六倍曼陀草",
+          "wiki_pages": [
+            "十六倍曼陀草"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "恒常机关阵列",
+          "wiki_pages": [
+            "恒常机关阵列"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持挑战至倒计时结束",
+          "star_requirement": "击败18敌人",
+          "enemy": "镀金旅团集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "120秒内击败4名敌人",
+          "star_requirement": "80秒内击败4名敌人",
+          "enemy": "深邃拟覆叶",
+          "wiki_pages": []
+        }
+      ]
+    },
+    {
+      "season_label": "第22期",
+      "period": "2026年4月",
+      "opening_characters_zh": [
+        "莫娜",
+        "行秋",
+        "莱欧斯利",
+        "罗莎莉亚",
+        "娜维娅",
+        "卡齐娜"
+      ],
+      "special_guests_zh": [
+        "可莉",
+        "恰斯卡",
+        "菈乌玛",
+        "砂糖"
+      ],
+      "referenced_boss_pages": [
+        "铁甲熔火帝皇",
+        "蕴光月守宫",
+        "金焰绒翼龙暴君",
+        "古岩龙蜥",
+        "海捷德"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "95秒/65秒",
+          "enemy": "铁甲熔火帝皇",
+          "wiki_pages": [
+            "铁甲熔火帝皇"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "蕴光月守宫",
+          "wiki_pages": [
+            "蕴光月守宫"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "金焰绒翼龙暴君",
+          "wiki_pages": [
+            "金焰绒翼龙暴君"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "105秒/75秒",
+          "enemy": "古岩龙蜥",
+          "wiki_pages": [
+            "古岩龙蜥"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持挑战至360秒倒计时结束",
+          "star_requirement": "击败10敌人",
+          "enemy": "圣骸兽集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "首领",
+          "star_requirement": "105秒/70秒",
+          "enemy": "历经百战的盗宝团精锐",
+          "wiki_pages": [
+            "海捷德"
+          ]
+        }
+      ]
+    },
+    {
+      "season_label": "第23期",
+      "period": "2026年5月",
+      "opening_characters_zh": [
+        "迪希雅",
+        "烟绯",
+        "神里绫人",
+        "塔利雅",
+        "基尼奇",
+        "绮良良"
+      ],
+      "special_guests_zh": [
+        "阿贝多",
+        "兹白",
+        "法尔伽",
+        "雷泽"
+      ],
+      "referenced_boss_pages": [
+        "魔偶剑鬼",
+        "熔岩辉龙像",
+        "深黯魇语之主",
+        "深罪浸礼者"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "魔偶剑鬼",
+          "wiki_pages": [
+            "魔偶剑鬼"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "熔岩辉龙像",
+          "wiki_pages": [
+            "熔岩辉龙像"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "深黯魇语之主",
+          "wiki_pages": [
+            "深黯魇语之主"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "100秒/65秒",
+          "enemy": "魔偶剑鬼集群",
+          "wiki_pages": []
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持挑战至360秒倒计时结束",
+          "star_requirement": "击败17敌人",
+          "enemy": "兽境猎犬集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "首领",
+          "star_requirement": "100秒/70秒",
+          "enemy": "深罪浸礼者",
+          "wiki_pages": [
+            "深罪浸礼者"
+          ]
+        }
+      ]
+    },
+    {
+      "season_label": "第24期",
+      "period": "2026年6月",
+      "opening_characters_zh": [
+        "可莉",
+        "香菱",
+        "神里绫华",
+        "重云",
+        "阿贝多",
+        "诺艾尔"
+      ],
+      "special_guests_zh": [
+        "布伦妮",
+        "菲谢尔",
+        "爱诺",
+        "珊瑚宫心海"
+      ],
+      "referenced_boss_pages": [
+        "恒常机关阵列",
+        "魔偶剑鬼",
+        "千年珍珠骏麟",
+        "魔像督军"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "恒常机关阵列",
+          "wiki_pages": [
+            "恒常机关阵列"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "魔偶剑鬼",
+          "wiki_pages": [
+            "魔偶剑鬼"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "千年珍珠骏麟",
+          "wiki_pages": [
+            "千年珍珠骏麟"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "100秒/65秒",
+          "enemy": "魔像督军",
+          "wiki_pages": [
+            "魔像督军"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败10名敌人",
+          "enemy": "圣骸兽集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败10名敌人",
+          "enemy": "遗迹守卫集群",
+          "wiki_pages": []
+        }
+      ]
+    },
+    {
+      "season_label": "第25期",
+      "period": "2026年7月",
+      "opening_characters_zh": [
+        "阿蕾奇诺",
+        "班尼特",
+        "赛诺",
+        "北斗",
+        "甘雨",
+        "迪奥娜"
+      ],
+      "special_guests_zh": [
+        "基尼奇",
+        "梦见月瑞希",
+        "哥伦比娅",
+        "雅珂达"
+      ],
+      "referenced_boss_pages": [
+        "翠翎恐蕈",
+        "古岩龙蜥",
+        "超重型陆巡舰·机动战垒",
+        "兆载永劫龙兽",
+        "实验性场力发生装置"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "翠翎恐蕈",
+          "wiki_pages": [
+            "翠翎恐蕈"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "古岩龙蜥",
+          "wiki_pages": [
+            "古岩龙蜥"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "超重型陆巡舰·机动战垒",
+          "wiki_pages": [
+            "超重型陆巡舰·机动战垒"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "100秒/65秒",
+          "enemy": "兆载永劫龙兽",
+          "wiki_pages": [
+            "兆载永劫龙兽"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败17名敌人",
+          "enemy": "镀金旅团集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "首领",
+          "star_requirement": "100秒/70秒",
+          "enemy": "实验性场力发生装置",
+          "wiki_pages": [
+            "实验性场力发生装置"
+          ]
+        }
+      ]
+    },
+    {
+      "season_label": "第26期",
+      "period": "2026年8月",
+      "opening_characters_zh": [
+        "夜兰",
+        "爱诺",
+        "菲林斯",
+        "欧洛伦",
+        "丝柯克",
+        "莱依拉"
+      ],
+      "special_guests_zh": [
+        "阿蕾奇诺",
+        "提纳里",
+        "枫原万叶",
+        "夏沃蕾"
+      ],
+      "referenced_boss_pages": [
+        "重拳出击鸭",
+        "海婕德",
+        "先驱秘源统辖阵列",
+        "恒常机关阵列"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "重拳出击鸭",
+          "wiki_pages": [
+            "重拳出击鸭"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "海婕德",
+          "wiki_pages": [
+            "海婕德"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "先驱秘源统辖阵列",
+          "wiki_pages": [
+            "先驱秘源统辖阵列"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "100秒/65秒",
+          "enemy": "恒常机关阵列",
+          "wiki_pages": [
+            "恒常机关阵列"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败17名敌人",
+          "enemy": "黯色空壳集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败17名敌人",
+          "enemy": "镀金旅团集群",
+          "wiki_pages": []
+        }
+      ]
+    },
+    {
+      "season_label": "第27期",
+      "period": "2026年9月",
+      "opening_characters_zh": [
+        "哥伦比娅",
+        "行秋",
+        "赛诺",
+        "久岐忍",
+        "菈乌玛",
+        "卡维"
+      ],
+      "special_guests_zh": [
+        "尼可",
+        "桑多涅",
+        "奥黛塔",
+        "砂糖"
+      ],
+      "referenced_boss_pages": [
+        "翠翎恐蕈",
+        "铁甲熔火帝皇",
+        "最后的特洛奇兹托克人",
+        "蕴光月幻蝶",
+        "深海龙蜥·原种"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "105秒/70秒",
+          "enemy": "翠翎恐蕈",
+          "wiki_pages": [
+            "翠翎恐蕈"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "95秒/65秒",
+          "enemy": "铁甲熔火帝皇",
+          "wiki_pages": [
+            "铁甲熔火帝皇"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "历经百战的皮皮潘偶像",
+          "wiki_pages": [
+            "最后的特洛奇兹托克人"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "105秒/70秒",
+          "enemy": "蕴光月幻蝶",
+          "wiki_pages": [
+            "蕴光月幻蝶"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败17名敌人",
+          "enemy": "黯色空壳集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "首领",
+          "star_requirement": "110秒/65秒",
+          "enemy": "历经百战的深海龙蜥·原种",
+          "wiki_pages": [
+            "深海龙蜥·原种"
+          ]
+        }
+      ]
+    },
+    {
+      "season_label": "第28期",
+      "period": "2026年10月",
+      "opening_characters_zh": [
+        "那维莱特",
+        "芭芭拉",
+        "茜特菈莉",
+        "凯亚",
+        "流浪者",
+        "布伦妮"
+      ],
+      "special_guests_zh": [
+        "八重神子",
+        "千织",
+        "伊涅芙",
+        "托马"
+      ],
+      "referenced_boss_pages": [
+        "恒常机关阵列",
+        "弗瑞奥萨",
+        "嵌合翼骏狮",
+        "秘源机兵·统御械"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "恒常机关阵列",
+          "wiki_pages": [
+            "恒常机关阵列"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "105秒/70秒",
+          "enemy": "历经百战的嵌合兽怪箭士",
+          "wiki_pages": [
+            "弗瑞奥萨"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "嵌合翼骏狮",
+          "wiki_pages": [
+            "嵌合翼骏狮"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "秘源机兵·统御械",
+          "wiki_pages": [
+            "秘源机兵·统御械"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败17名敌人",
+          "enemy": "兽境猎犬集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败10名敌人",
+          "enemy": "遗迹守卫集群",
+          "wiki_pages": []
+        }
+      ]
+    },
+    {
+      "season_label": "第29期",
+      "period": "2026年11月",
+      "opening_characters_zh": [
+        "夜兰",
+        "爱诺",
+        "菲林斯",
+        "菲谢尔",
+        "钟离",
+        "卡齐娜"
+      ],
+      "special_guests_zh": [
+        "薇斯纳",
+        "奥黛塔",
+        "雅珂达",
+        "七七"
+      ],
+      "referenced_boss_pages": [
+        "翠翎恐蕈",
+        "深黯魇语之主",
+        "丘尔德里克",
+        "蕴光月幻蝶",
+        "波塔波的声援·秘影重现"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "105秒/70秒",
+          "enemy": "翠翎恐蕈",
+          "wiki_pages": [
+            "翠翎恐蕈"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "深黯魇语之主",
+          "wiki_pages": [
+            "深黯魇语之主"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "历经百战的丘丘萨满",
+          "wiki_pages": [
+            "丘尔德里克"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "105秒/70秒",
+          "enemy": "蕴光月幻蝶",
+          "wiki_pages": [
+            "蕴光月幻蝶"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败10名敌人",
+          "enemy": "圣骸兽集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "首领",
+          "star_requirement": "120秒/85秒",
+          "enemy": "波塔波的声援·秘影重现",
+          "wiki_pages": [
+            "波塔波的声援·秘影重现"
+          ]
+        }
+      ]
+    },
+    {
+      "season_label": "第30期",
+      "period": "2026年12月",
+      "opening_characters_zh": [
+        "阿蕾奇诺",
+        "班尼特",
+        "芙宁娜",
+        "行秋",
+        "娜维娅",
+        "叶洛亚"
+      ],
+      "special_guests_zh": [
+        "基尼奇",
+        "恰斯卡",
+        "瓦雷莎",
+        "伊安珊"
+      ],
+      "referenced_boss_pages": [
+        "实验性场力发生装置",
+        "历经百战的机关·算力增幅器",
+        "蕴光月守宫",
+        "贪食匿叶龙山王"
+      ],
+      "boss_acts": [
+        {
+          "act": 3,
+          "level": 90,
+          "challenge": "首领",
+          "time_limit": "110秒/75秒",
+          "enemy": "实验性场力发生装置",
+          "wiki_pages": [
+            "实验性场力发生装置"
+          ]
+        },
+        {
+          "act": 6,
+          "level": 92,
+          "challenge": "首领",
+          "time_limit": "100秒/65秒",
+          "enemy": "历经百战的机关·算力增幅器",
+          "wiki_pages": [
+            "历经百战的机关·算力增幅器"
+          ]
+        },
+        {
+          "act": 8,
+          "level": 95,
+          "challenge": "首领",
+          "time_limit": "120秒/80秒",
+          "enemy": "蕴光月守宫",
+          "wiki_pages": [
+            "蕴光月守宫"
+          ]
+        },
+        {
+          "act": 10,
+          "level": 100,
+          "challenge": "首领",
+          "time_limit": "105秒/75秒",
+          "enemy": "贪食匿叶龙山王",
+          "wiki_pages": [
+            "贪食匿叶龙山王"
+          ]
+        }
+      ],
+      "arcana_challenges": [
+        {
+          "id": "圣牌挑战1",
+          "vigor_spent": 12,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败18名敌人",
+          "enemy": "黯色空壳集群",
+          "wiki_pages": []
+        },
+        {
+          "id": "圣牌挑战2",
+          "vigor_spent": 24,
+          "level": 100,
+          "challenge": "坚持战斗到倒计时结束",
+          "star_requirement": "击败18名敌人",
+          "enemy": "圣骸兽集群",
+          "wiki_pages": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "evaluation_id": "synthetic-replay-example",
+  "synthetic": true,
+  "labels": [
+    {"sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "session_id": "fictional-1", "split": "test", "season_id": "synthetic-demo", "season_revision": "1", "scene": "combat", "expected_fields": {"act": "1", "arena": "纸面练习场"}},
+    {"sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "session_id": "fictional-2", "split": "test", "season_id": "synthetic-demo", "season_revision": "1", "scene": "node_selection"},
+    {"sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "session_id": "fictional-3", "split": "test", "season_id": "synthetic-demo", "season_revision": "1", "scene": "lineup"}
+  ]
+}

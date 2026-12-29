@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "season_id": "synthetic-demo",
+  "region": "fixture",
+  "revision": "1",
+  "demo": true,
+  "sources": [],
+  "rules": {
+    "node_ids": ["demo-battle", "demo-rest"],
+    "description": "Synthetic example only, not actual game rules."
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "season_id": "2026-12",
+  "season_number": 32,
+  "version": "7.2",
+  "display_name": "第32期 · 2026-12 (Pyro/Hydro/Geo)",
+  "elements": [
+    "Pyro",
+    "Hydro",
+    "Geo"
+  ],
+  "mode_default": "月谕模式 (28-32人)",
+  "special_guests": [
+    "恰斯卡",
+    "瓦雷莎",
+    "伊安珊",
+    "基尼奇"
+  ],
+  "boss_levels": [
+    90,
+    92,
+    95,
+    100
+  ],
+  "arcana_challenges": [
+    {
+      "id": "圣牌I",
+      "trigger_vigor_spent": 12,
+      "enemy": "黑蛇众",
+      "count": 18,
+      "tip": "多波次，治疗+持续输出，避开重盾；失败不扣耐力可无限重试，必须在进第10幕前打完"
+    },
+    {
+      "id": "圣牌II",
+      "trigger_vigor_spent": 28,
+      "enemy": "圣骸兽",
+      "tip": "高爆发流畅循环；失败不扣耐力可无限重试，必须在进第10幕前打完"
+    }
+  ],
+  "mode_rules": {
+    "mode": "月谕模式 (28-32人)",
+    "min_level": 70,
+    "initial_vigor": 2,
+    "vigor_cost_per_win": 1,
+    "bonus_per_extra_char": "+30 幻剧之花 + 2 级祝福",
+    "max_extra_bonus": "满 +4 人：+120 幻剧之花、8 级祝福（生命+6400 / 攻击+400 / 防御+400 / 精通+160）"
+  },
+  "roster_rules": {
+    "opening_characters_count": 6,
+    "opening_note": "开幕角色 6 名（有免费试用，不能借好友助演；具体名单由实时动态识别获取）",
+    "friend_support_max": 1,
+    "special_guests_note": "特邀角色 4 名（忽略火/水/岩限制，祝福等级增益提升 100%，无试用；持有情况以实时识别/账号数据为准）",
+    "friend_support_note": "好友助演最多 1 名（计入 28-32 人且有 2 点耐力，须符合火/水/岩或特邀且非开幕，推荐借高命主 C）"
+  },
+  "opening_characters": [
+    "阿蕾奇诺",
+    "班尼特",
+    "芙宁娜",
+    "行秋",
+    "娜维娅",
+    "叶洛亚"
+  ],
+  "boss_schedule": [
+    {
+      "act": 3,
+      "level": 90,
+      "name": "实验性场力发生装置",
+      "tip": "岩抗 70%，避开岩主 C"
+    },
+    {
+      "act": 6,
+      "level": 92,
+      "name": "历经百战的机关·算力增幅器",
+      "tip": "需岩系/大剑/下落破岩盾"
+    },
+    {
+      "act": 8,
+      "level": 95,
+      "name": "蕴光月守宫",
+      "tip": "需破岩盾/月锚岩，必带治疗回满血解「蕴光之茧」-100%暴率"
+    },
+    {
+      "act": 10,
+      "level": 100,
+      "name": "贪食匿叶龙山王",
+      "tip": "推荐火主 C 引爆火榴果"
+    }
+  ],
+  "economy_rules": {
+    "blessing_groups": [
+      "蒸发",
+      "火晶",
+      "水晶"
+    ],
+    "max_level_per_group": 4,
+    "note": "每升 1 级总祝福+1；前期优先多得花/免费神秘收获与伙伴事件，凑够 6-9 次伙伴后重点升辉彩祝福"
+  },
+  "updated_at": "2026-12-24T16:16:00Z",
+  "source": "https://raw.githubusercontent.com/SnapHutaoRemasteringProject/Snap.Metadata/main/Genshin/CHS/RoleCombatSchedule.json",
+  "stages": [
+    {
+      "stage_id": "s32_act3_boss",
+      "title_zh": "第3幕 首领 · 实验性场力发生装置",
+      "title_en": "Act 3 Boss: Experimental Field Generator",
+      "aliases": [
+        "实验性场力发生装置",
+        "场力发生装置",
+        "重力发生装置",
+        "Experimental Field Generator"
+      ],
+      "act_range": [
+        3
+      ],
+      "is_boss": true,
+      "is_monolith": false,
+      "waves": [
+        [
+          "实验性场力发生装置"
+        ]
+      ],
+      "shield_elements": [],
+      "immune_elements": [],
+      "counter_elements": [
+        "Pyro",
+        "Hydro"
+      ],
+      "danger_tags": [
+        "低重力场",
+        "芒性可破场",
+        "前期省主力"
+      ],
+      "difficulty_tier": 2,
+      "quick_tip": "用中低练副C或下落攻击过，别交顶配主力"
+    },
+    {
+      "stage_id": "s32_act6_boss",
+      "title_zh": "第6幕 首领 · 历经百战的自律超级算力型场力发生装置",
+      "title_en": "Act 6 Boss: Veteran Arithmetic Enhancer Mek",
+      "aliases": [
+        "历经百战的自律超级算力型场力发生装置",
+        "历经百战的机关·算力增幅器",
+        "自律超级算力型场力发生装置",
+        "算力增幅机关",
+        "Veteran Arithmetic Enhancer Mek",
+        "Arithmetic Enhancer Mek"
+      ],
+      "act_range": [
+        6
+      ],
+      "is_boss": true,
+      "is_monolith": false,
+      "waves": [
+        [
+          "历经百战的自律超级算力型场力发生装置"
+        ]
+      ],
+      "shield_elements": [
+        "Geo"
+      ],
+      "immune_elements": [],
+      "counter_elements": [
+        "Geo",
+        "Claymore",
+        "Plunge"
+      ],
+      "danger_tags": [
+        "开局强岩盾",
+        "需岩系/大剑/下落破盾"
+      ],
+      "difficulty_tier": 4,
+      "quick_tip": "必带岩系/大剑/下落角色先破岩盾再爆发"
+    },
+    {
+      "stage_id": "s32_act8_boss",
+      "title_zh": "第8幕 首领 · 蕴光月守宫",
+      "title_en": "Act 8 Boss: Radiant Moongecko",
+      "aliases": [
+        "蕴光月守宫",
+        "月守宫",
+        "Radiant Moongecko",
+        "Moongecko"
+      ],
+      "act_range": [
+        8
+      ],
+      "is_boss": true,
+      "is_monolith": false,
+      "waves": [
+        [
+          "蕴光月守宫"
+        ]
+      ],
+      "shield_elements": [
+        "Geo"
+      ],
+      "immune_elements": [],
+      "counter_elements": [
+        "Geo",
+        "Healer"
+      ],
+      "danger_tags": [
+        "蕴光茧-100%暴击",
+        "需满血解Debuff",
+        "弱岩/月结晶"
+      ],
+      "difficulty_tier": 4,
+      "quick_tip": "必带群奶抬满血量解除-100%暴击茧，配岩系/月结晶输出"
+    },
+    {
+      "stage_id": "s32_act10_boss",
+      "title_zh": "第10幕 终幕首领 · 贪食匿叶龙山王",
+      "title_en": "Act 10 Boss: Gluttonous Yumkasaur Mountain King",
+      "aliases": [
+        "贪食匿叶龙山王",
+        "匿叶龙山王",
+        "山王",
+        "Gluttonous Yumkasaur Mountain King",
+        "Yumkasaur Mountain King"
+      ],
+      "act_range": [
+        10
+      ],
+      "is_boss": true,
+      "is_monolith": false,
+      "waves": [
+        [
+          "贪食匿叶龙山王"
+        ]
+      ],
+      "shield_elements": [],
+      "immune_elements": [],
+      "counter_elements": [
+        "Pyro",
+        "Hydro"
+      ],
+      "danger_tags": [
+        "火元素点燃火榴果",
+        "高额草抗",
+        "终幕压轴"
+      ],
+      "difficulty_tier": 5,
+      "quick_tip": "终幕全交顶配火水蒸发主力，用火点燃火榴果炸高伤"
+    },
+    {
+      "stage_id": "s32_arcana_1",
+      "title_zh": "圣牌挑战 I · 黯色空壳浪潮",
+      "title_en": "Arcana Challenge I: Shadowy Husks",
+      "aliases": [
+        "黯色空壳",
+        "黑蛇众",
+        "圣牌挑战I",
+        "Shadowy Husks"
+      ],
+      "act_range": [
+        11
+      ],
+      "is_boss": true,
+      "is_monolith": false,
+      "waves": [
+        [
+          "黯色空壳·旗令",
+          "黯色空壳·破阵",
+          "黯色空壳·近卫"
+        ]
+      ],
+      "shield_elements": [],
+      "immune_elements": [],
+      "counter_elements": [
+        "Pyro",
+        "Hydro",
+        "Healer"
+      ],
+      "danger_tags": [
+        "18只长波次",
+        "命中护盾触发反制",
+        "带奶少带盾"
+      ],
+      "difficulty_tier": 4,
+      "quick_tip": "持续群伤 + 奶妈收割，尽量避免用护盾吃攻击触发回血/加盾"
+    },
+    {
+      "stage_id": "s32_arcana_2",
+      "title_zh": "圣牌挑战 II · 圣骸兽连战",
+      "title_en": "Arcana Challenge II: Consecrated Beasts",
+      "aliases": [
+        "圣骸兽",
+        "圣牌挑战II",
+        "圣骸毒蝎",
+        "圣骸牙兽",
+        "Consecrated Beasts"
+      ],
+      "act_range": [
+        12
+      ],
+      "is_boss": true,
+      "is_monolith": false,
+      "waves": [
+        [
+          "圣骸毒蝎",
+          "圣骸牙兽"
+        ],
+        [
+          "圣骸角鳄",
+          "圣骸赤鹫"
+        ]
+      ],
+      "shield_elements": [],
+      "immune_elements": [],
+      "counter_elements": [
+        "Pyro",
+        "Hydro",
+        "Geo"
+      ],
+      "danger_tags": [
+        "高频高伤多动",
+        "高元素抗性",
+        "需生存保障"
+      ],
+      "difficulty_tier": 5,
+      "quick_tip": "高压连战，带强生存/霸体 + 爆发队抓噬骸能量块瘫痪窗口"
+    },
+    {
+      "stage_id": "s32_norm_ruin_guards",
+      "title_zh": "战斗事件 · 遗迹重机集群",
+      "title_en": "Combat: Ruin Graders",
+      "aliases": [
+        "遗迹重机",
+        "遗迹守卫",
+        "耕地机",
+        "Ruin Grader"
+      ],
+      "act_range": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9
+      ],
+      "is_boss": false,
+      "is_monolith": false,
+      "waves": [
+        [
+          "遗迹守卫",
+          "遗迹守卫"
+        ],
+        [
+          "遗迹重机"
+        ]
+      ],
+      "shield_elements": [],
+      "immune_elements": [],
+      "counter_elements": [
+        "Pyro",
+        "Hydro",
+        "Geo"
+      ],
+      "danger_tags": [
+        "纯白板怪",
+        "无免疫盾"
+      ],
+      "difficulty_tier": 1,
+      "quick_tip": "最稳白给关，优先选来省主力活力"
+    },
+    {
+      "stage_id": "s32_norm_hilichurl_monolith",
+      "title_zh": "战斗事件 · 守护地脉镇石（丘丘人浪潮）",
+      "title_en": "Combat: Defend Ley Line Monolith",
+      "aliases": [
+        "守护地脉镇石",
+        "地脉镇石",
+        "镇石",
+        "Monolith"
+      ],
+      "act_range": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "is_boss": false,
+      "is_monolith": true,
+      "waves": [
+        [
+          "丘丘暴徒",
+          "丘丘射手",
+          "丘丘人"
+        ],
+        [
+          "丘丘王",
+          "萨满"
+        ]
+      ],
+      "shield_elements": [],
+      "immune_elements": [],
+      "counter_elements": [
+        "Anemo",
+        "Geo"
+      ],
+      "danger_tags": [
+        "镇石",
+        "需要拉仇恨或控场"
+      ],
+      "difficulty_tier": 2,
+      "quick_tip": "拉怪远离镇石即可稳过，无控场时注意射手仇恨"
+    },
+    {
+      "stage_id": "s32_norm_hydro_mimics",
+      "title_zh": "战斗事件 · 浊水幻灵群落",
+      "title_en": "Combat: Tainted Hydro Phantasms",
+      "aliases": [
+        "浊水幻灵",
+        "水幻灵",
+        "Hydro Phantasm"
+      ],
+      "act_range": [
+        4,
+        5,
+        7,
+        9
+      ],
+      "is_boss": false,
+      "is_monolith": false,
+      "waves": [
+        [
+          "浊水粉碎幻灵",
+          "浊水喷吐幻灵"
+        ],
+        [
+          "浊水粉碎幻灵"
+        ]
+      ],
+      "shield_elements": [],
+      "immune_elements": [
+        "Hydro"
+      ],
+      "counter_elements": [
+        "Pyro",
+        "Geo"
+      ],
+      "danger_tags": [
+        "水免",
+        "高压近战"
+      ],
+      "difficulty_tier": 4,
+      "quick_tip": "全水免疫！水C队绝对避开，火系蒸发白赚"
+    },
+    {
+      "stage_id": "s32_norm_pyro_lectors",
+      "title_zh": "战斗事件 · 渊火咏者双人组",
+      "title_en": "Combat: Abyss Lector: Fathomless Flames",
+      "aliases": [
+        "深渊咏者·渊火",
+        "渊火咏者",
+        "火咏者",
+        "Fathomless Flames"
+      ],
+      "act_range": [
+        5,
+        7,
+        9
+      ],
+      "is_boss": false,
+      "is_monolith": false,
+      "waves": [
+        [
+          "深渊咏者·渊火",
+          "深渊咏者·渊火"
+        ]
+      ],
+      "shield_elements": [
+        "Pyro"
+      ],
+      "immune_elements": [
+        "Pyro"
+      ],
+      "counter_elements": [
+        "Hydro"
+      ],
+      "danger_tags": [
+        "双强火盾",
+        "极易超时"
+      ],
+      "difficulty_tier": 5,
+      "quick_tip": "没双水/高频挂水破盾千万别选，极易翻车"
+    }
+  ],
+  "blessings": [
+    {
+      "card_id": "s32_bless_vape_core",
+      "title_zh": "辉彩祝福 · 蒸腾原辉",
+      "title_en": "Brilliant Blessing: Vaporize Core",
+      "aliases": [
+        "蒸腾原辉",
+        "蒸发祝福",
+        "Vaporize"
+      ],
+      "reaction_group": "Vaporize",
+      "tier": "S",
+      "quick_tip": "火水蒸发核心加成，优先级最高"
+    },
+    {
+      "card_id": "s32_bless_hydro_crystal",
+      "title_zh": "辉彩祝福 · 澄晶月华（水结晶/月结晶）",
+      "title_en": "Brilliant Blessing: Hydro-Crystallize / Lunar-Crystallize",
+      "aliases": [
+        "水结晶",
+        "月结晶",
+        "澄晶月华",
+        "Hydro-Crystallize",
+        "Lunar-Crystallize"
+      ],
+      "reaction_group": "Crystallize",
+      "tier": "S",
+      "quick_tip": "+70%水/岩伤与+75%月结晶伤，克制第6/8幕Boss"
+    },
+    {
+      "card_id": "s32_bless_mystery_vigor",
+      "title_zh": "奇妙助益 · 恢复角色耐力",
+      "title_en": "Mystery Cache: Restore Vigor",
+      "aliases": [
+        "恢复耐力",
+        "耐力恢复",
+        "回复活力",
+        "Restore Vigor"
+      ],
+      "reaction_group": "Utility",
+      "tier": "S",
+      "quick_tip": "给主C续命打 8/10 幕 Boss，见必拿"
+    }
+  ]
+}

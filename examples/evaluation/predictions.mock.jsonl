@@ -1,0 +1,2 @@
+{"frame":1,"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","season_id":"synthetic-demo","season_revision":"1","mode":"mock","status":"model_advice","scene":"combat","confidence":0.92,"abstain":false,"observations":[{"field":"act","value":"１"},{"field":"arena","value":"纸面练习场"}]}
+{"frame":2,"sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","season_id":"synthetic-demo","season_revision":"1","mode":"mock","status":"insufficient_evidence","scene":"combat","confidence":0.42,"abstain":true,"observations":[]}

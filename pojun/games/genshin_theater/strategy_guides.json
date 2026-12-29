@@ -1,0 +1,452 @@
+{
+  "source": "KQM",
+  "roles": {
+    "芭芭拉": {
+      "role": "群疗",
+      "note": "水环期间普攻命中可群疗，爆发用于全队急救",
+      "source": "https://keqingmains.com/q/barbara-quickguide/"
+    },
+    "迪卢克": {
+      "role": "火系站场",
+      "note": "火附魔普攻穿插战技，蒸发需持续水底",
+      "source": "https://keqingmains.com/q/diluc-quickguide/"
+    },
+    "安柏": {
+      "role": "快速挂火",
+      "note": "爆发短时密集挂火，别把每段都算作融化",
+      "source": "https://keqingmains.com/q/amber-quickguide/"
+    },
+    "香菱": {
+      "role": "后台火锁攻击增益",
+      "note": "旋火轮启动时锁定攻击增益，开爆发前争取增益覆盖",
+      "source": "https://keqingmains.com/q/xiangling-quickguide/"
+    },
+    "行秋": {
+      "role": "普攻协同水",
+      "note": "剑雨需要前台普攻动作，纯技能循环难以挂水",
+      "source": "https://keqingmains.com/q/xingqiu-quickguide/"
+    },
+    "凝光": {
+      "role": "岩系输出",
+      "note": "普攻积星璇后接重击可节省体力",
+      "source": "https://keqingmains.com/q/ningguang-quickguide/"
+    },
+    "可莉": {
+      "role": "火系重击",
+      "note": "战技或普攻获得火花后重击可省体力",
+      "source": "https://keqingmains.com/q/klee-quickguide/"
+    },
+    "钟离": {
+      "role": "护盾减抗",
+      "note": "长按战技开盾，减抗要求接近敌人",
+      "source": "https://keqingmains.com/q/zhongli-quickguide/"
+    },
+    "班尼特": {
+      "role": "加攻前台治疗",
+      "note": "爆发加攻领域持续十二秒，宜靠近依赖攻击的输出窗口，零命留意血线",
+      "buff": {"trigger":"Q", "stat":"攻击", "seconds":12},
+      "source": "https://keqingmains.com/q/bennett-quickguide/"
+    },
+    "达达利亚": {
+      "role": "水系站场",
+      "note": "近战普攻衔接重击，低体力时减少重击",
+      "source": "https://keqingmains.com/q/tartaglia-quickguide/"
+    },
+    "诺艾尔": {
+      "role": "开盾站场群疗",
+      "note": "护心铠内普攻重击可群疗，零命不保证每击触发",
+      "source": "https://keqingmains.com/q/noelle-quickguide/"
+    },
+    "阿贝多": {
+      "role": "后台岩",
+      "note": "战技领域内敌人受伤触发刹那之花，留意岩造物存续",
+      "source": "https://keqingmains.com/q/albedo-quickguide/"
+    },
+    "莫娜": {
+      "role": "爆发增伤",
+      "note": "星异适合集中爆发，破泡攻击也享受增伤",
+      "source": "https://keqingmains.com/q/mona-quickguide/"
+    },
+    "辛焱": {
+      "role": "护盾物伤辅助",
+      "note": "护盾兼顾物伤辅助，不按常驻强盾估算",
+      "source": "https://keqingmains.com/xinyan/"
+    },
+    "胡桃": {
+      "role": "火系重击喜持续水",
+      "note": "稳定水底下普攻接重击蒸发，注意体力消耗",
+      "source": "https://keqingmains.com/q/hu-tao-quickguide/"
+    },
+    "烟绯": {
+      "role": "火系重击",
+      "note": "积丹火印再用重击，爆发强化依赖站场",
+      "source": "https://keqingmains.com/q/yanfei-quickguide/"
+    },
+    "宵宫": {
+      "stance": {"trigger":"E", "primary":"普攻", "stat":"攻击", "seconds":10},
+      "role": "火系普攻",
+      "note": "连续普攻到末段收益高，受击中断会扰乱蒸发",
+      "source": "https://keqingmains.com/q/yoimiya-quickguide/"
+    },
+    "托马": {
+      "role": "普攻叠盾",
+      "note": "开爆发后靠普攻续盾，额外挂火可能影响反应",
+      "source": "https://keqingmains.com/q/thoma-quickguide/"
+    },
+    "珊瑚宫心海": {
+      "role": "定点挂水治疗",
+      "note": "水母定点治疗挂水，爆发可续时但敌人离开会断水",
+      "source": "https://keqingmains.com/q/kokomi-quickguide/"
+    },
+    "五郎": {
+      "role": "岩系防御辅助",
+      "note": "队内含自己两岩增抗打断，三岩才额外增岩伤",
+      "source": "https://keqingmains.com/q/gorou-quickguide/"
+    },
+    "荒泷一斗": {
+      "role": "岩系站场",
+      "note": "先积乱神之怪力，再打强化重击，避免普通蓄力",
+      "source": "https://keqingmains.com/q/itto-quickguide/"
+    },
+    "夜兰": {
+      "role": "普攻协同水",
+      "note": "爆发协同水箭依赖前台普攻，纯重击不能连续触发",
+      "source": "https://keqingmains.com/q/yelan-quickguide/"
+    },
+    "云堇": {
+      "role": "普攻增益",
+      "note": "偏好普攻命中次数多的队友，不把重击计入增益",
+      "source": "https://keqingmains.com/q/yunjin-quickguide/"
+    },
+    "神里绫人": {
+      "stance": {"trigger":"E", "primary":"普攻", "stat":"攻击", "seconds":6},
+      "role": "水系普攻驱动",
+      "note": "战技状态长按普攻可连续瞬水剑，按普攻收益评估",
+      "source": "https://keqingmains.com/q/ayato-quickguide/"
+    },
+    "妮露": {
+      "role": "仅水草丰穰绽放",
+      "note": "丰穰之核需要仅水草且两系俱全",
+      "source": "https://keqingmains.com/q/nilou-quickguide/"
+    },
+    "坎蒂丝": {
+      "role": "普攻辅助",
+      "note": "爆发提供水附魔和元素普攻增益，先核对附魔兼容",
+      "source": "https://keqingmains.com/q/candace-quickguide/"
+    },
+    "迪希雅": {
+      "role": "领域抗打断挂火",
+      "note": "战技领域的强抗打断窗口短于领域本身，先覆盖关键输出",
+      "source": "https://keqingmains.com/q/dehya-quickguide/"
+    },
+    "林尼": {
+      "role": "蓄力喜火底",
+      "note": "需要保持敌人火附着，频繁挂水可能损失天赋收益",
+      "source": "https://keqingmains.com/q/lyney-quickguide/"
+    },
+    "那维莱特": {
+      "role": "重击喜多种水反应",
+      "note": "先造源水之滴再吸收以缩短蓄力，优先不同类型水反应",
+      "source": "https://keqingmains.com/q/neuvillette-quickguide/"
+    },
+    "芙宁娜": {
+      "role": "后台水增伤喜群疗",
+      "note": "荒性沙龙后台挂水，重击会切换荒芒，循环不可无条件切换，爆发靠生命变动叠增益",
+      "toggle": {"action":"重击", "effect":"切换荒芒，可能以治疗歌者替换后台挂水的沙龙成员"},
+      "source": "https://keqingmains.com/q/furina-quickguide/"
+    },
+    "夏沃蕾": {
+      "role": "纯火雷超载减抗",
+      "note": "天赋减抗需纯火雷队且两系俱全并触发超载",
+      "source": "https://keqingmains.com/q/chevreuse-quickguide/"
+    },
+    "娜维娅": {
+      "role": "速切需结晶弹片",
+      "note": "先积裂晶弹片再用战技，长按可吸取附近结晶",
+      "source": "https://keqingmains.com/q/navia-quickguide/"
+    },
+    "嘉明": {
+      "role": "战技特殊下落",
+      "note": "战技腾空后接特殊下落，普通连击无法替代",
+      "source": "https://keqingmains.com/q/gaming-quickguide/"
+    },
+    "千织": {
+      "role": "后台岩喜岩造物",
+      "note": "零命额外人偶依赖岩造物，不要只按岩系人数判断",
+      "source": "https://keqingmains.com/q/chiori-quickguide/"
+    },
+    "希格雯": {
+      "role": "治疗",
+      "note": "水附着有限，不宜默认单人稳定维持水底",
+      "source": "https://keqingmains.com/q/sigewinne-quickguide/"
+    },
+    "卡齐娜": {
+      "role": "后台岩",
+      "note": "若佩戴烬城四件套，需实际触发对应反应才按套装增伤",
+      "source": "https://keqingmains.com/q/kachina-quickguide/"
+    },
+    "玛拉妮": {
+      "role": "正向蒸发",
+      "note": "鲨鲨撕咬适合蒸发，确保命中前有足量后台挂火",
+      "source": "https://keqingmains.com/q/mualani-quickguide/"
+    },
+    "希诺宁": {
+      "role": "采样辅助需两位火水冰雷",
+      "note": "常规辅助需至少两位火水冰雷队友，战技后两次普攻命中激活采样",
+      "source": "https://keqingmains.com/q/xilonen-quickguide/"
+    },
+    "玛薇卡": {
+      "role": "战意爆发或后台火",
+      "note": "爆发看战意，首击和七秒骑行期宜覆盖增益，站场主攻通常用环状重击，兼顾协同触发",
+      "stance": {"trigger":"Q", "primary":"重击", "stat":"攻击", "seconds":7},
+      "source": "https://keqingmains.com/q/mavuika-quickguide/"
+    },
+    "塔利雅": {
+      "role": "水系护盾",
+      "note": "爆发提供护盾，盾破时可消耗层数再生",
+      "source": "https://keqingmains.com/q/dahlia-quickguide/"
+    },
+    "爱诺": {
+      "role": "后台水",
+      "note": "爆发负责后台挂水，月兆满辉才扩大范围并提高频率",
+      "source": "https://keqingmains.com/q/aino-quickguide/"
+    },
+    "杜林": {
+      "role": "后台火",
+      "note": "白色形态可用火结晶协助岩系减抗，留意形态",
+      "source": "https://keqingmains.com/q/durin-quickguide/"
+    },
+    "哥伦比娅": {
+      "role": "月反应挂水",
+      "note": "战技随身后台挂水，爆发增强月反应",
+      "source": "https://keqingmains.com/q/columbina-quickguide/"
+    },
+    "兹白": {
+      "role": "月结晶站场需水",
+      "note": "战技入场后普攻衔接特殊战技，月结晶需水附着",
+      "source": "https://keqingmains.com/q/zibai-quickguide/"
+    },
+    "叶洛亚": {
+      "role": "增直接月结晶与岩伤",
+      "note": "爆发增益优先覆盖直接月结晶与岩伤窗口",
+      "source": "https://keqingmains.com/q/illuga-quickguide/"
+    },
+    "莉奈娅": {
+      "role": "月结晶减抗群疗",
+      "note": "战技提供后台岩伤和减抗，爆发补群疗",
+      "source": "https://keqingmains.com/q/linnea-quickguide/"
+    },
+    "尼可": {
+      "role": "攻击辅助",
+      "note": "战技提供全队固定攻击增益，先看输出角色是否依赖攻击",
+      "source": "https://keqingmains.com/q/nicole-quickguide/"
+    },
+    "沃雅妮莎": {
+      "role": "挂水减抗",
+      "note": "战技范围挂水并削水冰抗性，兼顾前台抗打断",
+      "source": "https://keqingmains.com/q/vodyanitsa-quickguide/"
+    },
+    "阿蕾奇诺": {
+      "role": "契约普攻仅爆发自疗",
+      "note": "战技标记成熟后重击回收再普攻，爆发回收标记并消耗契约自疗，之后需重新准备",
+      "source": "https://keqingmains.com/q/arlecchino-quickguide/"
+    }
+  },
+  "checks": [
+    {
+      "requires": ["玛薇卡", "芙宁娜"],
+      "note": "荒性沙龙挂水不依赖普攻，可配合骑行重击，关注爆发首击前的水附着"
+    },
+    {
+      "requires": ["玛薇卡"],
+      "one_of": ["行秋", "夜兰"],
+      "note": "骑行重击起手可触发普攻协同，持续长按不能反复触发，需核对挂水间隔"
+    },
+    {
+      "requires": [
+        "希诺宁"
+      ],
+      "elements": [
+        "Pyro",
+        "Hydro",
+        "Cryo",
+        "Electro"
+      ],
+      "max": 1,
+      "unsupported_claims": ["减抗", "采样辅助", "辅助减防", "爆发治疗"],
+      "note": "希诺宁可转化采样不足两枚，常规辅助手法与爆发治疗条件不成立"
+    },
+    {
+      "requires": [
+        "兹白"
+      ],
+      "elements": [
+        "Hydro"
+      ],
+      "max": 0,
+      "note": "无水队友，除非目标自带水，别预估持续月结晶"
+    },
+    {
+      "requires": [
+        "娜维娅"
+      ],
+      "elements": [
+        "Pyro",
+        "Hydro",
+        "Cryo",
+        "Electro"
+      ],
+      "max": 0,
+      "note": "缺少队内结晶附着源，不宜预设每次战技都能积满弹片"
+    },
+    {
+      "requires": [
+        "希诺宁"
+      ],
+      "elements": [
+        "Pyro",
+        "Hydro",
+        "Cryo",
+        "Electro"
+      ],
+      "min": 2,
+      "note": "采样条件已满足，辅助希诺宁不宜战技后立刻退场"
+    },
+    {
+      "requires": [
+        "夏沃蕾"
+      ],
+      "elements": [
+        "Hydro",
+        "Cryo",
+        "Geo",
+        "Anemo",
+        "Dendro"
+      ],
+      "min": 1,
+      "note": "混入火雷外元素，不能计算夏沃蕾的超载减抗"
+    },
+    {
+      "requires": [
+        "妮露"
+      ],
+      "elements": [
+        "Geo",
+        "Pyro",
+        "Anemo",
+        "Electro",
+        "Cryo"
+      ],
+      "min": 1,
+      "note": "队伍不全是水草，不能计算丰穰之核"
+    },
+    {
+      "requires": [
+        "行秋"
+      ],
+      "one_of": [
+        "那维莱特",
+        "嘉明",
+        "林尼"
+      ],
+      "note": "重击或下落为主的窗口需核对普攻次数，不能按满额剑雨计算"
+    },
+    {
+      "requires": [
+        "夜兰"
+      ],
+      "one_of": [
+        "那维莱特",
+        "嘉明",
+        "林尼"
+      ],
+      "note": "重击或下落为主时，需核实协同水箭是否实际触发"
+    },
+    {
+      "requires": [
+        "兹白",
+        "叶洛亚"
+      ],
+      "elements": [
+        "Hydro"
+      ],
+      "min": 1,
+      "note": "先铺后台水和叶洛亚增益，再让兹白站场打月结晶"
+    },
+    {
+      "requires": [
+        "行秋"
+      ],
+      "one_of": [
+        "胡桃",
+        "宵宫",
+        "阿蕾奇诺",
+        "迪卢克"
+      ],
+      "note": "剑雨可配合火系普攻动作，核对挂水是否覆盖重击和末段攻击"
+    },
+    {
+      "requires": [
+        "班尼特",
+        "香菱"
+      ],
+      "note": "在班尼特领域内获得加攻后开旋火轮，可锁定增益"
+    },
+    {
+      "requires": [
+        "芙宁娜"
+      ],
+      "one_of": [
+        "诺艾尔",
+        "芭芭拉",
+        "莉奈娅",
+        "珊瑚宫心海"
+      ],
+      "note": "让群疗覆盖芙宁娜爆发叠层期，站场治疗要预留命中时间"
+    },
+    {
+      "requires": [
+        "芙宁娜",
+        "阿蕾奇诺"
+      ],
+      "note": "阿蕾奇诺无法接受队友治疗，注意全队叠层速度和生存"
+    },
+    {
+      "requires": [
+        "行秋",
+        "夜兰"
+      ],
+      "note": "双水协同都依赖普攻动作，纯技能队难以发挥"
+    },
+    {
+      "requires": [
+        "云堇",
+        "宵宫"
+      ],
+      "note": "普攻增益适合宵宫，抗打断能保护末段输出"
+    },
+    {
+      "requires": [
+        "千织"
+      ],
+      "one_of": [
+        "钟离",
+        "阿贝多",
+        "凝光"
+      ],
+      "note": "可借队友岩造物召唤额外人偶，确认造物确实生成"
+    },
+    {
+      "requires": [
+        "娜维娅"
+      ],
+      "one_of": [
+        "芙宁娜",
+        "香菱",
+        "玛薇卡",
+        "珊瑚宫心海"
+      ],
+      "note": "用后台元素附着配合岩伤产生结晶，注意实际拾取弹片"
+    }
+  ]
+}

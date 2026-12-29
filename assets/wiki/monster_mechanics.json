@@ -1,0 +1,2524 @@
+{
+  "schema_version": 1,
+  "source": "BWIKI",
+  "api_endpoint": "https://wiki.biligame.com/ys/api.php",
+  "fetched_at": "2026-12-29T01:04:48Z",
+  "monster_count": 56,
+  "last_run_parsed": 55,
+  "last_run_missing_count": 0,
+  "monsters": {
+    "兆载永劫龙兽": {
+      "name_zh": "兆载永劫龙兽",
+      "wiki_title": "兆载永劫龙兽",
+      "source_url": "https://wiki.biligame.com/ys/%E5%85%86%E8%BD%BD%E6%B0%B8%E5%8A%AB%E9%BE%99%E5%85%BD",
+      "revid": 631834,
+      "page_timestamp": "2025-10-16T15:27:16Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 70,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 70,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "shield_res": {
+        "Physical": 170,
+        "Pyro": 110,
+        "Hydro": 110,
+        "Cryo": 110,
+        "Electro": 110,
+        "Anemo": 110,
+        "Geo": 110,
+        "Dendro": 110
+      },
+      "shield_res_state": "入战",
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 70,
+            "Pyro": 10,
+            "Hydro": 10,
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 10,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "入战",
+          "resistances": {
+            "Physical": 170,
+            "Pyro": 110,
+            "Hydro": 110,
+            "Cryo": 110,
+            "Electro": 110,
+            "Anemo": 110,
+            "Geo": 110,
+            "Dendro": 110
+          }
+        }
+      ],
+      "high_res": {
+        "Physical": 70
+      },
+      "rank": "BOSS",
+      "res_state": "常态",
+      "version_added": "3.1",
+      "category": "自律机关",
+      "family": "战争机械",
+      "raw_tags": "元素吸收、飞行",
+      "res_notes": "根据此前受到伤害的主要元素类型，提高对应的元素抗性至70%",
+      "state_notes": "常态:Physical抗70%、Pyro抗10%、Hydro抗10%、Cryo抗10%、Electro抗10%、Anemo抗10%、Geo抗10%、Dendro抗10%；入战:Physical抗170%、Pyro抗110%、Hydro抗110%、Cryo抗110%、Electro抗110%、Anemo抗110%、Geo抗110%、Dendro抗110% | 根据此前受到伤害的主要元素类型，提高对应的元素抗性至70%",
+      "fact": "常态高抗:Physical抗70%；护盾/临时抗性(入战):Physical抗170%、Pyro抗110%、Hydro抗110%、Cryo抗110%、Electro抗110%、Anemo抗110%、Geo抗110%、Dendro抗110%；标签:元素吸收、飞行。"
+    },
+    "冰史莱姆": {
+      "name_zh": "冰史莱姆",
+      "wiki_title": "冰史莱姆",
+      "source_url": "https://wiki.biligame.com/ys/%E5%86%B0%E5%8F%B2%E8%8E%B1%E5%A7%86",
+      "revid": 629043,
+      "page_timestamp": "2025-10-03T12:19:58Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": "immune",
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Cryo"
+      ],
+      "element_aura": "冰",
+      "element_type": "冰",
+      "rank": "普通敌人",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "史莱姆",
+      "fact": "免疫Cryo元素伤害；常驻附着:冰。"
+    },
+    "冰深渊法师": {
+      "name_zh": "冰深渊法师",
+      "wiki_title": "冰深渊法师",
+      "source_url": "https://wiki.biligame.com/ys/%E5%86%B0%E6%B7%B1%E6%B8%8A%E6%B3%95%E5%B8%88",
+      "revid": 619109,
+      "page_timestamp": "2025-08-19T13:34:33Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、冰",
+      "rank": "精英",
+      "shield_value": "12",
+      "version_added": "1.0",
+      "category": "深渊",
+      "family": "深渊教团、深渊法师",
+      "raw_tags": "护盾、瞬移",
+      "fact": "标签:护盾、瞬移。"
+    },
+    "冰风组曲": {
+      "name_zh": "冰风组曲",
+      "wiki_title": "冰风组曲·科培琉司的劫罚",
+      "source_url": "https://wiki.biligame.com/ys/%E5%86%B0%E9%A3%8E%E7%BB%84%E6%9B%B2%C2%B7%E7%A7%91%E5%9F%B9%E7%90%89%E5%8F%B8%E7%9A%84%E5%8A%AB%E7%BD%9A",
+      "revid": 636981,
+      "page_timestamp": "2025-11-16T10:44:18Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 70,
+        "Electro": 10,
+        "Anemo": 70,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 70,
+        "Electro": 10,
+        "Anemo": 70,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 10,
+            "Pyro": 10,
+            "Hydro": 10,
+            "Cryo": 70,
+            "Electro": 10,
+            "Anemo": 70,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "开场",
+          "resistances": {
+            "Physical": 310,
+            "Pyro": 310,
+            "Hydro": 310,
+            "Cryo": 370,
+            "Electro": 310,
+            "Anemo": 370,
+            "Geo": 310,
+            "Dendro": 310
+          }
+        }
+      ],
+      "high_res": {
+        "Cryo": 70,
+        "Anemo": 70
+      },
+      "element_type": "无、冰",
+      "rank": "BOSS",
+      "res_state": "常态",
+      "shield_type": "纯属性护盾",
+      "shield_value": "8单位冻（可用一次荒性攻击击破）",
+      "version_added": "4.0",
+      "category": "自律机关",
+      "family": "发条机关",
+      "raw_tags": "芒性、护盾、组合",
+      "res_notes": "开场全抗性+300%",
+      "state_notes": "常态:Physical抗10%、Pyro抗10%、Hydro抗10%、Cryo抗70%、Electro抗10%、Anemo抗70%、Geo抗10%、Dendro抗10%；开场:Physical抗310%、Pyro抗310%、Hydro抗310%、Cryo抗370%、Electro抗310%、Anemo抗370%、Geo抗310%、Dendro抗310% | 开场全抗性+300%",
+      "fact": "常态高抗:Cryo抗70%、Anemo抗70%；护盾类型:纯属性护盾；标签:芒性、护盾、组合。"
+    },
+    "凛冽·大灵显化身": {
+      "name_zh": "凛冽·大灵显化身",
+      "wiki_title": "凛冽·大灵显化身",
+      "source_url": "https://wiki.biligame.com/ys/%E5%87%9B%E5%86%BD%C2%B7%E5%A4%A7%E7%81%B5%E6%98%BE%E5%8C%96%E8%BA%AB",
+      "revid": 628210,
+      "page_timestamp": "2025-09-28T12:13:14Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 50,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、冰",
+      "rank": "精英",
+      "shield_type": "伤害盾、元素盾",
+      "shield_value": "111.4%生命盾（衰减序列：111.4%/73.52%/36.76%，深境螺旋12层特化衰减序列：60.2%/39.73%/19.87%）/48单位冻",
+      "version_added": "5.2",
+      "category": "异种魔兽",
+      "family": "大灵显化身",
+      "raw_tags": "护盾、噬能",
+      "fact": "护盾类型:伤害盾、元素盾；标签:护盾、噬能。"
+    },
+    "千年珍珠骏麟": {
+      "name_zh": "千年珍珠骏麟",
+      "wiki_title": "千年珍珠骏麟",
+      "source_url": "https://wiki.biligame.com/ys/%E5%8D%83%E5%B9%B4%E7%8F%8D%E7%8F%A0%E9%AA%8F%E9%BA%9F",
+      "revid": 631736,
+      "page_timestamp": "2025-10-16T13:56:57Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 60,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 60,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "shield_res": {
+        "Physical": 210,
+        "Pyro": 210,
+        "Hydro": 210,
+        "Cryo": 210,
+        "Electro": 260,
+        "Anemo": 210,
+        "Geo": 210,
+        "Dendro": 210
+      },
+      "shield_res_state": "多状态峰值(待结合备注)",
+      "res_states": [
+        {
+          "state": "状态1",
+          "resistances": {
+            "Physical": 210,
+            "Pyro": 210,
+            "Hydro": 210,
+            "Cryo": 210,
+            "Electro": 260,
+            "Anemo": 210,
+            "Geo": 210,
+            "Dendro": 210
+          }
+        },
+        {
+          "state": "状态2",
+          "resistances": {
+            "Physical": 10,
+            "Pyro": 10,
+            "Hydro": 10,
+            "Cryo": 10,
+            "Electro": 60,
+            "Anemo": 10,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "状态3",
+          "resistances": {
+            "Physical": 70,
+            "Pyro": 70,
+            "Hydro": 70,
+            "Cryo": 70,
+            "Electro": 120,
+            "Anemo": 70,
+            "Geo": 70,
+            "Dendro": 70
+          }
+        }
+      ],
+      "element_type": "无、雷",
+      "rank": "BOSS",
+      "shield_value": "19/11.4（重生后仅有初始的60%）",
+      "version_added": "4.1",
+      "category": "异种魔兽",
+      "family": "原海异种",
+      "raw_tags": "护甲、滞空、创造",
+      "res_notes": "登场期间，全抗性提高200%。 异海珍珠存在期间，全抗性提高60%（在深渊版本中提高80%）。",
+      "state_notes": "多状态抗性:状态1(Physical抗210%、Pyro抗210%、Hydro抗210%、Cryo抗210%、Electro抗260%、Anemo抗210%、Geo抗210%、Dendro抗210%)；状态2(Physical抗10%、Pyro抗10%、Hydro抗10%、Cryo抗10%、Electro抗60%、Anemo抗10%、Geo抗10%、Dendro抗10%)；状态3(Physical抗70%、Pyro抗70%、Hydro抗70%、Cryo抗70%、Electro抗120%、Anemo抗70%、Geo抗70%、Dendro抗70%) | 登场期间，全抗性提高200%。 异海珍珠存在期间，全抗性提高60%（在深渊版本中提高80%）。",
+      "fact": "护盾/临时抗性(多状态峰值(待结合备注)):Physical抗210%、Pyro抗210%、Hydro抗210%、Cryo抗210%、Electro抗260%、Anemo抗210%、Geo抗210%、Dendro抗210%；标签:护甲、滞空、创造。"
+    },
+    "半永恒统辖矩阵": {
+      "name_zh": "半永恒统辖矩阵",
+      "wiki_title": "半永恒统辖矩阵",
+      "source_url": "https://wiki.biligame.com/ys/%E5%8D%8A%E6%B0%B8%E6%81%92%E7%BB%9F%E8%BE%96%E7%9F%A9%E9%98%B5",
+      "revid": 648348,
+      "page_timestamp": "2026-01-23T08:31:21Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "rank": "BOSS",
+      "version_added": "3.1",
+      "category": "自律机关",
+      "family": "元能构装体",
+      "raw_tags": "隐身、创造",
+      "res_notes": "起身全抗性+100%，进入不可视全抗性+200%，元件有本体的1/10血量。",
+      "state_notes": "起身全抗性+100%，进入不可视全抗性+200%，元件有本体的1/10血量。",
+      "fact": "标签:隐身、创造。"
+    },
+    "历经百战的机关·算力增幅器": {
+      "name_zh": "历经百战的机关·算力增幅器",
+      "wiki_title": "历经百战的机关·算力增幅器",
+      "source_url": "https://wiki.biligame.com/ys/%E5%8E%86%E7%BB%8F%E7%99%BE%E6%88%98%E7%9A%84%E6%9C%BA%E5%85%B3%C2%B7%E7%AE%97%E5%8A%9B%E5%A2%9E%E5%B9%85%E5%99%A8",
+      "revid": 644248,
+      "page_timestamp": "2025-12-30T13:14:28Z",
+      "fetched_at": "2026-12-29T00:52:57Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_aura": "岩",
+      "element_type": "岩",
+      "rank": "地方传奇",
+      "res_state": "常态",
+      "version_added": "4.5",
+      "category": "自律机关",
+      "family": "发条机关",
+      "raw_tags": "荒性、护盾",
+      "fact": "常驻附着:岩；标签:荒性、护盾。"
+    },
+    "古岩龙蜥": {
+      "name_zh": "古岩龙蜥",
+      "wiki_title": "古岩龙蜥",
+      "source_url": "https://wiki.biligame.com/ys/%E5%8F%A4%E5%B2%A9%E9%BE%99%E8%9C%A5",
+      "revid": 639277,
+      "page_timestamp": "2025-12-01T09:17:46Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 30,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 50,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 30,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 50,
+        "Dendro": 10
+      },
+      "res_states": [
+        {
+          "state": "起身",
+          "resistances": {
+            "Physical": 230,
+            "Pyro": 210,
+            "Hydro": 210,
+            "Cryo": 210,
+            "Electro": 210,
+            "Anemo": 210,
+            "Geo": 250,
+            "Dendro": 210
+          }
+        },
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 30,
+            "Pyro": 10,
+            "Hydro": 10,
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 10,
+            "Geo": 50,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "虚弱",
+          "resistances": {
+            "Physical": -20,
+            "Pyro": -40,
+            "Hydro": -40,
+            "Cryo": -40,
+            "Electro": -40,
+            "Anemo": -40,
+            "Geo": 0,
+            "Dendro": -40
+          }
+        }
+      ],
+      "rank": "BOSS",
+      "res_state": "起身",
+      "version_added": "1.3",
+      "category": "异种魔兽",
+      "family": "龙蜥",
+      "raw_tags": "钻地、元素附魔",
+      "res_notes": "古岩龙蜥根据其攻击属性（火水冰雷，由外观决定），对应属性抗性上升20%",
+      "state_notes": "起身:Physical抗230%、Pyro抗210%、Hydro抗210%、Cryo抗210%、Electro抗210%、Anemo抗210%、Geo抗250%、Dendro抗210%；常态:Physical抗30%、Pyro抗10%、Hydro抗10%、Cryo抗10%、Electro抗10%、Anemo抗10%、Geo抗50%、Dendro抗10%；虚弱:Physical抗-20%、Pyro抗-40%、Hydro抗-40%、Cryo抗-40%、Electro抗-40%、Anemo抗-40%、Geo抗0%、Dendro抗-40% | 古岩龙蜥根据其攻击属性（火水冰雷，由外观决定），对应属性抗性上升20%",
+      "fact": "标签:钻地、元素附魔。"
+    },
+    "大型火史莱姆": {
+      "name_zh": "大型火史莱姆",
+      "wiki_title": "大型火史莱姆",
+      "source_url": "https://wiki.biligame.com/ys/%E5%A4%A7%E5%9E%8B%E7%81%AB%E5%8F%B2%E8%8E%B1%E5%A7%86",
+      "revid": 629038,
+      "page_timestamp": "2025-10-03T12:16:33Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": "immune",
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Pyro"
+      ],
+      "element_type": "火",
+      "rank": "普通精英",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "史莱姆",
+      "raw_tags": "自爆",
+      "fact": "免疫Pyro元素伤害；标签:自爆。"
+    },
+    "实验性场力发生装置": {
+      "name_zh": "实验性场力发生装置",
+      "wiki_title": "实验性场力发生装置",
+      "source_url": "https://wiki.biligame.com/ys/%E5%AE%9E%E9%AA%8C%E6%80%A7%E5%9C%BA%E5%8A%9B%E5%8F%91%E7%94%9F%E8%A3%85%E7%BD%AE",
+      "revid": 631724,
+      "page_timestamp": "2025-10-16T13:32:39Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 70,
+        "Dendro": 10
+      },
+      "high_res": {
+        "Geo": 70
+      },
+      "rank": "BOSS",
+      "version_added": "4.1",
+      "category": "自律机关",
+      "family": "发条机关",
+      "raw_tags": "荒性",
+      "fact": "常态高抗:Geo抗70%；标签:荒性。"
+    },
+    "岩史莱姆": {
+      "name_zh": "岩史莱姆",
+      "wiki_title": "岩史莱姆",
+      "source_url": "https://wiki.biligame.com/ys/%E5%B2%A9%E5%8F%B2%E8%8E%B1%E5%A7%86",
+      "revid": 629044,
+      "page_timestamp": "2025-10-03T12:20:33Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": "immune",
+        "Dendro": 10
+      },
+      "immune": [
+        "Geo"
+      ],
+      "element_type": "岩",
+      "rank": "普通敌人",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "史莱姆",
+      "raw_tags": "护盾",
+      "fact": "免疫Geo元素伤害；标签:护盾。"
+    },
+    "恒常机关阵列": {
+      "name_zh": "恒常机关阵列",
+      "wiki_title": "恒常机关阵列",
+      "source_url": "https://wiki.biligame.com/ys/%E6%81%92%E5%B8%B8%E6%9C%BA%E5%85%B3%E9%98%B5%E5%88%97",
+      "revid": 631837,
+      "page_timestamp": "2025-10-16T17:18:22Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 70,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "high_res": {
+        "Physical": 70
+      },
+      "rank": "BOSS",
+      "version_added": "2.0",
+      "category": "自律机关",
+      "family": "战争机械",
+      "raw_tags": "锁血、召唤",
+      "res_notes": "恒常机关列阵虚弱时，全抗性降低50%",
+      "state_notes": "恒常机关列阵虚弱时，全抗性降低50%",
+      "fact": "常态高抗:Physical抗70%；标签:锁血、召唤。"
+    },
+    "无相之岩": {
+      "name_zh": "无相之岩",
+      "wiki_title": "无相之岩",
+      "source_url": "https://wiki.biligame.com/ys/%E6%97%A0%E7%9B%B8%E4%B9%8B%E5%B2%A9",
+      "revid": 638470,
+      "page_timestamp": "2025-12-01T09:30:01Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_aura": "岩",
+      "element_type": "岩",
+      "rank": "BOSS",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "无相元素",
+      "raw_tags": "回复、创造、滞空、飞行",
+      "fact": "常驻附着:岩；标签:回复、创造、滞空、飞行。"
+    },
+    "无相之水": {
+      "name_zh": "无相之水",
+      "wiki_title": "无相之水",
+      "source_url": "https://wiki.biligame.com/ys/%E6%97%A0%E7%9B%B8%E4%B9%8B%E6%B0%B4",
+      "revid": 639283,
+      "page_timestamp": "2025-12-01T09:29:01Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": "immune",
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Hydro"
+      ],
+      "element_aura": "水",
+      "element_type": "水",
+      "rank": "BOSS",
+      "res_state": "常态",
+      "version_added": "2.1",
+      "category": "元素生命",
+      "family": "无相元素",
+      "raw_tags": "回复、召唤、滞空、飞行",
+      "res_notes": "元素免疫：水元素伤害",
+      "state_notes": "元素免疫：水元素伤害",
+      "fact": "免疫Hydro元素伤害；常驻附着:水；标签:回复、召唤、滞空、飞行。"
+    },
+    "无相之雷": {
+      "name_zh": "无相之雷",
+      "wiki_title": "无相之雷",
+      "source_url": "https://wiki.biligame.com/ys/%E6%97%A0%E7%9B%B8%E4%B9%8B%E9%9B%B7",
+      "revid": 674003,
+      "page_timestamp": "2026-07-28T08:20:30Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": "immune",
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Electro"
+      ],
+      "element_aura": "雷",
+      "element_type": "雷",
+      "rank": "BOSS",
+      "shield_value": "棱镜=3，雷柱=4.4",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "无相元素",
+      "raw_tags": "创造、回复、滞空、飞行",
+      "fact": "免疫Electro元素伤害；常驻附着:雷；标签:创造、回复、滞空、飞行。"
+    },
+    "无相之风": {
+      "name_zh": "无相之风",
+      "wiki_title": "无相之风",
+      "source_url": "https://wiki.biligame.com/ys/%E6%97%A0%E7%9B%B8%E4%B9%8B%E9%A3%8E",
+      "revid": 638472,
+      "page_timestamp": "2025-12-01T09:31:14Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": "immune",
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Anemo"
+      ],
+      "element_aura": "风",
+      "element_type": "风",
+      "rank": "BOSS",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "无相元素",
+      "raw_tags": "回复、控制、元素吸收、滞空、飞行",
+      "fact": "免疫Anemo元素伤害；常驻附着:风；标签:回复、控制、元素吸收、滞空、飞行。"
+    },
+    "水史莱姆": {
+      "name_zh": "水史莱姆",
+      "wiki_title": "水史莱姆",
+      "source_url": "https://wiki.biligame.com/ys/%E6%B0%B4%E5%8F%B2%E8%8E%B1%E5%A7%86",
+      "revid": 629045,
+      "page_timestamp": "2025-10-03T12:20:59Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": "immune",
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Hydro"
+      ],
+      "element_aura": "水",
+      "element_type": "水",
+      "rank": "普通敌人",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "史莱姆",
+      "fact": "免疫Hydro元素伤害；常驻附着:水。"
+    },
+    "水形幻人": {
+      "name_zh": "水形幻人",
+      "wiki_title": "水形幻人",
+      "source_url": "https://wiki.biligame.com/ys/%E6%B0%B4%E5%BD%A2%E5%B9%BB%E4%BA%BA",
+      "revid": 631717,
+      "page_timestamp": "2025-10-16T12:48:53Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": "immune",
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": "immune",
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 10,
+            "Pyro": 10,
+            "Hydro": "immune",
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 10,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "狂暴",
+          "resistances": {
+            "Physical": 55,
+            "Pyro": 55,
+            "Hydro": "immune",
+            "Cryo": 55,
+            "Electro": 55,
+            "Anemo": 55,
+            "Geo": 55,
+            "Dendro": 55
+          }
+        }
+      ],
+      "immune": [
+        "Hydro"
+      ],
+      "element_aura": "水",
+      "element_type": "水",
+      "rank": "BOSS",
+      "res_state": "常态",
+      "shield_type": "其他",
+      "shield_value": "1单位水（半幻人）",
+      "version_added": "4.2",
+      "category": "元素生命",
+      "family": "浊水幻灵",
+      "raw_tags": "召唤、狂暴",
+      "res_notes": "元素免疫：水元素伤害免疫",
+      "state_notes": "常态:Physical抗10%、Pyro抗10%、Hydro免疫、Cryo抗10%、Electro抗10%、Anemo抗10%、Geo抗10%、Dendro抗10%；狂暴:Physical抗55%、Pyro抗55%、Hydro免疫、Cryo抗55%、Electro抗55%、Anemo抗55%、Geo抗55%、Dendro抗55% | 元素免疫：水元素伤害免疫",
+      "fact": "免疫Hydro元素伤害；常驻附着:水；护盾类型:其他；标签:召唤、狂暴。"
+    },
+    "水深渊法师": {
+      "name_zh": "水深渊法师",
+      "wiki_title": "水深渊法师",
+      "source_url": "https://wiki.biligame.com/ys/%E6%B0%B4%E6%B7%B1%E6%B8%8A%E6%B3%95%E5%B8%88",
+      "revid": 621928,
+      "page_timestamp": "2025-09-08T08:45:21Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、水",
+      "rank": "精英",
+      "shield_value": "12",
+      "version_added": "1.0",
+      "category": "深渊",
+      "family": "深渊教团、深渊法师",
+      "raw_tags": "护盾、瞬移、控制",
+      "fact": "标签:护盾、瞬移、控制。"
+    },
+    "浊水粉碎幻灵": {
+      "name_zh": "浊水粉碎幻灵",
+      "wiki_title": "浊水粉碎幻灵",
+      "source_url": "https://wiki.biligame.com/ys/%E6%B5%8A%E6%B0%B4%E7%B2%89%E7%A2%8E%E5%B9%BB%E7%81%B5",
+      "revid": 694325,
+      "page_timestamp": "2026-11-18T12:04:57Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": "immune",
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Hydro"
+      ],
+      "element_type": "水",
+      "rank": "精英",
+      "version_added": "4.0",
+      "category": "元素生命",
+      "family": "浊水幻灵",
+      "fact": "免疫Hydro元素伤害。"
+    },
+    "深渊使徒·激流": {
+      "name_zh": "深渊使徒·激流",
+      "wiki_title": "深渊使徒·激流",
+      "source_url": "https://wiki.biligame.com/ys/%E6%B7%B1%E6%B8%8A%E4%BD%BF%E5%BE%92%C2%B7%E6%BF%80%E6%B5%81",
+      "revid": 628351,
+      "page_timestamp": "2025-09-29T05:05:13Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、水",
+      "rank": "精英",
+      "shield_value": "36",
+      "version_added": "1.4",
+      "category": "深渊",
+      "family": "深渊教团、深渊使徒",
+      "raw_tags": "护盾",
+      "fact": "标签:护盾。"
+    },
+    "深渊使徒·霜落": {
+      "name_zh": "深渊使徒·霜落",
+      "wiki_title": "深渊使徒·霜落",
+      "source_url": "https://wiki.biligame.com/ys/%E6%B7%B1%E6%B8%8A%E4%BD%BF%E5%BE%92%C2%B7%E9%9C%9C%E8%90%BD",
+      "revid": 653705,
+      "page_timestamp": "2026-02-26T17:05:37Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、冰",
+      "rank": "精英",
+      "shield_value": "56",
+      "version_added": "3.5",
+      "category": "深渊",
+      "family": "深渊教团、深渊使徒",
+      "raw_tags": "护盾",
+      "fact": "标签:护盾。"
+    },
+    "深渊咏者·渊火": {
+      "name_zh": "深渊咏者·渊火",
+      "wiki_title": "深渊咏者·渊火",
+      "source_url": "https://wiki.biligame.com/ys/%E6%B7%B1%E6%B8%8A%E5%92%8F%E8%80%85%C2%B7%E6%B8%8A%E7%81%AB",
+      "revid": 644270,
+      "page_timestamp": "2025-12-31T09:47:08Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、火",
+      "rank": "精英",
+      "shield_value": "72",
+      "version_added": "2.4",
+      "category": "深渊",
+      "family": "深渊教团、深渊咏者",
+      "raw_tags": "噬能、护盾、创造",
+      "fact": "标签:噬能、护盾、创造。"
+    },
+    "深渊咏者·紫电": {
+      "name_zh": "深渊咏者·紫电",
+      "wiki_title": "深渊咏者·紫电",
+      "source_url": "https://wiki.biligame.com/ys/%E6%B7%B1%E6%B8%8A%E5%92%8F%E8%80%85%C2%B7%E7%B4%AB%E7%94%B5",
+      "revid": 628352,
+      "page_timestamp": "2025-09-29T05:05:42Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、雷",
+      "rank": "精英",
+      "shield_value": "36",
+      "version_added": "1.5",
+      "category": "深渊",
+      "family": "深渊教团、深渊咏者",
+      "raw_tags": "噬能、护盾",
+      "fact": "标签:噬能、护盾。"
+    },
+    "深罪浸礼者": {
+      "name_zh": "深罪浸礼者",
+      "wiki_title": "深罪浸礼者",
+      "source_url": "https://wiki.biligame.com/ys/%E6%B7%B1%E7%BD%AA%E6%B5%B8%E7%A4%BC%E8%80%85",
+      "revid": 643598,
+      "page_timestamp": "2025-12-24T16:18:52Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "shield_res": {
+        "Physical": 210,
+        "Pyro": 210,
+        "Hydro": 210,
+        "Cryo": 210,
+        "Electro": 210,
+        "Anemo": 210,
+        "Geo": 210,
+        "Dendro": 210
+      },
+      "shield_res_state": "多状态峰值(待结合备注)",
+      "res_states": [
+        {
+          "state": "状态1",
+          "resistances": {
+            "Physical": 10,
+            "Pyro": 10,
+            "Hydro": 10,
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 10,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "状态2",
+          "resistances": {
+            "Physical": 210,
+            "Pyro": 210,
+            "Hydro": 210,
+            "Cryo": 210,
+            "Electro": 210,
+            "Anemo": 210,
+            "Geo": 210,
+            "Dendro": 210
+          }
+        }
+      ],
+      "element_type": "无、火、冰、雷、水",
+      "rank": "BOSS",
+      "shield_type": "元素盾",
+      "version_added": "3.6",
+      "category": "深渊",
+      "family": "深渊教团",
+      "raw_tags": "噬能、护盾、创造",
+      "res_notes": "入战动作期间及元素之环吟唱期间，全抗性提升200%。",
+      "state_notes": "多状态抗性:状态1(全抗10%)；状态2(全抗210%) | 入战动作期间及元素之环吟唱期间，全抗性提升200%。",
+      "fact": "护盾/临时抗性(多状态峰值(待结合备注)):全抗210%；护盾类型:元素盾；标签:噬能、护盾、创造。"
+    },
+    "溯流·大灵显化身": {
+      "name_zh": "溯流·大灵显化身",
+      "wiki_title": "溯流·大灵显化身",
+      "source_url": "https://wiki.biligame.com/ys/%E6%BA%AF%E6%B5%81%C2%B7%E5%A4%A7%E7%81%B5%E6%98%BE%E5%8C%96%E8%BA%AB",
+      "revid": 628215,
+      "page_timestamp": "2025-09-28T12:16:39Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 50,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、水",
+      "rank": "精英",
+      "res_state": "常态",
+      "shield_type": "伤害盾、元素盾",
+      "shield_value": "111.4%生命盾（衰减序列：111.4%/73.52%/36.76%，深境螺旋12层特化衰减序列：60.2%/39.73%/19.87%）/48单位水",
+      "version_added": "5.0",
+      "category": "异种魔兽",
+      "family": "大灵显化身",
+      "raw_tags": "护盾、噬能",
+      "fact": "护盾类型:伤害盾、元素盾；标签:护盾、噬能。"
+    },
+    "火史莱姆": {
+      "name_zh": "火史莱姆",
+      "wiki_title": "火史莱姆",
+      "source_url": "https://wiki.biligame.com/ys/%E7%81%AB%E5%8F%B2%E8%8E%B1%E5%A7%86",
+      "revid": 629046,
+      "page_timestamp": "2025-10-03T12:21:24Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": "immune",
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Pyro"
+      ],
+      "element_aura": "火",
+      "element_type": "火",
+      "rank": "普通敌人",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "史莱姆",
+      "raw_tags": "自爆",
+      "fact": "免疫Pyro元素伤害；常驻附着:火；标签:自爆。"
+    },
+    "火深渊法师": {
+      "name_zh": "火深渊法师",
+      "wiki_title": "火深渊法师",
+      "source_url": "https://wiki.biligame.com/ys/%E7%81%AB%E6%B7%B1%E6%B8%8A%E6%B3%95%E5%B8%88",
+      "revid": 619243,
+      "page_timestamp": "2025-08-19T13:33:56Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、火",
+      "rank": "精英",
+      "version_added": "1.0",
+      "category": "深渊",
+      "family": "深渊教团、深渊法师",
+      "raw_tags": "护盾、瞬移",
+      "fact": "标签:护盾、瞬移。"
+    },
+    "焚燃·大灵显化身": {
+      "name_zh": "焚燃·大灵显化身",
+      "wiki_title": "焚燃·大灵显化身",
+      "source_url": "https://wiki.biligame.com/ys/%E7%84%9A%E7%87%83%C2%B7%E5%A4%A7%E7%81%B5%E6%98%BE%E5%8C%96%E8%BA%AB",
+      "revid": 628214,
+      "page_timestamp": "2025-09-28T12:16:00Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 50,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、火",
+      "rank": "精英",
+      "shield_type": "伤害盾、元素盾",
+      "shield_value": "111.4%生命盾（衰减序列：111.4%/73.52%/36.76%，深境螺旋12层特化衰减序列：60.2%/39.73%/19.87%）/48单位火",
+      "version_added": "5.2",
+      "category": "异种魔兽",
+      "family": "大灵显化身",
+      "raw_tags": "护盾、噬能",
+      "fact": "护盾类型:伤害盾、元素盾；标签:护盾、噬能。"
+    },
+    "熔岩游像·流燃体": {
+      "name_zh": "熔岩游像·流燃体",
+      "wiki_title": "熔岩游像·流燃体",
+      "source_url": "https://wiki.biligame.com/ys/%E7%86%94%E5%B2%A9%E6%B8%B8%E5%83%8F%C2%B7%E6%B5%81%E7%87%83%E4%BD%93",
+      "revid": 629144,
+      "page_timestamp": "2025-10-03T16:12:41Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 70,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "high_res": {
+        "Pyro": 70
+      },
+      "element_aura": "火",
+      "element_type": "火",
+      "rank": "精英",
+      "res_state": "常态",
+      "version_added": "5.0",
+      "category": "异种魔兽",
+      "family": "熔岩游像",
+      "raw_tags": "钻地",
+      "fact": "常态高抗:Pyro抗70%；常驻附着:火；标签:钻地。"
+    },
+    "熔岩游像·蚀土者": {
+      "name_zh": "熔岩游像·蚀土者",
+      "wiki_title": "熔岩游像·蚀土者",
+      "source_url": "https://wiki.biligame.com/ys/%E7%86%94%E5%B2%A9%E6%B8%B8%E5%83%8F%C2%B7%E8%9A%80%E5%9C%9F%E8%80%85",
+      "revid": 601798,
+      "page_timestamp": "2025-04-19T08:26:52Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "岩",
+      "rank": "精英",
+      "res_state": "常态",
+      "version_added": "5.0",
+      "category": "异种魔兽",
+      "family": "熔岩游像"
+    },
+    "熔岩辉龙像": {
+      "name_zh": "熔岩辉龙像",
+      "wiki_title": "熔岩辉龙像",
+      "source_url": "https://wiki.biligame.com/ys/%E7%86%94%E5%B2%A9%E8%BE%89%E9%BE%99%E5%83%8F",
+      "revid": 648223,
+      "page_timestamp": "2026-01-23T08:29:09Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 70,
+        "Pyro": 70,
+        "Hydro": 70,
+        "Cryo": 70,
+        "Electro": 70,
+        "Anemo": 70,
+        "Geo": 70,
+        "Dendro": 70
+      },
+      "base_res": {
+        "Physical": 70,
+        "Pyro": 70,
+        "Hydro": 70,
+        "Cryo": 70,
+        "Electro": 70,
+        "Anemo": 70,
+        "Geo": 70,
+        "Dendro": 70
+      },
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 70,
+            "Pyro": 70,
+            "Hydro": 70,
+            "Cryo": 70,
+            "Electro": 70,
+            "Anemo": 70,
+            "Geo": 70,
+            "Dendro": 70
+          }
+        },
+        {
+          "state": "熔焰之龙",
+          "resistances": {
+            "Physical": -30,
+            "Pyro": 70,
+            "Hydro": -30,
+            "Cryo": -30,
+            "Electro": -30,
+            "Anemo": -30,
+            "Geo": -30,
+            "Dendro": -30
+          }
+        },
+        {
+          "state": "虚弱",
+          "resistances": {
+            "Physical": -60,
+            "Pyro": -60,
+            "Hydro": -60,
+            "Cryo": -60,
+            "Electro": -60,
+            "Anemo": -60,
+            "Geo": -60,
+            "Dendro": -60
+          }
+        },
+        {
+          "state": "常态（深境螺旋）",
+          "resistances": {
+            "Physical": 150,
+            "Pyro": 150,
+            "Hydro": 150,
+            "Cryo": 150,
+            "Electro": 150,
+            "Anemo": 150,
+            "Geo": 150,
+            "Dendro": 150
+          }
+        },
+        {
+          "state": "熔焰之龙（深境螺旋）",
+          "resistances": {
+            "Physical": 45,
+            "Pyro": 150,
+            "Hydro": 45,
+            "Cryo": 45,
+            "Electro": 45,
+            "Anemo": 45,
+            "Geo": 45,
+            "Dendro": 45
+          }
+        },
+        {
+          "state": "虚弱（深境螺旋）",
+          "resistances": {
+            "Physical": 10,
+            "Pyro": 10,
+            "Hydro": 10,
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 10,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        }
+      ],
+      "high_res": {
+        "Physical": 70,
+        "Pyro": 70,
+        "Hydro": 70,
+        "Cryo": 70,
+        "Electro": 70,
+        "Anemo": 70,
+        "Geo": 70,
+        "Dendro": 70
+      },
+      "element_aura": "无、火",
+      "element_type": "火",
+      "rank": "BOSS",
+      "res_state": "常态",
+      "shield_type": "元素量盾",
+      "version_added": "5.5",
+      "category": "异种魔兽",
+      "family": "熔岩游像",
+      "res_notes": "深境螺旋中，常态全抗性提升80%，虚弱状态全抗性提升70%，熔岩之龙阶段除火元素抗性外全抗性提升75%，熔焰之龙阶段火元素抗性提升80%。",
+      "state_notes": "常态:全抗70%；熔焰之龙:Physical抗-30%、Pyro抗70%、Hydro抗-30%、Cryo抗-30%、Electro抗-30%、Anemo抗-30%、Geo抗-30%、Dendro抗-30%；虚弱:全抗-60%；常态（深境螺旋）:全抗150%；熔焰之龙（深境螺旋）:Physical抗45%、Pyro抗150%、Hydro抗45%、Cryo抗45%、Electro抗45%、Anemo抗45%、Geo抗45%、Dendro抗45%；虚弱（深境螺旋）:全抗10% | 深境螺旋中，常态全抗性提升80%，虚弱状态全抗性提升70%，熔岩之龙阶段除火元素抗性外全抗性提升75%，熔焰之龙阶段火元素抗性提升80%。",
+      "fact": "常态高抗:Physical抗70%、Pyro抗70%、Hydro抗70%、Cryo抗70%、Electro抗70%、Anemo抗70%、Geo抗70%、Dendro抗70%；常驻附着:无、火；护盾类型:元素量盾。"
+    },
+    "疾叶·大灵显化身": {
+      "name_zh": "疾叶·大灵显化身",
+      "wiki_title": "疾叶·大灵显化身",
+      "source_url": "https://wiki.biligame.com/ys/%E7%96%BE%E5%8F%B6%C2%B7%E5%A4%A7%E7%81%B5%E6%98%BE%E5%8C%96%E8%BA%AB",
+      "revid": 628216,
+      "page_timestamp": "2025-09-28T12:17:10Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 50
+      },
+      "element_type": "无、草",
+      "rank": "精英",
+      "res_state": "常态",
+      "shield_type": "伤害盾、元素盾",
+      "shield_value": "111.4%生命盾（衰减序列：111.4%/73.52%/36.76%，深渊12层特化衰减序列：60.2%/39.73%/19.87%）/24单位草",
+      "version_added": "5.0",
+      "category": "异种魔兽",
+      "family": "大灵显化身",
+      "raw_tags": "护盾、噬能",
+      "fact": "护盾类型:伤害盾、元素盾；标签:护盾、噬能。"
+    },
+    "秘源机兵·构型械": {
+      "name_zh": "秘源机兵·构型械",
+      "wiki_title": "秘源机兵·构型械",
+      "source_url": "https://wiki.biligame.com/ys/%E7%A7%98%E6%BA%90%E6%9C%BA%E5%85%B5%C2%B7%E6%9E%84%E5%9E%8B%E6%A2%B0",
+      "revid": 648347,
+      "page_timestamp": "2026-01-23T08:30:28Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 60,
+        "Pyro": 60,
+        "Hydro": 60,
+        "Cryo": 60,
+        "Electro": 60,
+        "Anemo": 60,
+        "Geo": 60,
+        "Dendro": 60
+      },
+      "base_res": {
+        "Physical": 60,
+        "Pyro": 60,
+        "Hydro": 60,
+        "Cryo": 60,
+        "Electro": 60,
+        "Anemo": 60,
+        "Geo": 60,
+        "Dendro": 60
+      },
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 60,
+            "Pyro": 60,
+            "Hydro": 60,
+            "Cryo": 60,
+            "Electro": 60,
+            "Anemo": 60,
+            "Geo": 60,
+            "Dendro": 60
+          }
+        },
+        {
+          "state": "瘫痪",
+          "resistances": {
+            "Physical": -30,
+            "Pyro": -30,
+            "Hydro": -30,
+            "Cryo": -30,
+            "Electro": -30,
+            "Anemo": -30,
+            "Geo": -30,
+            "Dendro": -30
+          }
+        }
+      ],
+      "rank": "BOSS",
+      "res_state": "常态",
+      "version_added": "5.1",
+      "category": "自律机关",
+      "family": "秘源机兵",
+      "raw_tags": "滞空、创造",
+      "state_notes": "常态:全抗60%；瘫痪:全抗-30%",
+      "fact": "标签:滞空、创造。"
+    },
+    "秘源机兵·统御械": {
+      "name_zh": "秘源机兵·统御械",
+      "wiki_title": "秘源机兵·统御械",
+      "source_url": "https://wiki.biligame.com/ys/%E7%A7%98%E6%BA%90%E6%9C%BA%E5%85%B5%C2%B7%E7%BB%9F%E5%BE%A1%E6%A2%B0",
+      "revid": 648346,
+      "page_timestamp": "2026-01-23T08:29:57Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 10,
+            "Pyro": 10,
+            "Hydro": 10,
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 10,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "荡除模式",
+          "resistances": {
+            "Physical": 210,
+            "Pyro": 210,
+            "Hydro": 210,
+            "Cryo": 210,
+            "Electro": 210,
+            "Anemo": 210,
+            "Geo": 210,
+            "Dendro": 210
+          }
+        },
+        {
+          "state": "凝滞",
+          "resistances": {
+            "Physical": 0,
+            "Pyro": 0,
+            "Hydro": 0,
+            "Cryo": -40,
+            "Electro": 0,
+            "Anemo": 0,
+            "Geo": 0,
+            "Dendro": 0
+          }
+        },
+        {
+          "state": "应战",
+          "resistances": {
+            "Physical": 50,
+            "Pyro": 50,
+            "Hydro": 50,
+            "Cryo": 50,
+            "Electro": 50,
+            "Anemo": 50,
+            "Geo": 50,
+            "Dendro": 50
+          }
+        },
+        {
+          "state": "开局（深境螺旋）",
+          "resistances": {
+            "Physical": 380,
+            "Pyro": 380,
+            "Hydro": 380,
+            "Cryo": 380,
+            "Electro": 380,
+            "Anemo": 380,
+            "Geo": 380,
+            "Dendro": 380
+          }
+        },
+        {
+          "state": "常态（深境螺旋）",
+          "resistances": {
+            "Physical": 80,
+            "Pyro": 80,
+            "Hydro": 80,
+            "Cryo": 80,
+            "Electro": 80,
+            "Anemo": 80,
+            "Geo": 80,
+            "Dendro": 80
+          }
+        }
+      ],
+      "rank": "BOSS",
+      "res_state": "常态",
+      "version_added": "5.6",
+      "category": "自律机关",
+      "family": "秘源机兵",
+      "raw_tags": "控制",
+      "res_notes": "深境螺旋开局全抗性380%。",
+      "state_notes": "常态:全抗10%；荡除模式:全抗210%；凝滞:Physical抗0%、Pyro抗0%、Hydro抗0%、Cryo抗-40%、Electro抗0%、Anemo抗0%、Geo抗0%、Dendro抗0%；应战:全抗50%；开局（深境螺旋）:全抗380%；常态（深境螺旋）:全抗80% | 深境螺旋开局全抗性380%。",
+      "fact": "标签:控制。"
+    },
+    "窟岩·大灵显化身": {
+      "name_zh": "窟岩·大灵显化身",
+      "wiki_title": "窟岩·大灵显化身",
+      "source_url": "https://wiki.biligame.com/ys/%E7%AA%9F%E5%B2%A9%C2%B7%E5%A4%A7%E7%81%B5%E6%98%BE%E5%8C%96%E8%BA%AB",
+      "revid": 628273,
+      "page_timestamp": "2025-09-28T12:18:30Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 50,
+        "Dendro": 10
+      },
+      "element_type": "无、岩",
+      "rank": "精英",
+      "res_state": "常态",
+      "shield_type": "伤害盾、元素盾",
+      "shield_value": "111.4%生命盾（衰减序列：111.4%/73.52%/36.76%，深渊12层特化衰减序列：60.2%/39.73%/19.87%）/24单位岩",
+      "version_added": "5.0",
+      "category": "异种魔兽",
+      "family": "大灵显化身",
+      "raw_tags": "护盾、噬能",
+      "fact": "护盾类型:伤害盾、元素盾；标签:护盾、噬能。"
+    },
+    "纯水精灵": {
+      "name_zh": "纯水精灵",
+      "wiki_title": "纯水精灵·洛蒂娅",
+      "source_url": "https://wiki.biligame.com/ys/%E7%BA%AF%E6%B0%B4%E7%B2%BE%E7%81%B5%C2%B7%E6%B4%9B%E8%92%82%E5%A8%85",
+      "revid": 635503,
+      "page_timestamp": "2025-10-30T12:49:02Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": "immune",
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Hydro"
+      ],
+      "element_aura": "水",
+      "element_type": "水",
+      "rank": "BOSS",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "元素精灵",
+      "raw_tags": "召唤、狂暴、飞行",
+      "fact": "免疫Hydro元素伤害；常驻附着:水；标签:召唤、狂暴、飞行。"
+    },
+    "翠翎恐蕈": {
+      "name_zh": "翠翎恐蕈",
+      "wiki_title": "翠翎恐蕈",
+      "source_url": "https://wiki.biligame.com/ys/%E7%BF%A0%E7%BF%8E%E6%81%90%E8%95%88",
+      "revid": 631832,
+      "page_timestamp": "2025-10-16T15:03:14Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 25,
+        "Pyro": 25,
+        "Hydro": 25,
+        "Cryo": 25,
+        "Electro": 25,
+        "Anemo": 25,
+        "Geo": 25,
+        "Dendro": 80
+      },
+      "high_res": {
+        "Dendro": 80
+      },
+      "element_type": "草",
+      "rank": "BOSS",
+      "version_added": "3.0",
+      "category": "异种魔兽",
+      "family": "蕈兽",
+      "raw_tags": "召唤、狂暴",
+      "fact": "常态高抗:Dendro抗80%；标签:召唤、狂暴。"
+    },
+    "草史莱姆": {
+      "name_zh": "草史莱姆",
+      "wiki_title": "草史莱姆",
+      "source_url": "https://wiki.biligame.com/ys/%E8%8D%89%E5%8F%B2%E8%8E%B1%E5%A7%86",
+      "revid": 629048,
+      "page_timestamp": "2025-10-03T12:22:44Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": "immune"
+      },
+      "immune": [
+        "Dendro"
+      ],
+      "element_type": "草",
+      "rank": "普通敌人",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "史莱姆",
+      "raw_tags": "钻地",
+      "fact": "免疫Dendro元素伤害；标签:钻地。"
+    },
+    "蕴光月守宫": {
+      "name_zh": "蕴光月守宫",
+      "wiki_title": "蕴光月守宫",
+      "source_url": "https://wiki.biligame.com/ys/%E8%95%B4%E5%85%89%E6%9C%88%E5%AE%88%E5%AE%AB",
+      "revid": 692358,
+      "page_timestamp": "2026-11-11T18:28:23Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 70,
+        "Dendro": 10
+      },
+      "high_res": {
+        "Geo": 70
+      },
+      "element_type": "岩",
+      "rank": "BOSS",
+      "res_state": "常态",
+      "shield_type": "岩次数盾",
+      "version_added": "6.4",
+      "category": "异种魔兽",
+      "family": "蕴光异兽",
+      "raw_tags": "流血、锁血、护盾",
+      "fact": "常态高抗:Geo抗70%；护盾类型:岩次数盾；标签:流血、锁血、护盾。"
+    },
+    "贪食匿叶龙山王": {
+      "name_zh": "贪食匿叶龙山王",
+      "wiki_title": "贪食匿叶龙山王",
+      "source_url": "https://wiki.biligame.com/ys/%E8%B4%AA%E9%A3%9F%E5%8C%BF%E5%8F%B6%E9%BE%99%E5%B1%B1%E7%8E%8B",
+      "revid": 631826,
+      "page_timestamp": "2025-10-16T14:02:43Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 70
+      },
+      "high_res": {
+        "Dendro": 70
+      },
+      "rank": "BOSS",
+      "version_added": "5.0",
+      "category": "异种魔兽",
+      "family": "纳塔龙众",
+      "raw_tags": "创造",
+      "fact": "常态高抗:Dendro抗70%；标签:创造。"
+    },
+    "遗迹巨蛇": {
+      "name_zh": "遗迹巨蛇",
+      "wiki_title": "遗迹巨蛇",
+      "source_url": "https://wiki.biligame.com/ys/%E9%81%97%E8%BF%B9%E5%B7%A8%E8%9B%87",
+      "revid": 631782,
+      "page_timestamp": "2025-10-16T15:35:23Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 70,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 70,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "shield_res": {
+        "Physical": 370,
+        "Pyro": 310,
+        "Hydro": 310,
+        "Cryo": 310,
+        "Electro": 310,
+        "Anemo": 310,
+        "Geo": 310,
+        "Dendro": 310
+      },
+      "shield_res_state": "多状态峰值(待结合备注)",
+      "res_states": [
+        {
+          "state": "状态1",
+          "resistances": {
+            "Physical": 70,
+            "Pyro": 10,
+            "Hydro": 10,
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 10,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "状态2",
+          "resistances": {
+            "Physical": 370,
+            "Pyro": 310,
+            "Hydro": 310,
+            "Cryo": 310,
+            "Electro": 310,
+            "Anemo": 310,
+            "Geo": 310,
+            "Dendro": 310
+          }
+        }
+      ],
+      "high_res": {
+        "Physical": 70
+      },
+      "rank": "BOSS",
+      "shield_value": "3单位岩（纯光结晶）",
+      "version_added": "2.6",
+      "category": "自律机关",
+      "family": "战争机械",
+      "raw_tags": "狂暴、控制、创造",
+      "res_notes": "施放技能-能量汲取时，进入强化状态，全抗性提升300%。",
+      "state_notes": "多状态抗性:状态1(Physical抗70%、Pyro抗10%、Hydro抗10%、Cryo抗10%、Electro抗10%、Anemo抗10%、Geo抗10%、Dendro抗10%)；状态2(Physical抗370%、Pyro抗310%、Hydro抗310%、Cryo抗310%、Electro抗310%、Anemo抗310%、Geo抗310%、Dendro抗310%) | 施放技能-能量汲取时，进入强化状态，全抗性提升300%。",
+      "fact": "常态高抗:Physical抗70%；护盾/临时抗性(多状态峰值(待结合备注)):Physical抗370%、Pyro抗310%、Hydro抗310%、Cryo抗310%、Electro抗310%、Anemo抗310%、Geo抗310%、Dendro抗310%；标签:狂暴、控制、创造。"
+    },
+    "金焰绒翼龙暴君": {
+      "name_zh": "金焰绒翼龙暴君",
+      "wiki_title": "金焰绒翼龙暴君",
+      "source_url": "https://wiki.biligame.com/ys/%E9%87%91%E7%84%B0%E7%BB%92%E7%BF%BC%E9%BE%99%E6%9A%B4%E5%90%9B",
+      "revid": 631825,
+      "page_timestamp": "2025-10-16T14:00:34Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 70,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 10,
+        "Pyro": 70,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "shield_res": {
+        "Physical": 310,
+        "Pyro": 370,
+        "Hydro": 310,
+        "Cryo": 310,
+        "Electro": 310,
+        "Anemo": 310,
+        "Geo": 310,
+        "Dendro": 310
+      },
+      "shield_res_state": "入战",
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 10,
+            "Pyro": 70,
+            "Hydro": 10,
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 10,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "入战",
+          "resistances": {
+            "Physical": 310,
+            "Pyro": 370,
+            "Hydro": 310,
+            "Cryo": 310,
+            "Electro": 310,
+            "Anemo": 310,
+            "Geo": 310,
+            "Dendro": 310
+          }
+        }
+      ],
+      "high_res": {
+        "Pyro": 70
+      },
+      "element_aura": "无、火",
+      "element_type": "火",
+      "rank": "BOSS",
+      "res_state": "常态",
+      "shield_type": "火元素盾",
+      "shield_value": "24单位火",
+      "version_added": "5.0",
+      "category": "异种魔兽",
+      "family": "纳塔龙众",
+      "raw_tags": "飞行、护盾、创造",
+      "state_notes": "常态:Physical抗10%、Pyro抗70%、Hydro抗10%、Cryo抗10%、Electro抗10%、Anemo抗10%、Geo抗10%、Dendro抗10%；入战:Physical抗310%、Pyro抗370%、Hydro抗310%、Cryo抗310%、Electro抗310%、Anemo抗310%、Geo抗310%、Dendro抗310%",
+      "fact": "常态高抗:Pyro抗70%；护盾/临时抗性(入战):Physical抗310%、Pyro抗370%、Hydro抗310%、Cryo抗310%、Electro抗310%、Anemo抗310%、Geo抗310%、Dendro抗310%；常驻附着:无、火；护盾类型:火元素盾；标签:飞行、护盾、创造。"
+    },
+    "铁甲熔火帝皇": {
+      "name_zh": "铁甲熔火帝皇",
+      "wiki_title": "铁甲熔火帝皇",
+      "source_url": "https://wiki.biligame.com/ys/%E9%93%81%E7%94%B2%E7%86%94%E7%81%AB%E5%B8%9D%E7%9A%87",
+      "revid": 631729,
+      "page_timestamp": "2025-10-16T13:41:52Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 60,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 10,
+        "Pyro": 60,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "shield_res": {
+        "Physical": 70,
+        "Pyro": 120,
+        "Hydro": 70,
+        "Cryo": 70,
+        "Electro": 70,
+        "Anemo": 70,
+        "Geo": 70,
+        "Dendro": 70
+      },
+      "shield_res_state": "护甲",
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 10,
+            "Pyro": 60,
+            "Hydro": 10,
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 10,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "护甲",
+          "resistances": {
+            "Physical": 70,
+            "Pyro": 120,
+            "Hydro": 70,
+            "Cryo": 70,
+            "Electro": 70,
+            "Anemo": 70,
+            "Geo": 70,
+            "Dendro": 70
+          }
+        },
+        {
+          "state": "深境螺旋护甲",
+          "resistances": {
+            "Physical": 90,
+            "Pyro": 140,
+            "Hydro": 90,
+            "Cryo": 90,
+            "Electro": 90,
+            "Anemo": 90,
+            "Geo": 90,
+            "Dendro": 90
+          }
+        }
+      ],
+      "element_type": "无、火",
+      "rank": "BOSS",
+      "res_state": "常态",
+      "shield_type": "附着甲",
+      "shield_value": "16单位火（熔火双角）",
+      "version_added": "4.0",
+      "category": "异种魔兽",
+      "family": "原海异种",
+      "raw_tags": "护甲",
+      "res_notes": "当【熔火双角】存在时，全抗性提高60%（深境螺旋为80%）",
+      "state_notes": "常态:Physical抗10%、Pyro抗60%、Hydro抗10%、Cryo抗10%、Electro抗10%、Anemo抗10%、Geo抗10%、Dendro抗10%；护甲:Physical抗70%、Pyro抗120%、Hydro抗70%、Cryo抗70%、Electro抗70%、Anemo抗70%、Geo抗70%、Dendro抗70%；深境螺旋护甲:Physical抗90%、Pyro抗140%、Hydro抗90%、Cryo抗90%、Electro抗90%、Anemo抗90%、Geo抗90%、Dendro抗90% | 当【熔火双角】存在时，全抗性提高60%（深境螺旋为80%）",
+      "fact": "护盾/临时抗性(护甲):Physical抗70%、Pyro抗120%、Hydro抗70%、Cryo抗70%、Electro抗70%、Anemo抗70%、Geo抗70%、Dendro抗70%；护盾类型:附着甲；标签:护甲。"
+    },
+    "隐山猊兽": {
+      "name_zh": "隐山猊兽",
+      "wiki_title": "隐山猊兽",
+      "source_url": "https://wiki.biligame.com/ys/%E9%9A%90%E5%B1%B1%E7%8C%8A%E5%85%BD",
+      "revid": 631737,
+      "page_timestamp": "2025-10-16T13:59:11Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 70,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 70,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "base_res": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 70,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 70,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 10,
+            "Pyro": 10,
+            "Hydro": 70,
+            "Cryo": 10,
+            "Electro": 10,
+            "Anemo": 70,
+            "Geo": 10,
+            "Dendro": 10
+          }
+        },
+        {
+          "state": "起身/爆发",
+          "resistances": {
+            "Physical": 210,
+            "Pyro": 210,
+            "Hydro": 270,
+            "Cryo": 210,
+            "Electro": 210,
+            "Anemo": 270,
+            "Geo": 210,
+            "Dendro": 210
+          }
+        }
+      ],
+      "high_res": {
+        "Hydro": 70,
+        "Anemo": 70
+      },
+      "element_aura": "无、水",
+      "element_type": "水、风",
+      "rank": "BOSS",
+      "res_state": "常态",
+      "version_added": "4.4",
+      "category": "异种魔兽",
+      "family": "其他",
+      "raw_tags": "狂暴",
+      "state_notes": "常态:Physical抗10%、Pyro抗10%、Hydro抗70%、Cryo抗10%、Electro抗10%、Anemo抗70%、Geo抗10%、Dendro抗10%；起身/爆发:Physical抗210%、Pyro抗210%、Hydro抗270%、Cryo抗210%、Electro抗210%、Anemo抗270%、Geo抗210%、Dendro抗210%",
+      "fact": "常态高抗:Hydro抗70%、Anemo抗70%；常驻附着:无、水；标签:狂暴。"
+    },
+    "雳震·大灵显化身": {
+      "name_zh": "雳震·大灵显化身",
+      "wiki_title": "雳震·大灵显化身",
+      "source_url": "https://wiki.biligame.com/ys/%E9%9B%B3%E9%9C%87%C2%B7%E5%A4%A7%E7%81%B5%E6%98%BE%E5%8C%96%E8%BA%AB",
+      "revid": 628209,
+      "page_timestamp": "2025-09-28T12:12:18Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 50,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、雷",
+      "rank": "精英",
+      "res_state": "常态",
+      "shield_type": "伤害盾、元素盾",
+      "shield_value": "111.4%生命盾（衰减序列：111.4%/73.52%/36.76%，深境螺旋12层特化衰减序列：60.2%/39.73%/19.87%）/22.8单位雷",
+      "version_added": "5.5",
+      "category": "异种魔兽",
+      "family": "大灵显化身",
+      "raw_tags": "护盾、噬能",
+      "fact": "护盾类型:伤害盾、元素盾；标签:护盾、噬能。"
+    },
+    "雷史莱姆": {
+      "name_zh": "雷史莱姆",
+      "wiki_title": "雷史莱姆",
+      "source_url": "https://wiki.biligame.com/ys/%E9%9B%B7%E5%8F%B2%E8%8E%B1%E5%A7%86",
+      "revid": 629049,
+      "page_timestamp": "2025-10-03T12:23:09Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": "immune",
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Electro"
+      ],
+      "element_aura": "雷",
+      "element_type": "雷",
+      "rank": "普通敌人",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "史莱姆",
+      "fact": "免疫Electro元素伤害；常驻附着:雷。"
+    },
+    "雷深渊法师": {
+      "name_zh": "雷深渊法师",
+      "wiki_title": "雷深渊法师",
+      "source_url": "https://wiki.biligame.com/ys/%E9%9B%B7%E6%B7%B1%E6%B8%8A%E6%B3%95%E5%B8%88",
+      "revid": 619110,
+      "page_timestamp": "2025-08-19T13:35:06Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "element_type": "无、雷",
+      "rank": "精英",
+      "version_added": "2.0",
+      "category": "深渊",
+      "family": "深渊教团、深渊法师",
+      "raw_tags": "护盾、瞬移",
+      "fact": "标签:护盾、瞬移。"
+    },
+    "雷音权现": {
+      "name_zh": "雷音权现",
+      "wiki_title": "雷音权现",
+      "source_url": "https://wiki.biligame.com/ys/%E9%9B%B7%E9%9F%B3%E6%9D%83%E7%8E%B0",
+      "revid": 631789,
+      "page_timestamp": "2025-10-16T16:05:08Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": "immune",
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Electro"
+      ],
+      "element_aura": "雷",
+      "element_type": "雷",
+      "rank": "BOSS",
+      "res_state": "常态",
+      "version_added": "2.1",
+      "category": "元素生命",
+      "family": "元素精灵",
+      "raw_tags": "狂暴、瞬移、飞行",
+      "res_notes": "元素免疫：雷元素伤害",
+      "state_notes": "元素免疫：雷元素伤害",
+      "fact": "免疫Electro元素伤害；常驻附着:雷；标签:狂暴、瞬移、飞行。"
+    },
+    "风史莱姆": {
+      "name_zh": "风史莱姆",
+      "wiki_title": "风史莱姆",
+      "source_url": "https://wiki.biligame.com/ys/%E9%A3%8E%E5%8F%B2%E8%8E%B1%E5%A7%86",
+      "revid": 629050,
+      "page_timestamp": "2025-10-03T12:24:01Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": "immune",
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "immune": [
+        "Anemo"
+      ],
+      "element_type": "风",
+      "rank": "普通敌人",
+      "version_added": "1.0",
+      "category": "元素生命",
+      "family": "史莱姆",
+      "raw_tags": "滞空",
+      "fact": "免疫Anemo元素伤害；标签:滞空。"
+    },
+    "风蚀沙虫": {
+      "name_zh": "风蚀沙虫",
+      "wiki_title": "风蚀沙虫",
+      "source_url": "https://wiki.biligame.com/ys/%E9%A3%8E%E8%9A%80%E6%B2%99%E8%99%AB",
+      "revid": 655038,
+      "page_timestamp": "2026-03-08T04:03:44Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 25,
+        "Pyro": 25,
+        "Hydro": 25,
+        "Cryo": 25,
+        "Electro": 25,
+        "Anemo": 60,
+        "Geo": 25,
+        "Dendro": 25
+      },
+      "base_res": {
+        "Physical": 25,
+        "Pyro": 25,
+        "Hydro": 25,
+        "Cryo": 25,
+        "Electro": 25,
+        "Anemo": 60,
+        "Geo": 25,
+        "Dendro": 25
+      },
+      "shield_res": {
+        "Physical": 55,
+        "Pyro": 55,
+        "Hydro": 55,
+        "Cryo": 55,
+        "Electro": 55,
+        "Anemo": 90,
+        "Geo": 55,
+        "Dendro": 55
+      },
+      "shield_res_state": "多状态峰值(待结合备注)",
+      "res_states": [
+        {
+          "state": "状态1",
+          "resistances": {
+            "Physical": 25,
+            "Pyro": 25,
+            "Hydro": 25,
+            "Cryo": 25,
+            "Electro": 25,
+            "Anemo": 60,
+            "Geo": 25,
+            "Dendro": 25
+          }
+        },
+        {
+          "state": "状态2",
+          "resistances": {
+            "Physical": 55,
+            "Pyro": 55,
+            "Hydro": 55,
+            "Cryo": 55,
+            "Electro": 55,
+            "Anemo": 90,
+            "Geo": 55,
+            "Dendro": 55
+          }
+        }
+      ],
+      "element_type": "风",
+      "rank": "BOSS",
+      "version_added": "3.4",
+      "category": "异种魔兽",
+      "family": "龙蜥",
+      "raw_tags": "钻地、滞空、创造",
+      "res_notes": "深境螺旋中的沙虫，全抗性提高30%。 破坏风蚀弹后对应元素抗性下降45%。",
+      "state_notes": "多状态抗性:状态1(Physical抗25%、Pyro抗25%、Hydro抗25%、Cryo抗25%、Electro抗25%、Anemo抗60%、Geo抗25%、Dendro抗25%)；状态2(Physical抗55%、Pyro抗55%、Hydro抗55%、Cryo抗55%、Electro抗55%、Anemo抗90%、Geo抗55%、Dendro抗55%) | 深境螺旋中的沙虫，全抗性提高30%。 破坏风蚀弹后对应元素抗性下降45%。",
+      "fact": "护盾/临时抗性(多状态峰值(待结合备注)):Physical抗55%、Pyro抗55%、Hydro抗55%、Cryo抗55%、Electro抗55%、Anemo抗90%、Geo抗55%、Dendro抗55%；标签:钻地、滞空、创造。"
+    },
+    "魔偶剑鬼": {
+      "name_zh": "魔偶剑鬼",
+      "wiki_title": "魔偶剑鬼",
+      "source_url": "https://wiki.biligame.com/ys/%E9%AD%94%E5%81%B6%E5%89%91%E9%AC%BC",
+      "revid": 658081,
+      "page_timestamp": "2026-04-09T14:01:55Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 10,
+        "Pyro": 10,
+        "Hydro": 10,
+        "Cryo": 10,
+        "Electro": 10,
+        "Anemo": 10,
+        "Geo": 10,
+        "Dendro": 10
+      },
+      "rank": "BOSS",
+      "version_added": "1.6",
+      "category": "自律机关",
+      "family": "魔偶剑鬼",
+      "raw_tags": "格挡、瞬移",
+      "fact": "标签:格挡、瞬移。"
+    },
+    "魔像督军": {
+      "name_zh": "魔像督军",
+      "wiki_title": "魔像督军",
+      "source_url": "https://wiki.biligame.com/ys/%E9%AD%94%E5%83%8F%E7%9D%A3%E5%86%9B",
+      "revid": 631827,
+      "page_timestamp": "2025-10-16T14:20:28Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 70,
+        "Pyro": 70,
+        "Hydro": 70,
+        "Cryo": 70,
+        "Electro": 70,
+        "Anemo": 70,
+        "Geo": 70,
+        "Dendro": 70
+      },
+      "shield_res": {
+        "Physical": 210,
+        "Pyro": 210,
+        "Hydro": 210,
+        "Cryo": 210,
+        "Electro": 210,
+        "Anemo": 210,
+        "Geo": 210,
+        "Dendro": 210
+      },
+      "shield_res_state": "入战",
+      "res_states": [
+        {
+          "state": "入战",
+          "resistances": {
+            "Physical": 210,
+            "Pyro": 210,
+            "Hydro": 210,
+            "Cryo": 210,
+            "Electro": 210,
+            "Anemo": 210,
+            "Geo": 210,
+            "Dendro": 210
+          }
+        },
+        {
+          "state": "护甲",
+          "resistances": {
+            "Physical": 70,
+            "Pyro": 70,
+            "Hydro": 70,
+            "Cryo": 70,
+            "Electro": 70,
+            "Anemo": 70,
+            "Geo": 70,
+            "Dendro": 70
+          }
+        },
+        {
+          "state": "护甲（深境螺旋）",
+          "resistances": {
+            "Physical": 90,
+            "Pyro": 90,
+            "Hydro": 90,
+            "Cryo": 90,
+            "Electro": 90,
+            "Anemo": 90,
+            "Geo": 90,
+            "Dendro": 90
+          }
+        },
+        {
+          "state": "破甲",
+          "resistances": {
+            "Physical": -70,
+            "Pyro": -70,
+            "Hydro": -70,
+            "Cryo": -70,
+            "Electro": -70,
+            "Anemo": -70,
+            "Geo": -70,
+            "Dendro": -70
+          }
+        }
+      ],
+      "element_type": "岩",
+      "rank": "BOSS",
+      "res_state": "入战",
+      "shield_type": "附着甲、次数盾",
+      "shield_value": "32单位岩、6次（谐振器）",
+      "version_added": "4.6",
+      "category": "异种魔兽",
+      "family": "魔像",
+      "raw_tags": "护盾、创造",
+      "state_notes": "入战:全抗210%；护甲:全抗70%；护甲（深境螺旋）:全抗90%；破甲:全抗-70%",
+      "fact": "护盾/临时抗性(入战):全抗210%；护盾类型:附着甲、次数盾；标签:护盾、创造。"
+    },
+    "魔像禁卫": {
+      "name_zh": "魔像禁卫",
+      "wiki_title": "魔像禁卫",
+      "source_url": "https://wiki.biligame.com/ys/%E9%AD%94%E5%83%8F%E7%A6%81%E5%8D%AB",
+      "revid": 629321,
+      "page_timestamp": "2025-10-04T19:01:35Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": -60,
+        "Pyro": -60,
+        "Hydro": -60,
+        "Cryo": -60,
+        "Electro": -60,
+        "Anemo": -60,
+        "Geo": -60,
+        "Dendro": -60
+      },
+      "base_res": {
+        "Physical": -60,
+        "Pyro": -60,
+        "Hydro": -60,
+        "Cryo": -60,
+        "Electro": -60,
+        "Anemo": -60,
+        "Geo": -60,
+        "Dendro": -60
+      },
+      "shield_res": {
+        "Physical": 260,
+        "Pyro": 260,
+        "Hydro": 260,
+        "Cryo": 260,
+        "Electro": 260,
+        "Anemo": 260,
+        "Geo": 260,
+        "Dendro": 260
+      },
+      "shield_res_state": "多状态峰值(待结合备注)",
+      "res_states": [
+        {
+          "state": "状态1",
+          "resistances": {
+            "Physical": 260,
+            "Pyro": 260,
+            "Hydro": 260,
+            "Cryo": 260,
+            "Electro": 260,
+            "Anemo": 260,
+            "Geo": 260,
+            "Dendro": 260
+          }
+        },
+        {
+          "state": "状态2",
+          "resistances": {
+            "Physical": 60,
+            "Pyro": 60,
+            "Hydro": 60,
+            "Cryo": 60,
+            "Electro": 60,
+            "Anemo": 60,
+            "Geo": 60,
+            "Dendro": 60
+          }
+        },
+        {
+          "state": "状态3",
+          "resistances": {
+            "Physical": -60,
+            "Pyro": -60,
+            "Hydro": -60,
+            "Cryo": -60,
+            "Electro": -60,
+            "Anemo": -60,
+            "Geo": -60,
+            "Dendro": -60
+          }
+        }
+      ],
+      "element_type": "火、岩",
+      "rank": "精英",
+      "shield_value": "12单位岩",
+      "version_added": "4.6",
+      "category": "异种魔兽",
+      "family": "魔像",
+      "raw_tags": "护盾",
+      "state_notes": "多状态抗性:状态1(全抗260%)；状态2(全抗60%)；状态3(全抗-60%)",
+      "fact": "护盾/临时抗性(多状态峰值(待结合备注)):全抗260%；标签:护盾。"
+    },
+    "黄金王兽": {
+      "name_zh": "黄金王兽",
+      "wiki_title": "黄金王兽",
+      "source_url": "https://wiki.biligame.com/ys/%E9%BB%84%E9%87%91%E7%8E%8B%E5%85%BD",
+      "revid": 631836,
+      "page_timestamp": "2025-10-16T15:53:46Z",
+      "fetched_at": "2026-12-29T01:04:48Z",
+      "resistances": {
+        "Physical": 25,
+        "Pyro": 25,
+        "Hydro": 25,
+        "Cryo": 25,
+        "Electro": 25,
+        "Anemo": 25,
+        "Geo": 25,
+        "Dendro": 25
+      },
+      "base_res": {
+        "Physical": 25,
+        "Pyro": 25,
+        "Hydro": 25,
+        "Cryo": 25,
+        "Electro": 25,
+        "Anemo": 25,
+        "Geo": 25,
+        "Dendro": 25
+      },
+      "res_states": [
+        {
+          "state": "常态",
+          "resistances": {
+            "Physical": 25,
+            "Pyro": 25,
+            "Hydro": 25,
+            "Cryo": 25,
+            "Electro": 25,
+            "Anemo": 25,
+            "Geo": 25,
+            "Dendro": 25
+          }
+        },
+        {
+          "state": "入场",
+          "resistances": {
+            "Physical": 225,
+            "Pyro": 225,
+            "Hydro": 225,
+            "Cryo": 225,
+            "Electro": 225,
+            "Anemo": 225,
+            "Geo": 225,
+            "Dendro": 225
+          }
+        },
+        {
+          "state": "嗜魔",
+          "resistances": {
+            "Physical": 25,
+            "Pyro": 25,
+            "Hydro": 25,
+            "Cryo": 25,
+            "Electro": 25,
+            "Anemo": 25,
+            "Geo": -20,
+            "Dendro": 25
+          }
+        }
+      ],
+      "rank": "BOSS",
+      "res_state": "常态",
+      "shield_value": "75岩充能盾",
+      "version_added": "2.3",
+      "category": "深渊",
+      "family": "炼金造物、兽境之狼",
+      "raw_tags": "流血、飞行",
+      "res_notes": "兽境犬首被击破后，岩元素抗性降低45%。",
+      "state_notes": "常态:全抗25%；入场:全抗225%；嗜魔:Physical抗25%、Pyro抗25%、Hydro抗25%、Cryo抗25%、Electro抗25%、Anemo抗25%、Geo抗-20%、Dendro抗25% | 兽境犬首被击破后，岩元素抗性降低45%。",
+      "fact": "标签:流血、飞行。"
+    }
+  }
+}

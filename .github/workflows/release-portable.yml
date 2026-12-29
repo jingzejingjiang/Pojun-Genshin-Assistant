@@ -1,0 +1,31 @@
+name: Pojun Windows EXE
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-exe:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+          architecture: x64
+      - name: Build, extract and smoke-test Pojun
+        run: python scripts/build_single_exe.py
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pojun-Genshin-Assistant-Windows-x64
+          path: dist/Pojun-Genshin-Assistant.exe
+          if-no-files-found: error
+          compression-level: 0

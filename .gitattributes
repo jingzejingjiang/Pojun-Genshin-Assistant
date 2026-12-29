@@ -1,0 +1,9 @@
+# Line ending policy (audit 13/16 hygiene)
+* text=auto
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf

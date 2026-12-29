@@ -1,0 +1,47 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Secrets & local configuration (NEVER commit)
+config.json
+**/config.json
+.env
+.env.*
+*.key
+*.pem
+
+# Runtime data, databases & logs
+data/
+data/*.db*
+data/*.jsonl
+data/*.log*
+*.log
+*.log.*
+*.pid
+logs/
+frames/
+output/
+dist/
+models/
+staging_modules/
+
+# Local binaries & backups
+Microsoft.Web.WebView2.*.dll
+Pojun.exe
+Pojun.exe.bak*
+archive/Pojun.exe.bak*
+archive/
+tools/irminsul/irminsul.exe
+tools/irminsul/tv_capture_core.exe
+tools/ggscanner/
+tools/gcsim/
+data/simulation/
+data/scan_jobs/
+data/imports/
+data/exports/
+
+# Local evaluation reports (do not push to open-source branch)
+docs/DEEPSEEK_50RUN_EVAL_20261224.md

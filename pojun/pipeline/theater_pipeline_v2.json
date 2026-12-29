@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.0.0",
+  "pipeline_name": "genshin_theater_declarative_v2",
+  "entry_node": "team_setup",
+  "compliance": {
+    "zero_hardcoded_characters": true,
+    "zero_memory_read": true,
+    "non_combat_ui_only": true,
+    "surface_real_llm_errors": true
+  },
+  "nodes": {
+    "team_setup": {
+      "title": "开幕与待命阵容配置",
+      "description": "识别开幕 6 人（动态顺序 1..6）与待命池，建议先上 4 人、留 2 人缓冲；不硬编码任何具体角色名。",
+      "allowed_non_combat_scene": "THEATER_CHARACTER_SELECT",
+      "recognizers": [
+        "scene_classifier",
+        "avatar_onnx_matcher",
+        "badge_detector_trial_support"
+      ],
+      "timeout_s": 120.0,
+      "debounce_frames": 2,
+      "debounce_s": 0.4,
+      "next": [
+        "run_confirm_modal",
+        "act_prep"
+      ],
+      "display_scope": {
+        "mode": "current_screen_only",
+        "max_lines": 5,
+        "allow_global_route": false,
+        "allow_boss_hint": false
+      },
+      "requires_boss_or_arcana": false,
+      "llm_gate": {
+        "enabled": true,
+        "min_interval_s": 8.0,
+        "max_calls_per_act": 2,
+        "require_stable_frames": 2,
+        "prompt_layer": "opening_cast_4_hold_2",
+        "on_error": "surface_real_error"
+      }
+    },
+    "run_confirm_modal": {
+      "title": "开局确认弹窗",
+      "description": "确认开幕先上 4 人、留 2 人的配置提示并等待用户或 dry_run 安全点击确认。",
+      "allowed_non_combat_scene": "THEATER_CONFIRM_DIALOG",
+      "recognizers": [
+        "scene_classifier",
+        "ocr_confirm_modal"
+      ],
+      "timeout_s": 30.0,
+      "debounce_frames": 2,
+      "debounce_s": 0.3,
+      "next": [
+        "team_setup",
+        "act_prep"
+      ],
+      "display_scope": {
+        "mode": "current_screen_only",
+        "max_lines": 4,
+        "allow_global_route": false,
+        "allow_boss_hint": false
+      },
+      "requires_boss_or_arcana": false,
+      "llm_gate": {
+        "enabled": false,
+        "min_interval_s": 0.0,
+        "max_calls_per_act": 0,
+        "require_stable_frames": 1,
+        "prompt_layer": "none",
+        "on_error": "surface_real_error"
+      }
+    },
+    "act_prep": {
+      "title": "当前幕配队准备",
+      "description": "仅输出当前幕的 4 人出战建议与耐力保留提示，严禁向非 Boss 幕透传全局路线。",
+      "allowed_non_combat_scene": "THEATER_TEAM_BUILD",
+      "recognizers": [
+        "scene_classifier",
+        "ocr_act_header",
+        "avatar_onnx_matcher"
+      ],
+      "timeout_s": 90.0,
+      "debounce_frames": 2,
+      "debounce_s": 0.4,
+      "next": [
+        "card_select",
+        "boss_act",
+        "act_prep"
+      ],
+      "display_scope": {
+        "mode": "current_act_only",
+        "max_lines": 5,
+        "allow_global_route": false,
+        "allow_boss_hint": false
+      },
+      "requires_boss_or_arcana": false,
+      "llm_gate": {
+        "enabled": true,
+        "min_interval_s": 6.0,
+        "max_calls_per_act": 2,
+        "require_stable_frames": 2,
+        "prompt_layer": "current_act_lineup",
+        "on_error": "surface_real_error"
+      }
+    },
+    "card_select": {
+      "title": "事件与祝福选卡",
+      "description": "仅输出当前候选卡牌的即时选择优先序（不展示全局路线规划）。",
+      "allowed_non_combat_scene": "THEATER_EVENT_CARD",
+      "recognizers": [
+        "scene_classifier",
+        "ocr_card_options"
+      ],
+      "timeout_s": 60.0,
+      "debounce_frames": 2,
+      "debounce_s": 0.35,
+      "next": [
+        "act_prep",
+        "boss_act"
+      ],
+      "display_scope": {
+        "mode": "current_card_only",
+        "max_lines": 5,
+        "allow_global_route": false,
+        "allow_boss_hint": false
+      },
+      "requires_boss_or_arcana": false,
+      "llm_gate": {
+        "enabled": true,
+        "min_interval_s": 5.0,
+        "max_calls_per_act": 3,
+        "require_stable_frames": 2,
+        "prompt_layer": "card_pick_priority",
+        "on_error": "surface_real_error"
+      }
+    },
+    "boss_act": {
+      "title": "Boss / 圣牌幕提示",
+      "description": "仅在当前幕被明确识别为 Boss 幕或圣牌幕时允许进入，按需展示针对性提示。",
+      "allowed_non_combat_scene": "THEATER_TEAM_BUILD",
+      "recognizers": [
+        "scene_classifier",
+        "ocr_act_header",
+        "boss_icon_detector",
+        "arcana_badge_detector"
+      ],
+      "timeout_s": 120.0,
+      "debounce_frames": 2,
+      "debounce_s": 0.4,
+      "next": [
+        "card_select",
+        "act_prep"
+      ],
+      "display_scope": {
+        "mode": "boss_or_arcana_only",
+        "max_lines": 5,
+        "allow_global_route": false,
+        "allow_boss_hint": true
+      },
+      "requires_boss_or_arcana": true,
+      "llm_gate": {
+        "enabled": true,
+        "min_interval_s": 10.0,
+        "max_calls_per_act": 2,
+        "require_stable_frames": 2,
+        "prompt_layer": "boss_arcana_prep",
+        "on_error": "surface_real_error"
+      }
+    }
+  }
+}
