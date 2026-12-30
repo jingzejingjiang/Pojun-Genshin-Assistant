@@ -614,6 +614,9 @@ class CombatCoach:
         self._failed_steps = set()
         self._required = {}
         self._confirmed_setup = set()
+        self._on_hit = {}
+        self._tap_window = None
+        self._tap_setup = None
         self._ordered = {}
         self._prepared = {}
         self._upgrade_at = {}
@@ -925,6 +928,9 @@ class CombatCoach:
         if self._missing_preparation(index):
             return True
         required = self._required.get(index)
+        if self._tap_setup is not None and required == {self._tap_setup}:
+            if self._cursor <= index <= self._tap_setup+self._on_hit[self._tap_setup][0]:
+                return False
         return bool(required and (index < self._cursor or not required <= self._confirmed_setup))
 
     def _defer_probe(self, actor, code, now, *, visible_timer=False):
@@ -1137,6 +1143,9 @@ class CombatCoach:
             self._still_ready_at = None
             self._early_retry = False
             self._pressed_at = now_ms
+            if action=="普攻" and self._cursor-1 in self._on_hit:
+                count, duration = self._on_hit[self._cursor-1]
+                self._tap_window = self._cursor+count-1, now_ms+duration
             if action == "普攻" and self._bound[3]:
                 self._tail_chain = (slot, self._cycle, self._cursor)
             if action in ("E", "长按E", "Q"):
@@ -1202,6 +1211,8 @@ class CombatCoach:
         if self._bound and (index <= self._cursor or
                             self._bound[1][index][0] != self._bound[1][self._cursor][0]):
             self._confirmed_setup.clear()
+            self._tap_window = None
+            self._tap_setup = None
             self._energy_probe = None
         if index <= self._cursor:
             self._cycle += 1
@@ -1260,6 +1271,19 @@ class CombatCoach:
         return {"steps": [], "active": -1, "summary": summary, "automation": None, "in_progress": None}
 
     def _strict_update(self, snapshot, party_slots, now_ms, remaining_s, skill_icon):
+        # Several legitimate transitions can share one HUD sample. Never walk
+        # beyond a whole rotation if every candidate is blocked in this frame.
+        depth = getattr(self, "_transition_depth", 0)
+        limit = len(self._online[1]) if self._online else 0
+        if depth > limit:
+            return dict(self._frozen("本轮暂无可执行动作 · 等待新画面"), blocked="同帧已核对整轮")
+        self._transition_depth = depth + 1
+        try:
+            return self._evaluate_step(snapshot, party_slots, now_ms, remaining_s, skill_icon)
+        finally:
+            self._transition_depth = depth
+
+    def _evaluate_step(self, snapshot, party_slots, now_ms, remaining_s, skill_icon):
         """Follow the plan sequentially unless a stable manual switch intervenes."""
         online = self._online
         if online != self._bound:
@@ -1280,6 +1304,8 @@ class CombatCoach:
                 self._skill_stances = {name for name, note in field_requirements(online[0]).items()
                                        if note.startswith("E开启")}
                 self._required = _attack_requirements(online[1], self._burst_stances)
+                from .mechanic_review import on_hit_windows
+                self._on_hit = on_hit_windows(online[0],online[1])
                 self._ordered = _ordered_moves(online[1])
                 # Duplicate E entries in a generated plan do not grant extra uses.
                 self._recast = online[0].intersection(_MULTI_E)
@@ -1372,6 +1398,10 @@ class CombatCoach:
         if now_ms < self._finisher_recovery:
             return self._frozen("收尾Q已确认 · 技能收招")
         counters = checks.get("counter_actors")
+        if self._tap_setup is not None and current_actor != plan[self._tap_setup][0]:
+            self._tap_setup = self._tap_window = None
+        if self._tap_setup is not None or self._tap_window and self._cursor <= self._tap_window[0]:
+            counters = None
         if (counters and now_ms >= max(self._redirect_after, self._switch_not_before)
                 and not (self._shield.active or self._issued or self._switch_deadline or self._pickup_route
                          or self._flight.blocked or self._player_switch or self._tail_chain or self._tail_armed
@@ -1380,11 +1410,15 @@ class CombatCoach:
                 and not self._landing.pending(current_actor, active, now_ms)):
             from .element_response import ready_visit
             index = ready_visit(plan, self._cursor, counters, slots, active, skill, burst,
-                                online[4], self._cooldown_until, self._unavailable_until, now_ms)
-            if index is not None:
+                                online[4], self._cooldown_until, self._unavailable_until, now_ms,
+                                self._visible_cd)
+            if (index is not None and not self._needs_setup(index)
+                    and not (online[3] and index == len(plan)-1)):
                 self._seek(index)
                 self._redirect_after = now_ms + self.switch_confirm_ms
-                self._decisions.append(dict(actor=plan[index][0], decision="元素盾 · 优先已就绪的破盾技能"))
+                why = checks.get("target_event")
+                self._decisions.append(dict(actor=plan[index][0], decision=(
+                    f"{why} · 优先就绪的对应元素技能，手动瞄准" if why else "元素盾 · 优先已就绪的破盾技能")))
         if online[5] and (self._shield.active or
                           (not self._issued and not self._switch_deadline and not self._pickup_route
                            and not self._flight.blocked and now_ms >= self._switch_not_before)):
@@ -1608,6 +1642,9 @@ class CombatCoach:
                     self._seek(following)
                     return self._strict_update(snapshot, party_slots, now_ms, remaining_s, skill_icon)
                 finished = self._issued and remaining <= 0
+                if (key=="普攻" and self._tap_window and self._cursor==self._tap_window[0]
+                        and now_ms < self._tap_window[1]):
+                    finished = False
                 release = self._released_charge
                 if key == "重击" and self._issued and release and release[0] == self._pressed_at:
                     finished = True
@@ -1706,6 +1743,19 @@ class CombatCoach:
                         allow_dim = not checks or actor in self._skill_stances or actor in self._recast
                         actual = None if checks.get("hp_drop") else skill_icon
                         finished = self._skill_changed(actual, now_ms, allow_dim=allow_dim) and remaining <= 0
+                    # Some skills need hits before their cooldown is visible.
+                    # An acknowledged input permits only the already planned
+                    # counted taps. Never fabricate cast, CD or hit confirmation.
+                    if (key=="E" and not finished and self._issued and self._cursor in self._on_hit
+                            and 250 <= now_ms-self._pressed_at <= 800 and self._bright>=2
+                            and checks.get("e_cd") is False and not any(checks.get(k) for k in
+                            ("hp_drop","manual_override","flight_controls","dodging","buttons_dim"))):
+                        self._decisions.append(dict(actor=actor,decision="E已发，按计划接普攻，命中待核"))
+                        self._tap_setup = self._cursor
+                        self._seek(self._cursor+1)
+                        cue = self._strict_update(snapshot, party_slots, now_ms, remaining_s, skill_icon)
+                        cue["adjustment"] = f"{actor} E已发 · 接普攻，命中待核"
+                        return cue
                     # Retry a tap only while repeated, unobstructed post-input
                     # samples still show the same usable key. No hold or recast.
                     probe_tap = (key == "Q" and self._attempts == 1 or

@@ -84,9 +84,12 @@ def _number(value):
 
 
 def elemental_sample(rows, stamp):
-    if len(rows) != 1 or rows[0].get("boss"):
+    if any(r.get("boss") for r in rows):
         return None
-    row = rows[0]
+    visible = [r for r in rows if r.get("shield_element")]
+    if len(visible) != 1:
+        return None
+    row = visible[0]
     pct, element, track = row.get("shield_percent"), row.get("shield_element"), row.get("track_id")
     if track is not None and isinstance(element, str) and element and _number(pct) and 1 <= pct <= 100:
         return track, element, stamp, pct
@@ -136,6 +139,17 @@ def single_target_hp(reading):
     if "boss_percent" in reading and (not _number(reading["boss_percent"]) or reading["boss_percent"] != hp):
         return None
     return hp
+
+
+def _target_prompt(frame, label):
+    if not label or not getattr(frame,"width",0):
+        return False
+    from .roster_scan import _strip, _recognize
+    scale = min(frame.width/2560, frame.height/1440)
+    w, h = frame.width, frame.height
+    strips = [_strip(frame,(round(w/2-600*scale),round(y*h),round(w/2+600*scale),round(y*h+76*scale)))
+              for y in (.18,.24,.65)]
+    return any(label in "".join(s.split()) for s in _recognize(None,strips).values() if isinstance(s,str))
 
 
 def _defense(frame, clock):
@@ -188,6 +202,8 @@ class BattleMeter:
     def reset(self):
         with self._lock:
             self._epoch += 1
+            self._target_label = ""
+            self._target_seen = -float("inf")
             self._checked = self._sampled = self._hp_sampled = self._hp_committed = -float("inf")
             self._count_confirmed = self._clock_confirmed = -float("inf")
             self._defense_confirmed = -float("inf")
@@ -199,6 +215,13 @@ class BattleMeter:
             self._tracker.reset()
             self._feedback = None
             self._done = False
+
+    def track_target(self, label, now):
+        with self._lock:
+            if label != self._target_label:
+                self._target_label = label
+                self._target_seen = -float("inf")
+            return bool(label and 0 <= now-self._target_seen < 1800)
 
     def active(self, now_ms):
         with self._lock:
@@ -410,6 +433,16 @@ class BattleMeter:
                 self._stone = stamp,stone
             text = self._text(stamp)
             confirmed = self._active(stamp)
+            label = self._target_label
+        if label and "boss_percent" in fields:
+            try:
+                if _target_prompt(frame, label):
+                    with self._lock:
+                        if epoch == self._epoch and self._target_label == label:
+                            self._target_seen = stamp
+                            fields["target_prompt"] = label
+            except Exception as exc:
+                errors.append("target_prompt:" + type(exc).__name__)
         if self._log:
             self._log.emit("battle_meter", message=text, active=confirmed, errors=errors,
                            monolith_percent=stone[0] if stone else None,monolith_target=stone[1] if stone else None,

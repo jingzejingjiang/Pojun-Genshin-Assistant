@@ -76,3 +76,44 @@ def test_field_yellow_tracks_and_fire_effects_not_treated_as_pyro_shields(stamp)
         bars = read_enemy_bars(frame)
         assert bars
         assert not any(read_enemy_shield(frame,bar) for bar in bars)
+
+
+def test_green_level_with_pale_fire_fill_and_short_damage_flash():
+    image = _scene(64, "#ff9866")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((885,320,1140,358),fill="#74afd5")
+    draw.text((1014,344),"Lv.92",anchor="mm",font_size=27,fill="#8acd6a")
+    draw.rectangle((1046,377,1055,385),fill="#ffcf80")
+    draw.rectangle((610,640,890,650),fill="#ff9866")  # detached orange stripe
+    bar, = read_enemy_bars(image)
+    sample = read_enemy_shield(image, bar)
+    assert sample["shield_element"] == "火"
+    assert sample["shield_percent"] == pytest.approx(64,abs=2)
+
+
+def test_local_film_paired_fire_track_and_neighbor_without_shield():
+    folder = Path(__file__).resolve().parents[3] / "_tmp" / "pojun-film-20261230"
+    path = folder / "game-1798571665823765300.mp4"
+    if not path.is_file():
+        pytest.skip("local field film unavailable")
+    import cv2
+
+    cap = cv2.VideoCapture(str(path))
+    try:
+        for index in (20,21,22,23,105,244,245):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, index)
+            ok, pixels = cap.read()
+            assert ok
+            image = Image.fromarray(cv2.cvtColor(pixels,cv2.COLOR_BGR2RGB))
+            bars = read_enemy_bars(image)
+            assert len(bars) == (2 if index >= 244 else 1)
+            samples = [read_enemy_shield(image,bar) for bar in bars]
+            if index == 105:
+                assert samples == [None]
+            else:
+                assert samples[0]["shield_element"] == "火"
+                assert samples[0]["shield_percent"] == pytest.approx(61 if index >= 244 else 85,abs=2)
+                if index >= 244:
+                    assert samples[1] is None
+    finally:
+        cap.release()

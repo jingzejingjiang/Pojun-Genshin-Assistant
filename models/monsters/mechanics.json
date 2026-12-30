@@ -40,6 +40,7 @@
     "shield": "Geo"
   },
   "UI_MonsterIcon_Magbeast_Gecko": {
+    "battle_tip": "中茧先回满血，蓄力时破月锚岩",
     "fact": "常态岩抗70%。蕴光之茧降低暴击率、伤害和受治疗加成。带足治疗，回满生命解茧后再爆发。蓄力时可破坏月锚岩打断。",
     "source": "https://wiki.biligame.com/ys/蕴光月守宫",
     "high_res": {
@@ -47,6 +48,7 @@
     }
   },
   "UI_MonsterIcon_Natsaurus_Hookwalker_Primo": {
+    "target_event": {"label":"火榴果","element":"Pyro","cue":"吞食前手动瞄准，用火点燃果子"},
     "fact": "常态草抗70%。召出三枚火榴果时，趁吞食前用火元素点燃，令山王吞下后掉血。注意避开爆炸。",
     "source": "https://wiki.biligame.com/ys/贪食匿叶龙山王",
     "high_res": {

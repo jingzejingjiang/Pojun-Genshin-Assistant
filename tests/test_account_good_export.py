@@ -157,7 +157,7 @@ class TestAccountGoodExport(unittest.TestCase):
                 exported = post("accounts/export_good", uid=uid)
                 self.assertEqual(exported["counts"], counts)
                 file = Path(exported["path"])
-                self.assertEqual(file.parent, root / "exports")
+                self.assertTrue(file.parent.samefile(root / "exports"))
                 payload = json.loads(file.read_text(encoding="utf-8"))
                 for key in counts:
                     self.assertEqual(payload[key], inventory[key])

@@ -88,6 +88,25 @@ def test_invalid_policy_is_not_retried_as_plain_actions(monkeypatch):
     assert gateway.call_count == 1
 
 
+@pytest.mark.parametrize("grant", [{"mode":"heal","hp":40}, None, {"mode":"must"}])
+def test_fast_repair_requires_revalidated_explicit_q(monkeypatch, grant):
+    invalid = dict(blocks=BLOCKS,q_policy={"乙":{"mode":"heal"}})
+    reply = dict(blocks=BLOCKS)
+    if grant:
+        reply["q_policy"] = {"乙":grant}
+    gateway = Mock(side_effect=[invalid, reply])
+    monkeypatch.setattr(online, "_ask_json", gateway)
+    monkeypatch.setattr(online, "fast_requests", lambda _: True)
+    if grant and grant["mode"] == "heal":
+        hand = online.ask_rotation(None,TEAM,{})
+        assert hand.q_policy == reply["q_policy"]
+    else:
+        with pytest.raises(ValueError, match="复核后Q授权"):
+            online.ask_rotation(None,TEAM,{})
+    assert gateway.call_count == 2
+    assert "条件" in gateway.call_args.args[2]["risks"][0]
+
+
 def test_battle_patch_preserves_policy_and_does_not_grant_extra_cast(monkeypatch):
     hand = parse({"乙":{"mode":"buff"}})
     gateway = Mock(return_value={"moves":{"甲":"EQ"}})

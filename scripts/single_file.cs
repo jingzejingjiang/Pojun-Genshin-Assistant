@@ -12,10 +12,13 @@ internal static class SingleFile {
         bool check = args.Length == 1 && args[0] == "--check";
         string temp = null;
         try {
-            string root = AppDomain.CurrentDomain.BaseDirectory;
+            // Windows may launch us through an 8.3 alias (e.g. RUNNER~1).
+            // Compare the archive paths and extraction root in the same form.
+            string root = Path.GetFullPath(AppDomain.CurrentDomain.BaseDirectory);
             string dest = Path.Combine(root, "Pojun-" + BuildInfo.Id);
             if (!Directory.Exists(dest)) {
-                temp = dest + "." + Guid.NewGuid().ToString("N");
+                // Keep staging no longer than the final installation directory.
+                temp = Path.Combine(root, ".pj-" + Guid.NewGuid().ToString("N").Substring(0, 18));
                 Directory.CreateDirectory(temp);
                 using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.zip"))
                 using (var zip = new ZipArchive(s, ZipArchiveMode.Read)) {
@@ -35,7 +38,8 @@ internal static class SingleFile {
             Process.Start(new ProcessStartInfo(app) { WorkingDirectory = dest, UseShellExecute = false });
             return 0;
         } catch (Exception e) {
-            if (!check) MessageBox.Show("请将程序放在可写的本地目录后重试。\n" + e.Message, "破军 · Pojun");
+            if (check) Console.Error.WriteLine(e);
+            else MessageBox.Show("请将程序放在可写的本地目录后重试。\n" + e.Message, "破军 · Pojun");
             return 1;
         }
     }

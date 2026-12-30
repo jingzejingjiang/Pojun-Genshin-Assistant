@@ -31,14 +31,18 @@ def read_enemy_shield(frame: Image.Image, bar: dict) -> dict | None:
 
     # Orange needs a green/blue separation, unlike HP. Avoid yellow/gold
     # damage tails, pale flashes and dark scenery.
-    fire = ((r >= 215) & (g >= 82) & (g <= 160) & (b <= 98)
-            & (g-b >= 36) & (r-g >= 82))
+    # H.264 capture shifts the orange core to about RGB (255,152,102).
+    fire = ((r >= 215) & (g >= 82) & (g <= 167) & (b <= 120)
+            & (g-b >= 34) & (r-g >= 78))
     # Find a thin, left-anchored stripe separated vertically from HP.
     rows = np.flatnonzero(fire[12:, 26:45].mean(axis=1) >= .82) + 12
     if (not 3 <= len(rows) <= 11 or rows[0] < 13 or rows[0] > 22
             or np.any(np.diff(rows) != 1)):
         return None
-    columns = np.flatnonzero(fire[rows].mean(axis=0) >= .65)
+    # Compression and a slightly tilted track affect the top and bottom
+    # pixels most. Require a solid interior across the filled length.
+    inside = rows[1:-1] if len(rows) >= 5 else rows
+    columns = np.flatnonzero(fire[inside].mean(axis=0) >= .65)
     if (not len(columns) or not 12 <= columns[0] <= 26 or columns[-1] > 239
             or np.any(np.diff(columns) > 2)):
         return None
@@ -46,13 +50,20 @@ def read_enemy_shield(frame: Image.Image, bar: dict) -> dict | None:
     if end-left < 31:
         return None
     body = slice(left+4, end-3)
-    if (fire[rows, body].mean() < .93
-            or fire[[rows[0]-2, rows[-1]+2], body].mean() > .08
-            or rgb[rows, body].std(axis=(0,1)).max() > 23):
+    if (fire[inside, body].mean() < .93
+            or fire[[rows[0]-2, rows[-1]+2], body].mean() > .25
+            or rgb[inside, body].std(axis=(0,1)).max() > 23):
         return None
     # A partial stripe must sit on a visible dark track, not floating text.
     if end < 222:
         track = rgb[rows[len(rows)//2], end+3:228]
+        # A short gold damage trail touches the orange fill. Do not count it
+        # as shield, and still require a dark remainder beyond the trail.
+        tr, tg, tb = track.T
+        gold = (tr > 210) & (tg > 170) & (tg-tb > 37) & (tr-tg > 12)
+        trail = int(np.cumprod(gold).sum())
+        if 0 < trail <= 16 and trail < len(track)-2:
+            track = track[trail:]
         if (track.max(axis=1) > 185).mean() > .12:
             return None
     extent = 252-2*left

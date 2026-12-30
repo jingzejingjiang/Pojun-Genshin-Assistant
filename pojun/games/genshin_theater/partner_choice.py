@@ -22,6 +22,27 @@ def _level_centers(band):
     return [int((a+b)//2)+320 for a,b in runs if 146 <= b-a <= 181]
 
 
+def _empty_slot(frame, layout, cx):
+    """Require a dim placeholder with a visible lower rim, not merely a missing label."""
+    import numpy as np
+    rect = layout.map_ref((cx-64)*.75, 810*.75, (cx+64)*.75, 1000*.75).as_tuple()
+    patch = np.asarray(frame.resize((48,95), Image.Resampling.BILINEAR, rect).convert("L"))
+    inside, outside = patch[:84], patch[89:]
+    return (inside.std() < 20 and np.percentile(inside, 98) < 115
+            and (outside.mean(axis=0) - inside[-7:].mean(axis=0) > 5).mean() > .8)
+
+
+def _slot_count(frame, layout, xs):
+    if len(xs)<2 or not all(181 <= b-a <= 203 for a,b in zip(xs, xs[1:])):
+        return 0
+    for slots in range(len(xs), max(len(xs), 5)+1):
+        centers = [1280 + (i-(slots-1)/2)*192 for i in range(slots)]
+        if (all(abs(x+82-cx)<18 for x,cx in zip(xs,centers))
+                and all(_empty_slot(frame, layout, cx) for cx in centers[len(xs):])):
+            return slots
+    return 0
+
+
 def choice_samples(frame, count):
     """Fingerprint card interiors in slot order, heading, rule and active team.
 
@@ -88,9 +109,11 @@ def read_partner_choice(frame, ocr=None):
         tile = frame.resize((115,115), Image.Resampling.BILINEAR, box(x,779,164,164))
         cards.append(dict(name=_identify(tile.convert("RGB").tobytes()), level=_level(level)))
     m = re.search(r"选择(\d+)名", rule)
-    return dict(cards=cards, choose=int(m[1]) if m else None,
-                complete=len(xs) >= 2 and abs((xs[0]+xs[-1])/2+82-1280)<18 and
-                all(181 <= b-a <= 203 for a,b in zip(xs, xs[1:])))
+    slots = _slot_count(frame, layout, xs)
+    result = dict(cards=cards, choose=int(m[1]) if m else None, complete=bool(slots))
+    if slots > len(cards):
+        result["slots"] = slots
+    return result
 
 
 def card_label(card):

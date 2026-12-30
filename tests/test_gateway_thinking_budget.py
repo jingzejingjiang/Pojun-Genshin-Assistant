@@ -106,6 +106,19 @@ def test_no_router_extension_for_native_model(gateway):
     assert "enable_thinking" not in sent[0]
 
 
+def test_choice_empty_stream_retries_once_without_changing_model(gateway):
+    analyst, _, logs, sent, replies = gateway
+    replies.extend([_REASON + _DONE, _TEXT + _DONE])
+    rt.RequestTime().run(lambda: rt.compact_request(analyst, "cards", 12, 1536, stage="choice"))
+    assert len(sent)==2 and sent[0]["model"] == sent[1]["model"]
+    assert sent[1]["max_tokens"]>sent[0]["max_tokens"]
+    assert all(r["enable_thinking"] is False for r in sent)
+    replies.extend([_REASON + _DONE]*2)
+    with pytest.raises(ds.GatewayResponseError, match="未返回正文"):
+        rt.compact_request(analyst,"cards",12,1536,stage="choice")
+    assert len(sent)==4
+
+
 @pytest.mark.parametrize("code", [401, 429, 503])
 def test_no_retry_for_unrelated_failure(gateway, code):
     analyst, ask, _, sent, replies = gateway
@@ -113,6 +126,14 @@ def test_no_retry_for_unrelated_failure(gateway, code):
     with pytest.raises(HTTPError):
         ask()
     assert len(sent) == 1
+
+
+def test_review_empty_stream_allows_single_budgeted_retry(gateway):
+    analyst, _, _, sent, replies = gateway
+    replies.extend([_REASON + _DONE, _TEXT + _DONE])
+    timer=rt.RequestTime("战斗复盘",budget_s=10)
+    timer.run(lambda: rt.compact_request(analyst, "review", 10, 1000, stage="rotation"))
+    assert len(sent)==2 and sent[1]["max_tokens"]>sent[0]["max_tokens"]
 
 
 def test_router_and_stream_rejections_cannot_loop(gateway):

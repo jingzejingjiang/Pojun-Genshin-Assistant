@@ -84,7 +84,7 @@ def compact_request(analyst, content, timeout, max_tokens, metrics=None, *, allo
         body["reasoning_effort"] = "none"
         # Some auto routers use a separate boolean at the routing layer.
         # Don't send this extension to a native endpoint or a rejecting route.
-        if (progressive and str(model).lower().startswith("auto/")
+        if ((progressive or stage=="choice") and str(model).lower().startswith("auto/")
                 and getattr(analyst, "_no_thinking_flag_for", None) != scope):
             body["enable_thinking"] = False
     if routes(analyst).get(stage) or deepseek:
@@ -103,11 +103,27 @@ def compact_request(analyst, content, timeout, max_tokens, metrics=None, *, allo
     # Negotiate each optional capability at most once. Never resubmit a
     # timeout, an interrupted response or a rate-limited request.
     no_flag = False
+    retried_empty = False
     seconds = timeout
     while True:
         try:
             answer = timed_request(analyst, body, seconds, stream=stream, receive=receive,
                                    progressive=progressive)
+        except ValueError as exc:
+            left = timeout - (time.monotonic()-start)
+            timer = _active.get()
+            review = stage=="rotation" and getattr(timer,"label",None)=="战斗复盘"
+            if ((stage != "choice" and not review) or retried_empty or not stream or left < 1
+                    or getattr(exc,"code",None) != "reasoning_only"):
+                raise
+            # A completed stream with no visible tokens is not a pick. Retry
+            # once, within the same deadline, without disabling future SSE.
+            retried_empty = True
+            seconds = left
+            body = dict(body, max_tokens=max(1536, max_tokens*2))
+            if metrics is not None:
+                metrics["reasoning_retry"] = True
+            continue
         except HTTPError as exc:
             left = timeout - (time.monotonic()-start)
             if left < 1 or exc.code not in (400, 405, 415, 422):

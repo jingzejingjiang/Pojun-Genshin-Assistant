@@ -43,3 +43,38 @@ def test_ready_counter_actor_keeps_field_instead_of_switching():
     for t in range(0, 250, 50):
         run.frame(t, False, slot=2, counter_actors=("乙",))
     assert run.keys == ["E"]
+
+
+def test_only_revisit_after_measured_timer_expires():
+    args = [[("甲","E",0), ("乙","E",0)], 0, ("乙",), {"乙":2}, 1, set(), set(), {},
+            {("乙","E"):2200}, {}]
+    assert ready_visit(*args, 2200) is None
+    assert ready_visit(*args, 2199, {("乙","E"):1000}) is None
+    assert ready_visit(*args, 2200, {("乙","E"):1000}) == 1
+
+
+def test_single_shield_can_be_tracked_between_two_visible_opponents():
+    shield = dict(shield_element="水", shield_percent=60, track_id=3)
+    assert bm.elemental_sample([dict(track_id=2),shield], 30) == (3,"水",30,60)
+    assert bm.elemental_sample([dict(shield,track_id=2),shield], 30) is None
+
+
+def test_manual_tip_is_weapon_aware():
+    from types import SimpleNamespace
+    from pojun.games.genshin_theater.element_response import counter_tip
+    state = SimpleNamespace(skill_ready=False,burst_ready=False)
+    assert "满蓄力" in counter_tip({"element":"火"}, ("希格雯",), ("希格雯",), 1, state)
+    state.burst_ready=True
+    assert "Q" in counter_tip({"element":"火"}, ("希格雯",), ("希格雯",), 1, state)
+
+
+def test_missing_guide_explains_only_actual_planned_buttons():
+    from pojun.games.genshin_theater.online_choice import _display_checked
+    from pojun.games.genshin_theater.manual_guide import GuidedRotation
+    keys = GuidedRotation(["希格雯 E","恰斯卡 E","恰斯卡 重击@9"], [])
+    source = list(keys)
+    context = dict(enemies=["深渊咏者·渊火"], team_plan=dict(primary="恰斯卡"))
+    result = _display_checked(keys, context)
+    assert list(result) == source
+    assert "希格雯 E" in result.guide[0] and "Q" not in "".join(result.guide)
+    assert "手动" in result.guide[1] and "恰斯卡" in result.guide[2]

@@ -330,7 +330,10 @@ class AsyncOverlayRuntime:
                     gap(time.monotonic(), lost=True)
                 diag = getattr(self.session, "diagnostics", None)
                 if diag is not None:
-                    diag.emit("runtime_error", reason=type(exc).__name__, message=str(exc)[:120])
+                    import traceback
+                    trace = traceback.extract_tb(exc.__traceback__, limit=-8)
+                    diag.emit("runtime_error", reason=type(exc).__name__, message=str(exc)[:120],
+                              frames=[f"{row.name}@{row.lineno}" for row in trace])
                 if self.on_error is not None:
                     self.on_error(exc)
             elapsed = time.monotonic() - t0

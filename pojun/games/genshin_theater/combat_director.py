@@ -316,7 +316,8 @@ class CombatDirector:
         self._scope = scope
         from .strategy_reference import strategy_conditions
         self._rules = strategy_conditions(list(names))
-        from .element_response import counters
+        from .element_response import counters, target_event
+        self._event = target_event(context.get("enemies"), names)
         self._counters = counters(context.get("enemies"), names)
         self.log.emit("combat_bind",team=names,act=context.get("act"),conditions=bool(self._rules))
 
@@ -555,9 +556,15 @@ class CombatDirector:
         reading = self.meter.feedback(now) if ready and verified else {}
         if not isinstance(reading, dict):
             reading = {}
+        event = {}
+        seen = False
         if ready:
             from .request_time import route_model
             self.bind(names, context, route_model(analyst,"rotation"))
+            event = getattr(self, "_event", {})
+            track = getattr(self.meter, "track_target", None)
+            if track:
+                seen = track(event.get("label", ""), now) is True and verified
             self.report.simulation = context.get("simulation")
             checks = dict(self.observer.observe(frame,snapshot,now))
             for field in ("shield_state", "shield_percent", "manual_override", "counter_actors"):
@@ -572,6 +579,8 @@ class CombatDirector:
                 if reading.get("shield_percent") is not None:
                     checks["shield_percent"] = reading["shield_percent"]
             checks.pop("target_hp", None)
+            if seen and event.get("actors") and not checks.get("counter_actors") and checks.get("shield_state")!="present":
+                checks.update(counter_actors=event["actors"], target_event=event["label"])
             target_hp = single_target_hp(reading)
             if target_hp is not None:
                 checks["target_hp"] = target_hp
@@ -675,4 +684,20 @@ class CombatDirector:
                 objective = self.meter.objective_snapshot(now) if hasattr(self.meter, "objective_snapshot") else {}
                 stage_left = objective.get("stage_remaining_s") if isinstance(objective, dict) else None
                 self._review(analyst,names,context,now,stage_left if type(stage_left) is int else left)
+        if event and verified:
+            label = event.get("label")
+            actors = event.get("actors", ())
+            slots = "/".join(f"{names.index(n)+1}号{n}" for n in actors)
+            lead = (("" if seen else "见") + label + " · " + (slots or "缺对应元素") + " · ") if label else ""
+            cue["counter_tip"] = lead + event["cue"]
+        if (ready and checks.get("counter_actors") and not checks.get("target_event")
+                and reading.get("element_bar") and not checks.get("manual_override")
+                and not checks.get("buttons_dim") and not checks.get("flight_controls")
+                and not checks.get("settling") and not cue.get("in_progress")):
+            from .element_response import counter_tip
+            tip = counter_tip(reading["element_bar"], checks["counter_actors"], names, active, snapshot)
+            if not auto or not auto.requested:
+                cue.update(summary=tip, steps=[], active=-1, manual_counter=True)
+            else:
+                cue["counter_tip"] = tip
         return cue

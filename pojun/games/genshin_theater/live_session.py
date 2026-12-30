@@ -49,7 +49,7 @@ from .account_store import (
 )
 from .adapter import GenshinTheaterAdapter
 from .act_result import ActResult
-from .event_reader import read_event_screen
+from .event_reader import read_event_screen, blessing_changes
 from .partner_reader import read_partner_detail
 from .partner_choice import card_label, read_partner_choice
 from .combat_coach import CombatCoach
@@ -353,6 +353,8 @@ class LiveTheaterSession:
         self._planning_roster = []
         self._detail_roster = None
         self._event_data = None
+        self._pending_partners = None
+        self._buff_history = []
         self._event_tiles = {}
         self._event_roster = None
         self._event_candidate = None
@@ -610,6 +612,8 @@ class LiveTheaterSession:
         self._boss_preview = []
         self._last_confirm = self._last_result = self._detail_roster = None
         self._event_data = self._locked_view = self._team_reading = None
+        self._buff_history = []
+        self._pending_partners = None
         self._pending = self._queued_menu = self._resume_plan = None
         self._act_key = self._observed_act = self._observed_miss = None
         self._event_tiles.clear()
@@ -1390,6 +1394,8 @@ class LiveTheaterSession:
                 # Once slots are locked, never ask for a second squad on the
                 # critical path. Keep the same cache identity and main benchmark.
                 query = dict(context,simulate_candidates=True) if compare and not self._selected else context
+                if not world and getattr(self,"_buff_history",None):
+                    query = dict(query,inferred_blessing_cards=list(self._buff_history))
                 reference = None
                 if prebattle and self.rotation_memory:
                     try:
@@ -1423,6 +1429,7 @@ class LiveTheaterSession:
                                             else str(exc)[:36] if isinstance(exc, GatewayResponseError)
                                             else "在线手法超时 · F9 重试" if isinstance(exc,TimeoutError)
                                             or isinstance(getattr(exc,"reason",None),TimeoutError)
+                                            else "Q 条件或动作无效 · F9 重试" if isinstance(exc,ValueError) and "Q授权" in str(exc)
                                             else "在线手法未通过校验 · F9 重试" if isinstance(exc,ValueError)
                                             else "在线手法请求失败 · F9 重试")
                     self._last_screen_ocr_ms = -1e9
@@ -1772,6 +1779,9 @@ class LiveTheaterSession:
                                       self.analyst,progress,live=not self.config.blocking_analysis)
             if cue.get("review_applied"):
                 self._remember_review(party, now)
+            if (self._rotation_error and len(party) == 4 and not cue.get("manual_counter")
+                    and not self._coach.has_rotation(list(party.values()))):
+                cue["summary"] = self._rotation_error
             if not self.config.blocking_analysis:
                 self._log_combat_frame(snapshot, party, cue, now, verified)
                 self._sample_combat(frame, snapshot, party, cue, now, progress)
@@ -1783,10 +1793,10 @@ class LiveTheaterSession:
                 missing = "、".join(str(i) for i in range(1,5) if i not in party)
                 summary = f"已认 {len(party)}/4 · 复核 {missing} 号位"
                 self.diagnostics.emit("party_partial", slots=sorted(party), missing=missing)
-            if self._rotation_error and len(party) == 4 and not self._coach.has_rotation(list(party.values())):
-                summary = self._rotation_error
             if pending and pending.stage_label in ("截图识别", "在线错误"):
                 summary = pending.summary
+            if cue.get("counter_tip"):
+                progress = cue["counter_tip"] + " · " + progress
             panel = self._coach.upcoming(party, now, snapshot.active_slot, cue)
             if panel:
                 mode = "手动接管"
@@ -2037,6 +2047,12 @@ class LiveTheaterSession:
                 battle["enemies"] = read_monsters(frame_copy, kind)
                 if not team_page and self._event_data and self._event_data.get("act"):
                     battle["act"] = self._event_data["act"]
+                if self._event_data and self._event_data.get("act")==battle.get("act"):
+                    for field in ("blessing_level","blessing_levels"):
+                        if self._event_data.get(field) is not None and battle.get(field) is None:
+                            battle[field] = self._event_data[field]
+                if self._buff_history:
+                    battle["inferred_blessing_cards"] = list(self._buff_history)
                 previous = self._battle_context
                 if (team_page and self._last_screen_type == "battle_team" and
                         previous.get("act") == battle.get("act") and previous.get("enemies")
@@ -2081,7 +2097,8 @@ class LiveTheaterSession:
                     available = self._remember_roster(available, detail=not team_page)
                 facts = dict(battle, available=available, **self._read_builds(available,battle=True))
                 for k in ("act","title","objective","star_challenge","star_seconds","stage_effect","advantage",
-                          "enemies","enemy_level","enemy_state","blessing_effect","blessing_level","blessing_levels"):
+                          "enemies","enemy_level","enemy_state","blessing_effect","blessing_level","blessing_levels",
+                          "inferred_blessing_cards"):
                     if self._battle_context.get(k):
                         facts[k] = self._battle_context[k]
                 if "missed_challenge" in self._battle_context:
@@ -2209,13 +2226,24 @@ class LiveTheaterSession:
                             and all(c["name"] and c["level"] for c in cards)
                             and len({c["name"] for c in cards}) == len(cards)):
                         pool = {c["name"]:c for c in [*available,*cards] if c.get("name")}
+                        if settlement:
+                            self._pending_partners = ([c["name"] for c in cards], None)
+                        else:
+                            self._pending_partners = ([c["name"] for c in cards], (self._event_data or {}).get("act"))
+                        context = {}
+                        if not settlement and self._event_data:
+                            context = {k:self._event_data[k] for k in ("act","blessing_level","blessing_levels")
+                                       if k in self._event_data}
+                        if self._buff_history:
+                            context["inferred_blessing_cards"] = list(self._buff_history)
                         step = self._online.submit(title, dict(options=cards, available=[c for c in available if c.get("name")],
-                                                               **self._read_builds(pool)),
+                                                               **context, **self._read_builds(pool)),
                                                    [card_label(c) for c in cards], pill, partner, force)
                         if not settlement and self._online.key and self._online.key[1] == title:
                             from .partner_choice import choice_samples
-                            self._partner_samples = (self._online.key, len(cards),
-                                choice_samples(frame_copy, len(cards)), (self._uid, self._good_mtime))
+                            slots = choice.get("slots", len(cards))
+                            self._partner_samples = (self._online.key, slots,
+                                choice_samples(frame_copy, slots), (self._uid, self._good_mtime))
                         return
                     self.diagnostics.emit("incomplete", scene=title, reason=tip, readings=choice)
                     if (self._online.key and not force and self._last_step.partner
@@ -2283,13 +2311,17 @@ class LiveTheaterSession:
                     self._event_candidate = None
                     self._observe_event_progress(events, time.monotonic()*1000)
                     changed = events != self._event_data or self._last_screen_type != "card_select"
-                    self._event_data = events
+                    if self._event_data and (events.get("act") or 0)>0 and events["act"]<(self._event_data.get("act") or 0):
+                        self._buff_history = []
+                    if increase := blessing_changes(self._event_data,events):
+                        if increase not in self._buff_history:
+                            self._buff_history.append(increase)
                     self._last_screen_type = "card_select"
                     if not changed and not force and not self._event_retry:
                         return
                     self._theater_until = time.monotonic() * 1000 + 600000
                     costs = events.get("costs", [])
-                    if None in costs or events.get("act") is None:
+                    if None in costs or len(costs)!=len(events["options"]) or events.get("act") is None:
                         self.diagnostics.emit("partial", scene="选卡", readings=events, reason="幕次或花费缺失")
                         if not force and changed and not self._event_retry:
                             self._event_retry = True
@@ -2299,6 +2331,9 @@ class LiveTheaterSession:
                                                 detail="  ".join(events["options"]), source="在线规划",
                                                 stage_label="选卡")
                             return
+                        self._event_retry = False
+                        return
+                    self._event_data = events
                     self._event_retry = False
                     preview = read_monsters(frame_copy, "boss_preview")
                     if any(preview):
@@ -2310,6 +2345,20 @@ class LiveTheaterSession:
                         pill += f" · 花 {events['flowers']}"
                     facts = dict(options=events["options"], enemies=enemies, costs=costs, act=events.get("act"),
                                  flowers=events.get("flowers"), last_seen_available=self._opening)
+                    for field in ("blessing_level","blessing_levels"):
+                        if field in events:
+                            facts[field] = events[field]
+                    pending = getattr(self, "_pending_partners", None)
+                    if pending:
+                        candidates, act = pending
+                        if act not in (None,events.get("act")) or set(candidates).intersection(self._opening):
+                            self._pending_partners = None
+                        else:
+                            facts["unconfirmed_recruit_options"] = candidates
+                            self._pending_partners = candidates, events.get("act")
+                    facts["planned_final_act"] = self.config.max_act
+                    if self._buff_history:
+                        facts["inferred_blessing_cards"] = list(self._buff_history)
                     self.diagnostics.emit("event_ocr", scene="选卡", facts=facts,
                                           elapsed_ms=round((time.monotonic()-started)*1000))
                     step = self._online.submit("选卡", facts, labels, pill,
@@ -2398,6 +2447,8 @@ class LiveTheaterSession:
                 self._planning_roster = []
                 self._detail_roster = None
                 self._event_data = None
+                self._pending_partners = None
+                self._buff_history = []
                 self._event_tiles.clear()
                 self._event_roster = None
                 self._last_result = None
@@ -2641,22 +2692,26 @@ class LiveTheaterSession:
                     self._log_live(f"vision_roster n={len(ocr_chars)} visible={len(fast_names)} ms={(time.monotonic()-started)*1000:.0f}")
             elif state == "arcana_challenge":
                 self._last_screen_type = "arcana_challenge"
+                viewing = "月谕圣牌" in (header_text or "")
+                title = "月谕圣牌" if viewing else "圣牌挑战"
+                guidance = ("核对已抽圣牌与效果 · 按画面确认" if viewing else
+                            "进终幕前核对未完成挑战 · 预留四人活力")
                 self._log_live(
                     f"scene_gate_state=arcana_challenge uid={uid_txt} header={header_text!r} card_ocr=skipped"
                 )
                 step = LiveStep(
                     in_combat=False,
                     brain="planning",
-                    summary=f"圣牌挑战 · {elem_txt} · 完成后可抽取月谕圣牌",
+                    summary=f"{title} · {guidance}",
                     detail=(
-                        f"• 当前界面：圣牌挑战 · UID {uid_txt}\n"
-                        f"• 标题识别：{header_text or '圣牌挑战'}\n"
-                        "• 已互斥跳过选卡 OCR。"
+                        f"• 当前界面：{title} · UID {uid_txt}\n"
+                        f"• 标题识别：{header_text or title}\n"
+                        f"• {guidance}"
                     ),
                     source="gate",
                     uid=self._uid,
                     uid_locked=bool(self._uid),
-                    stage_label="圣牌挑战",
+                    stage_label=title,
                 )
             elif state == "summary":
                 self._last_screen_type = "summary"

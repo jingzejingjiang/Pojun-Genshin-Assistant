@@ -106,8 +106,16 @@ def _price_row(frame, layout):
     mask = ((blue-g > 45) & (blue > 130) & (blue-r > 30)).astype("uint8")
     marks = sorted(float(x+w/2+24) for x,y,w,h,size in cv2.connectedComponentsWithStats(mask)[2][1:]
                    if 18 <= w <= 34 and 17 <= h <= 32 and 13 <= y+h/2 <= 29 and size >= 180)
+    pitch = 345
+    if 4 <= len(marks) <= 8:
+        # Animated art in a side portal can add another purple component.
+        # Accept only a unique, full set of four regularly spaced rose marks.
+        from itertools import combinations
+        rows = [list(row) for row in combinations(marks,4)
+                if all(abs(x-row[0]-i*pitch)<12 for i,x in enumerate(row))]
+        if len(rows)==1:
+            marks = rows[0]
     if 2 <= len(marks) <= 4:
-        pitch = 345
         indices = [round((x-marks[0])/pitch) for x in marks]
         origin = float(np.median([x-i*pitch for x,i in zip(marks,indices)]))
         if (len(set(indices)) == len(indices) and indices[-1] < 4
@@ -143,6 +151,10 @@ def _price_row(frame, layout):
     return []
 
 
+def _blessing_boxes(layout):
+    return [layout.map_ref(x-32,83,x+36,119) for x in (707,899,1091,1283)]
+
+
 def _field_events(frame, layout, centers, ocr):
     boxes = [layout.map_ref(x-103, 679, x+103, 716) for x in centers]
     # Keep the sign but exclude the purple rose. Its left edge can otherwise
@@ -150,12 +162,18 @@ def _field_events(frame, layout, centers, ocr):
     boxes += [layout.map_ref(x-8, 635, x+58, 670) for x in centers]
     boxes += [layout.map_ref(925, 882, 995, 918),
               layout.map_ref(1639, 81, 1699, 122, anchor="top_right")]
+    extra = {}
     if getattr(ocr, "_custom_fn", None) is not None:
         texts = [ocr.read_crop(frame.crop(b.as_tuple())) for b in boxes]
     else:
         from .battle_detail import _recognize as parallel_lines
         strips = [_text_strip(frame, b) for b in boxes]
-        result = parallel_lines(ocr, strips)
+        ranks = [_text_strip(frame, b) for b in _blessing_boxes(layout)]
+        result = parallel_lines(ocr, strips + ranks)
+        levels = [re.fullmatch(r"Lv\.?([0-9]{1,2})",result.get(s,"").replace(" ",""),re.I) for s in ranks]
+        if all(levels):
+            total, *tracks = [int(m[1]) for m in levels]
+            extra.update(blessing_level=total, blessing_levels=tracks)
         texts = [result.get(s, "") for s in strips]
     texts = [re.sub(r"\s+", "", s).strip("、，。|,.") for s in texts]
     n = len(centers)
@@ -179,7 +197,7 @@ def _field_events(frame, layout, centers, ocr):
         return None
     return {"options": options, "act": act, "costs": costs,
             "flowers": int(texts[-1]) if re.fullmatch(r"\d{1,5}", texts[-1]) else None,
-            "header": texts[-2], "backend": "local-event-batch"}
+            "header": texts[-2], "backend": "local-event-batch", **extra}
 
 
 def _width_anchored_layout(frame: Image.Image, layout: ResolutionAdapter):
@@ -222,6 +240,7 @@ def visible_events(frame, layout, ocr, cache, force=False):
     if not centers:
         return None
     regions = [layout.map_ref(x-116, 535, x+116, 716) for x in centers]
+    regions += _blessing_boxes(layout)
     regions += [layout.map_ref(925,882,995,918),layout.map_ref(1639,81,1699,122,anchor="top_right")]
     tiles = [frame.crop(r.as_tuple()).convert("L") for r in regions]
     old = cache.get("tiles", ())
@@ -244,6 +263,28 @@ def visible_events(frame, layout, ocr, cache, force=False):
     return result
 
 
+def blessing_changes(previous, current):
+    """Infer a purchase only when both the balance and one branch agree."""
+    if not previous or not current.get("act") or previous.get("act") != current["act"]:
+        return None
+    a,b = previous.get("blessing_levels"),current.get("blessing_levels")
+    if not a or not b or len(a)!=len(b) or not all(type(x) is int for x in [*a,*b]):
+        return None
+    delta = [y-x for x,y in zip(a,b)]
+    if delta.count(1)!=1 or sum(abs(x) for x in delta)!=1:
+        return None
+    if any(type(s.get("flowers")) is not int for s in (previous,current)):
+        return None
+    change = current["flowers"] - previous["flowers"]
+    if change>=0:
+        return None
+    options = [label for label,cost in zip(previous.get("options",[]),previous.get("costs",[]))
+               if cost==change and label not in current.get("options",[]) and "·" in label
+               and not label.startswith(("伙伴","战斗"))]
+    if len(options)==1:
+        return dict(branch=delta.index(1)+1,level=b[delta.index(1)],card=options[0])
+
+
 def needs_event_recheck(previous, current):
     """A noisy single field is not yet a new decision. Entire new pages pass immediately."""
     if not previous or previous.get("act") != current.get("act"):
@@ -252,7 +293,7 @@ def needs_event_recheck(previous, current):
     if len(new) != len(old):
         return len(new) < len(old)
     if new == old:
-        return any(previous.get(k) != current.get(k) for k in ("costs","flowers","enemies"))
+        return any(previous.get(k) != current.get(k) for k in ("costs","flowers","enemies","blessing_level","blessing_levels"))
     if any(previous.get(k) != current.get(k) for k in ("costs","enemies")):
         return False
     return sum(a!=b for a,b in zip(old,new)) == 1

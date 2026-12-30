@@ -175,6 +175,30 @@ def _parse(keys, names, members):
     return steps
 
 
+def on_hit_windows(team, steps):
+    """Bind only explicitly planned taps to reviewed, team-dependent on-hit skills."""
+    try:
+        names, elements, rules, _, resources, _ = _inputs(CATALOG.stat().st_mtime_ns, RULES.stat().st_mtime_ns)
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+    members = {names.get(_normal(name)) for name in team}
+    windows = {}
+    for i,(name,move,_) in enumerate(steps):
+        actor = names.get(_normal(name))
+        if move!="E" or resources.get(actor,{}).get("kind")!="on_hit":
+            continue
+        for rule in rules:
+            hits, frame = rule.get("min_hits"), rule.get("hit_frame")
+            if (rule["actor"]!=actor or rule["trigger"]!=move or not hits or not frame
+                    or "普攻" not in rule.get("requires",()) or i+hits>=len(steps)):
+                continue
+            if _inspect(rule,members,elements,[(actor,move,0)]) is None:
+                continue
+            if all(a==name and k=="普攻" and not seconds for a,k,seconds in steps[i+1:i+1+hits]):
+                windows[i] = (hits,frame*1000/60)
+    return windows
+
+
 def _inspect(rule, members, elements, steps):
     actor = rule["actor"]
     if actor not in members:

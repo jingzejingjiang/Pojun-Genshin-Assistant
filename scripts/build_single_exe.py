@@ -122,4 +122,4 @@ if __name__ == "__main__":
     parser.add_argument("--site", type=Path, help="Prepared dependency-only pip target for local tests")
     parser.add_argument("--sdk", type=Path, help="Cached WebView2 NuGet archive")
     args = parser.parse_args()
-    run(Path(tempfile.mkdtemp(prefix="pj-")), args.site, args.sdk)
+    run(Path(tempfile.mkdtemp(prefix="pj-")).resolve(), args.site, args.sdk)

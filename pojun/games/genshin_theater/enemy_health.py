@@ -60,11 +60,26 @@ def _measure(frame, x, y, w, h):
         return None
 
     # The level text is centered on the whole track, independently of fill.
-    # Find a compact run of neutral, light glyphs directly above the bar.
+    # The level can be light gray or green. Keep chromatic text separate
+    # from gray scenery when measuring the centered glyph run.
     label = roi[:row-max(1, h//6), :, :].astype(np.int16)
     lo = label.min(axis=2)
     hi = label.max(axis=2)
-    ink = (lo > 171) & (hi < 238) & (hi - lo < 28)
+    neutral = (lo > 171) & (hi < 238) & (hi - lo < 28)
+    r, g, b = label.transpose(2,0,1)
+    green = ((g >= 159) & (g <= 238) & (r >= 85) & (b >= 55)
+             & (g-r >= 30) & (g-r <= 104) & (g-b >= 47) & (g-b <= 143))
+    for ink in (neutral, green):
+        measured = _from_label(ink, h, left, fill, roi, row, middle, core, x, y)
+        if measured is not None:
+            return measured
+    return None
+
+
+def _from_label(ink, h, left, fill, roi, row, middle, core, x, y):
+    import cv2
+    import numpy as np
+
     dense = (ink.sum(axis=0) >= max(2, h*.22)).astype(np.uint8)
     kernel = np.ones((1, max(3, round(1.34*h) | 1)), np.uint8)
     line = cv2.morphologyEx(dense[None], cv2.MORPH_CLOSE, kernel)[0]
