@@ -68,6 +68,9 @@ def _make_synthetic_combat_frame(
         for k in range(3):
             x0 = l + 2 + k * 7
             draw.rectangle((x0, t + 2, min(r - 1, x0 + 3), max(t + 4, b - 2)), fill=(255, 255, 255))
+    else:
+        ql, qt, qr, qb = hud.q_icon_rect.to_pixels(width, height)
+        draw.ellipse((ql, qt, qr, qb), fill=(40, 210, 255))
 
     if boss_hp is not None:
         l, t, r, b = hud.boss_hp_bar_rect.to_pixels(width, height)
