@@ -120,15 +120,39 @@ class LiveTheaterProgress:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "LiveTheaterProgress":
+        def _safe_int(val: Any, default: int) -> int:
+            if isinstance(val, bool):
+                return default
+            try:
+                return int(val)
+            except (TypeError, ValueError):
+                return default
+
+        raw_vigor = data.get("vigor_map")
+        vigor_map: dict[str, int] = {}
+        if isinstance(raw_vigor, dict):
+            for k, v in raw_vigor.items():
+                if isinstance(v, bool):
+                    continue
+                try:
+                    vigor_map[str(k)] = max(0, int(v))
+                except (TypeError, ValueError):
+                    continue
+
+        raw_blessings = data.get("active_blessings")
+        raw_caches = data.get("mystery_caches")
+        max_act = max(1, _safe_int(data.get("max_act"), 10))
+        current_act = max(1, min(max_act, _safe_int(data.get("current_act"), 1)))
+        fantasia_flowers = max(0, _safe_int(data.get("fantasia_flowers"), 160))
         return cls(
             uid=str(data.get("uid", "")),
             season_id=str(data.get("season_id", "")),
-            current_act=int(data.get("current_act", 1)),
-            max_act=int(data.get("max_act", 10)),
-            fantasia_flowers=int(data.get("fantasia_flowers", 160)),
-            vigor_map={str(k): int(v) for k, v in (data.get("vigor_map") or {}).items()},
-            active_blessings=[str(x) for x in data.get("active_blessings", [])],
-            mystery_caches=[str(x) for x in data.get("mystery_caches", [])],
+            current_act=current_act,
+            max_act=max_act,
+            fantasia_flowers=fantasia_flowers,
+            vigor_map=vigor_map,
+            active_blessings=[str(x) for x in raw_blessings] if isinstance(raw_blessings, list) else [],
+            mystery_caches=[str(x) for x in raw_caches] if isinstance(raw_caches, list) else [],
             updated_at=str(data.get("updated_at", "")),
         )
 
@@ -509,7 +533,7 @@ class AccountStore(GameAccountStore):
                 for row in conn.execute(
                     "SELECT char_key, level, constellation, ascension, "
                     "talent_auto, talent_skill, talent_burst, element "
-                    "FROM characters WHERE uid=?",
+                    "FROM characters WHERE uid=? ORDER BY char_key ASC",
                     (uid_clean,),
                 ).fetchall():
                     detailed_chars[str(row["char_key"])] = row

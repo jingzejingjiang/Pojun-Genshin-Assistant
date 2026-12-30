@@ -126,7 +126,8 @@ def hamming_distance(h1: int, h2: int) -> int:
 def _mean_std_stats(crop: Image.Image) -> list[float]:
     """Fast C-backed 9-dim ROI signature (zero slow per-pixel Python tuple loops)."""
     # Resize to tiny 8x8 once (64 pixels max) — identical distribution, ~4x faster
-    tiny = crop.resize((8, 8), Image.Resampling.NEAREST)
+    rgb = crop if crop.mode == "RGB" else crop.convert("RGB")
+    tiny = rgb.resize((8, 8), Image.Resampling.NEAREST)
     data = tiny.tobytes()
     n = len(data) // 3
     if n == 0:
@@ -314,11 +315,25 @@ class FastHudAnalyzer:
         best_slot: int | None = None
         best_score = -1.0
 
+        def _is_flat(data: bytes) -> bool:
+            n = len(data) // 3
+            if n == 0:
+                return True
+            lo = 255.0
+            hi = 0.0
+            for i in range(0, len(data), 3):
+                lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]
+                if lum < lo:
+                    lo = lum
+                if lum > hi:
+                    hi = lum
+            return (hi - lo) < 8.0
+
         for idx, box in enumerate(self.calibration.party_slots, start=1):
             crop = canvas.crop(box.to_pixels(w, h)).resize((8, 4), Image.Resampling.NEAREST)
             data = crop.tobytes()
             n = len(data) // 3
-            if n == 0:
+            if n == 0 or _is_flat(data):
                 slots.append(PartySlotState(slot=idx, active_score=0.0, burst_ready=False))
                 continue
             sum_l = 0.0
@@ -353,7 +368,7 @@ class FastHudAnalyzer:
             crop = canvas.crop(box.to_pixels(w, h)).resize((6, 6), Image.Resampling.NEAREST)
             data = crop.tobytes()
             n = len(data) // 3
-            if n == 0:
+            if n == 0 or _is_flat(data):
                 return False
             bright = 0
             for i in range(0, len(data), 3):

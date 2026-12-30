@@ -381,7 +381,10 @@ def merge_inventory(base, incoming):
             if index < len(entries):
                 # A present GOOD row with no location is unequipped. Retain
                 # items absent from the batch, never their previous owner here.
-                entries[index] = {**entries[index], "location": "", **item}
+                merged_item = {**entries[index], "location": "", **item}
+                if group == "artifacts" and "unactivatedSubstats" not in item:
+                    merged_item.pop("unactivatedSubstats", None)
+                entries[index] = merged_item
             else:
                 entries.append(item)
     return base

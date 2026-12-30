@@ -49,7 +49,7 @@ class PartyReader:
         if now - self._last < (2800 if len(complete) == 4 else 210):
             return
         w, h = frame.size
-        if w < 640 or not self._busy.acquire(False):
+        if w < 640 or h < 360 or not self._busy.acquire(False):
             return
         self._last = now
         # Active names shift vertically. A tight right-aligned strip also
@@ -77,10 +77,16 @@ class PartyReader:
             for l,r,top,bottom in ((2185,2357,-22,22),(2200,2322,-11,29),(2240,2322,-18,25)):
                 if state is not self._state:
                     return
-                crops = {i:frame.crop((round(w*l/2560), round(h*(cy+top)/1440)+dy,
-                                       round(w*r/2560), round(h*(cy+bottom)/1440)+dy))
-                         for i,cy in enumerate((357,479,600,722),1)
-                         if i not in seen and i not in portraits}
+                crops = {}
+                for i, cy in enumerate((357, 479, 600, 722), 1):
+                    if i in seen or i in portraits:
+                        continue
+                    x1 = max(0, min(w - 1, round(w * l / 2560)))
+                    y1 = max(0, min(h - 1, round(h * (cy + top) / 1440) + dy))
+                    x2 = max(x1 + 1, min(w, round(w * r / 2560)))
+                    y2 = max(y1 + 1, min(h, round(h * (cy + bottom) / 1440) + dy))
+                    if x2 > x1 and y2 > y1:
+                        crops[i] = frame.crop((x1, y1, x2, y2))
                 if not crops:
                     break
                 strips = [(c.width,c.height,c.convert("RGB").tobytes()) for c in crops.values()]

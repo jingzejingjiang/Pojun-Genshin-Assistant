@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import uuid
@@ -215,9 +216,19 @@ def _prepare(data, uid, status, path, inventory, write):
         return _result("unchanged", dest, payload)
     # A partially written file has no .json extension and cannot be auto-imported.
     temp = folder / f".{uuid.uuid4().hex}.tmp"
-    with temp.open("xb") as stream:
-        stream.write(raw)
-    temp.rename(dest)
+    try:
+        with temp.open("xb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp, dest)
+    except Exception:
+        if temp.exists():
+            try:
+                temp.unlink()
+            except OSError:
+                pass
+        raise
     return _result("generated", dest, payload)
 
 

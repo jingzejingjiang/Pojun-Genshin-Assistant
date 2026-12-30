@@ -272,11 +272,19 @@ def inventory_roles(payload, resolve_role=None):
 
     owned = {role(c["key"]) for c in payload["characters"]}
     # Same roster cutoff as AccountStore. Lower levels remain in GOOD.
-    eligible = {role(c["key"]) for c in payload["characters"] if c["level"] >= 70}
+    eligible = {
+        role(c["key"])
+        for c in payload["characters"]
+        if isinstance(c.get("level"), (int, float))
+        and not isinstance(c.get("level"), bool)
+        and c["level"] >= 70
+    }
     weapons = {role(w.get("location")) for w in payload["weapons"]}
     slots = defaultdict(set)
     for artifact in payload["artifacts"]:
-        slots[role(artifact.get("location"))].add(artifact["slotKey"])
+        slot_key = artifact.get("slotKey")
+        if slot_key:
+            slots[role(artifact.get("location"))].add(slot_key)
     expected = {"flower", "plume", "sands", "goblet", "circlet"}
     return owned, eligible, {c for c in eligible & weapons if slots[c] == expected}
 

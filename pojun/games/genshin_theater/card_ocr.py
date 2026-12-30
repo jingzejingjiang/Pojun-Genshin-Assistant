@@ -62,13 +62,11 @@ def bucket_ocr_crop(img: Image.Image, target_height: int = 48) -> Image.Image:
 
 
 def _scale_rect(rect: Rect, width: int, height: int) -> tuple[int, int, int, int]:
-    sx = width / 1920.0
-    sy = height / 1080.0
-    x1 = max(0, int(round(rect.x * sx)))
-    y1 = max(0, int(round(rect.y * sy)))
-    x2 = min(width, int(round((rect.x + rect.w) * sx)))
-    y2 = min(height, int(round((rect.y + rect.h) * sy)))
-    return (x1, y1, max(x1 + 1, x2), max(y1 + 1, y2))
+    from ...core.resolution_adapter import ResolutionAdapter
+
+    return ResolutionAdapter(width, height).map_ref(
+        rect.x, rect.y, rect.x + rect.w, rect.y + rect.h, anchor="center"
+    ).as_tuple()
 
 
 def detect_card_screen_heuristic(rgb_image: Image.Image) -> bool:
@@ -82,7 +80,7 @@ def detect_card_screen_heuristic(rgb_image: Image.Image) -> bool:
     w, h = rgb_image.size
     if w < 640 or h < 360:
         return False
-    small = rgb_image.resize((96, 54), Image.Resampling.BILINEAR)
+    small = rgb_image.convert("RGB").resize((96, 54), Image.Resampling.BILINEAR)
     px = small.load()
 
     def _luma(x: int, y: int) -> float:

@@ -82,17 +82,23 @@ def detect_verdant_dew_shift_px(
     w, h = img.size
     sx = w / CANONICAL_WIDTH
     sy = h / CANONICAL_HEIGHT
+    rgb = img if img.mode == "RGB" else img.convert("RGB")
     white_hits = 0
     for badge in hud.avatar_index_badges:
         left, top, _, _ = badge.to_pixels(w, h)
         qx = max(0, min(w - 1, int(round(left + 2 * sx))))
         qy = max(0, min(h - 1, int(round(top - 5 * sy))))
-        pixel = img.getpixel((qx, qy))
-        if isinstance(pixel, tuple):
-            r, g, b = pixel[0], pixel[1], pixel[2]
-        else:
-            r = g = b = pixel
-        if r >= 252 and g >= 252 and b >= 252:
+        # Sample a 3x3 neighborhood to tolerate 1px jitter / JPEG ringing.
+        found = False
+        for ny in range(max(0, qy - 1), min(h, qy + 2)):
+            for nx in range(max(0, qx - 1), min(w, qx + 2)):
+                r, g, b = rgb.getpixel((nx, ny))
+                if r >= 245 and g >= 245 and b >= 245:
+                    found = True
+                    break
+            if found:
+                break
+        if found:
             white_hits += 1
     return -14 if white_hits >= 3 else 0
 
@@ -213,12 +219,15 @@ def _icon_signals(icon: Image.Image) -> tuple[float, float, float]:
 
 def detect_burst_ready(img: Image.Image, hud: GenshinHudGeometry) -> bool:
     # A dim, empty burst button also has zero countdown components. Require
-    # elemental colour behind the glyph when the ability UI is visible.
+    # elemental colour behind the glyph when the ability UI is visible, and
+    # reject flat dark/uniform frames (e.g. loading black screens).
     q_color, q_glyph, _ = _icon_signals(crop_relative(img, hud.q_icon_rect))
     _, e_glyph, _ = _icon_signals(crop_relative(img, hud.e_icon_rect))
     if max(e_glyph, q_glyph) > 0.045:
         if q_color < 0.42 or q_glyph < 0.05:
             return False
+    elif q_color < 0.15:
+        return False
     return detect_skill_ready_cc(img, hud.q_ready_probe_rect)
 
 
@@ -252,13 +261,21 @@ def scan_boss_hp_ratio(
     w, h = crop.size
     if w < 16 or h < 1:
         return None
-    mid_y = h // 2
     px = crop.load()
+    # Evaluate a vertical band instead of a single mid_y row so 1px scanline
+    # dropouts or minor vertical jitter do not erase the health bar.
+    min_rows = 1 if h < 3 else 2
     start = None
     last = -1
     for x in range(w):
-        r, g, b = px[x, mid_y]
-        if r >= 170 and g <= 95 and b <= 95 and (r - g) >= 85:
+        hits = 0
+        for y in range(h):
+            r, g, b = px[x, y]
+            if r >= 150 and g <= 105 and b <= 105 and (r - g) >= 75:
+                hits += 1
+                if hits >= min_rows:
+                    break
+        if hits >= min_rows:
             if start is None:
                 start = x
             last = x

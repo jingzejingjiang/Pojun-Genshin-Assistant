@@ -15,6 +15,7 @@ good_importer.py — 零硬编码的 GOOD.json (v2 / v3) 解析、校验与 SQLi
 from __future__ import annotations
 
 import json
+import math
 import re
 import sqlite3
 from dataclasses import dataclass, field
@@ -336,7 +337,10 @@ def _as_float(value: Any) -> Optional[float]:
     if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
-        return float(value)
+        val = float(value)
+        if not math.isfinite(val):
+            return None
+        return val
     return None
 
 
@@ -666,6 +670,11 @@ def parse_good_payload(
         loc_key, loc_zh, _, _ = active_resolver.resolve("characters", loc_raw) if loc_raw else ("", "", "", True)
 
         total_rolls = _as_int(item.get("totalRolls"))
+        if total_rolls is not None and total_rolls < 0:
+            issues.append(
+                ValidationIssue("error", f"{path}.totalRolls", f"totalRolls 不能为负数: {total_rolls}")
+            )
+            total_rolls = None
         check_location(loc_key, slot_key, path)
         result.artifacts.append(
             ParsedArtifact(
