@@ -612,6 +612,9 @@ class CombatCoach:
         self._cycle = 1
         self._deferred_count = 0
         self._failed_steps = set()
+        self._rejected_until = {}
+        self._tap_receipt = None
+        self._cast_events = []
         self._required = {}
         self._confirmed_setup = set()
         self._on_hit = {}
@@ -664,6 +667,7 @@ class CombatCoach:
         self._charge_interrupted = False
         self._unknown_since = None
         self._issued = False
+        self._cd_probe_start = None
         self._pressed_at = None
         self._released_charge = None
         self._finish_until = None
@@ -985,9 +989,11 @@ class CombatCoach:
                 and self._unavailable_until.get(pair, 0) <= now
                 and now - self._visible_cd.get(pair, -1e9) >= 1000))
 
-    def _avoid_cooldowns(self, plan, slots, active, burst, skill, now_ms):
+    def _avoid_cooldowns(self, plan, slots, active, burst, skill, now_ms, hold_q=None):
         """Never force a switch for a known cooldown. Observed readiness wins."""
-        if ((self._issued or self._arrived or self._switch_deadline)
+        owner, move, _ = plan[self._cursor]
+        held = move == "Q" and hold_q in (0, slots[owner])
+        if ((self._issued or (not held and (self._arrived or self._switch_deadline)))
                 and not self._missing_preparation(self._cursor)):
             return True
         for offset in range(len(plan)):
@@ -998,6 +1004,10 @@ class CombatCoach:
             if self._needs_setup(index):
                 continue
             slot = slots[actor]
+            if self._rejected_until.get((actor, key), 0) > now_ms:
+                continue
+            if key == "Q" and hold_q in (0, slot):
+                continue
             if self._fragment_before_ready_skill(plan, index, slots, active, burst, skill, now_ms):
                 if index == 0 or plan[index-1] != plan[index]:
                     self._decisions.append(dict(actor=actor, decision="准备未就绪，避免仅为短普攻切入"))
@@ -1143,6 +1153,7 @@ class CombatCoach:
             self._still_ready_at = None
             self._early_retry = False
             self._pressed_at = now_ms
+            self._cd_probe_start = None
             if action=="普攻" and self._cursor-1 in self._on_hit:
                 count, duration = self._on_hit[self._cursor-1]
                 self._tap_window = self._cursor+count-1, now_ms+duration
@@ -1151,6 +1162,9 @@ class CombatCoach:
             if action in ("E", "长按E", "Q"):
                 actor = self._bound[1][self._cursor][0]
                 self._last_skill_press[actor, "Q" if action == "Q" else "E"] = now_ms
+                self._cast_events.append(dict(actor=actor, action=action, slot=slot, state="pressed",
+                                              step=self._cursor+1, cycle=self._cycle, attempt=self._attempts,
+                                              at_ms=round(now_ms), hit=None))
             self._burst_until = now_ms + 4400 if action == "Q" else None
             self._elapsed = 0.0
             self._clock = now_ms
@@ -1218,6 +1232,34 @@ class CombatCoach:
             self._cycle += 1
         self._cursor = index
         self._reset_step()
+
+    def _cast_result(self, actor, key, slot, now, state, reason, *, pending=None):
+        start, step, cycle, attempts = pending or (self._pressed_at, self._cursor+1, self._cycle, self._attempts)
+        self._cast_events.append(dict(actor=actor, action=key, slot=slot, state=state, reason=reason,
+                                      step=step, cycle=cycle, attempt=attempts, at_ms=round(now),
+                                      elapsed_ms=round(now-start) if start is not None else None, hit=None))
+
+    def _check_tap_receipt(self, current, checks, now):
+        # Some effects start their timer after normal attacks. Keep the E
+        # receipt alive across those taps, but never infer a hit from a press.
+        if not self._tap_receipt:
+            return
+        actor, slot, start, step, cycle, attempts, deadline = self._tap_receipt
+        pair = actor, "E"
+        edge = self._captured_edges.get(pair)
+        if (current == actor and cycle == self._cycle and not checks.get("manual_override")
+                and checks.get("e_cd") and edge is not None
+                and start <= edge <= now <= deadline and self._visible_cd.get(pair) == now):
+            self._captured_edges.pop(pair, None)
+            self._cast_result(actor, "E", slot, now, "confirmed", "接普攻后冷却反馈",
+                              pending=(start, step, cycle, attempts))
+            self._confirmed_setup.add(step-1)
+            self._manual_confirmed = dict(actor=actor, action="E", slot=slot, reason="接普攻后冷却反馈")
+            self._tap_receipt = None
+        elif current != actor or now >= deadline or cycle != self._cycle or checks.get("manual_override"):
+            self._cast_result(actor, "E", slot, now, "unconfirmed", "未见接普攻后的冷却反馈",
+                              pending=(start, step, cycle, attempts))
+            self._tap_receipt = None
 
     def _after_unavailable(self, plan, index):
         following = (index + 1) % len(plan)
@@ -1342,6 +1384,7 @@ class CombatCoach:
                 self._decisions.append(dict(actor=current_actor, slot=active, phase="ground",
                                             decision="飞行控件消失，恢复地面步骤"))
         self._observe_cooldowns(_name(names[active]),snapshot,checks,now_ms)
+        self._check_tap_receipt(current_actor, checks, now_ms)
         if checks.get("manual_switch") in names:
             self._player_switch = (checks["manual_switch"], now_ms)
         if self._player_switch and not 0 <= now_ms-self._player_switch[1] <= self.switch_confirm_ms:
@@ -1502,7 +1545,15 @@ class CombatCoach:
                         self._seek(index)
                     self._deferred_count = 0
                     break
-        if not self._avoid_cooldowns(plan, slots, active, burst, skill, now_ms):
+        hold = checks.get("hold_q")
+        owner, move, _ = plan[self._cursor]
+        if not self._issued and move == "Q" and hold in (0, slots[owner]):
+            reason = checks.get("hold_reason", "本场保留大招")
+            self._decisions.append(dict(actor=owner, decision=reason))
+            self._notice = (reason, now_ms+1200)
+        if not self._avoid_cooldowns(plan, slots, active, burst, skill, now_ms, hold):
+            if hold is not None:
+                return dict(self._frozen(checks.get("hold_reason", "本场保留大招")), blocked="等待可用动作")
             # Separate a measured cast's nominal deadline from a probe which
             # merely failed. Never turn the latter into a fictional cooldown.
             known = [(until-now_ms, slots[who], move)
@@ -1619,7 +1670,7 @@ class CombatCoach:
                     hint = blocked = "核对飞行状态"
                 elif self._issued:
                     hint = blocked = "核对起飞"
-                    deferred = finished = self._elapsed >= 1200 and len(plan)>1
+                    deferred = finished = self._elapsed >= 1200 and (bool(checks) or len(plan)>1)
                 elif ready and checks.get("flight_controls") is False:
                     executable = True
                     hint = "点按 E 起飞"
@@ -1748,9 +1799,14 @@ class CombatCoach:
                     # counted taps. Never fabricate cast, CD or hit confirmation.
                     if (key=="E" and not finished and self._issued and self._cursor in self._on_hit
                             and 250 <= now_ms-self._pressed_at <= 800 and self._bright>=2
+                            and self._icon_state == "未知" and self._icon_change_ms is None
+                            and self._icon_before is None
                             and checks.get("e_cd") is False and not any(checks.get(k) for k in
                             ("hp_drop","manual_override","flight_controls","dodging","buttons_dim"))):
                         self._decisions.append(dict(actor=actor,decision="E已发，按计划接普攻，命中待核"))
+                        self._cast_result(actor, key, target, now_ms, "pending_effect", "按计划接普攻，待核对冷却")
+                        self._tap_receipt = (actor, target, self._pressed_at, self._cursor+1,
+                                             self._cycle, self._attempts, now_ms+self._on_hit[self._cursor][1]+850)
                         self._tap_setup = self._cursor
                         self._seek(self._cursor+1)
                         cue = self._strict_update(snapshot, party_slots, now_ms, remaining_s, skill_icon)
@@ -1775,16 +1831,19 @@ class CombatCoach:
                     # A first changed frame at the deadline still needs a
                     # second sample. Bound the grace period even if it flickers.
                     verifying_icon = self._icon_change_ms is not None and self._elapsed < seconds * 1000 + 1380
-                    if (self._issued and key == "E" and checks and not finished
-                            and not verifying_icon and (timeout or self._early_retry and self._attempts >= 2)):
+                    if (self._issued and checks and not finished and not verifying_icon
+                            and (timeout and (key != "Q" or self._bright >= 2 or self._elapsed >= 1380)
+                                 or self._early_retry and self._attempts >= 2)):
                         # A glowing button alone cannot authorize another tap.
                         # Never promote a failed probe to a cast or unlock its combo.
-                        deferred = finished = len(plan) > 1
+                        deferred = finished = True
                         self._early_retry = False
                     elif (self._issued and self._icon_change_ms is None
                             and not (key == "Q" and checks and self._bright < 2 and self._elapsed < 1380)
                             and (self._early_retry or timeout)):
                         # A rejected key may be retried, never counted as a cast.
+                        if checks:
+                            self._cast_result(actor, key, target, now_ms, "retry", "原技能持续就绪，允许补按一次")
                         self._issued = False
                         self._icon_before = _icon_signal(skill_icon) if key != "Q" else None
                     if key == "E" and checks and (finished or can_probe and self._early_retry):
@@ -1813,8 +1872,16 @@ class CombatCoach:
                         # fresh timeout, and never equate dimming with a cast.
                         recent_edge = (key == "Q" and checks and probe is False and self._bright
                                        and self._elapsed < 1380 and now_ms - self._dark_since < 180)
-                        if not finished and self._elapsed >= seconds*1000+1200 and not evidence and not recent_edge:
-                            deferred = finished = len(plan)>1
+                        # A flickering timer must not keep an unconfirmed press alive forever.
+                        if evidence and self._cd_probe_start is None:
+                            self._cd_probe_start = now_ms
+                        # After a full-screen animation, let the first returned
+                        # timer debounce once even when the press was long ago.
+                        expired = (self._elapsed >= seconds*1000+1380
+                                   and (self._cd_probe_start is None or now_ms-self._cd_probe_start >= 300))
+                        if not finished and (expired or (
+                                self._elapsed >= seconds*1000+1200 and not evidence and not recent_edge)):
+                            deferred = finished = bool(checks) or len(plan)>1
                     else:
                         # Do not cycle through a whole team of unusable skills
                         # over and over. Hold the last one with an attack hint.
@@ -1872,6 +1939,8 @@ class CombatCoach:
                     confirmed = dict(actor=actor,action=key,slot=target,
                                      reason="飞行控件" if flight_entry else
                                      "图标变化" if self._icon_change_ms is not None else "冷却反馈")
+                    self._rejected_until.pop((actor, key), None)
+                    self._cast_result(actor, key, target, now_ms, "confirmed", confirmed["reason"])
                 self._failed_steps.clear()
             following = (self._cursor + 1) % len(plan)
             if (not deferred and key in ("E", "长按E") and following > self._cursor
@@ -1886,6 +1955,10 @@ class CombatCoach:
                 adjustment = f"{actor} {key}按下未确认" if self._issued else f"{actor} {key}未就绪，未发键"
                 if self._issued:
                     self._notice = (f"{target}号{key}未确认", now_ms+1600)
+                    # A lit icon must not immediately recycle a failed input.
+                    # This is a short retry backoff, never a cooldown estimate.
+                    self._rejected_until[actor, key] = now_ms + self.switch_confirm_ms
+                    self._cast_result(actor, key, target, now_ms, "unconfirmed", adjustment)
                 candidate = self._after_unavailable(plan, self._cursor)
                 if candidate not in (self._cursor, following):
                     if self._missing_preparation(following):
@@ -1921,6 +1994,12 @@ class CombatCoach:
                     self._notice = (f"{target}号{key}已确认", now_ms+750)
             if adjustment:
                 cue["adjustment"] = adjustment
+            if deferred and checks:
+                next_step = cue.get("automation") or {}
+                self._decisions.append(dict(actor=actor, decision="重排剩余手法", action=key,
+                                            reason=adjustment, next_actor=plan[self._cursor][0],
+                                            next_action=plan[self._cursor][1], next_step=self._cursor+1,
+                                            offered=next_step.get("action"), blocked=cue.get("blocked")))
             return cue
         if self._input:
             if executable and active == target:
@@ -2144,6 +2223,8 @@ class CombatCoach:
                 cue["receipt"] = self._notice[0]
             if self._decisions:
                 cue["decisions"], self._decisions = self._decisions, []
+            if self._cast_events:
+                cue["cast_events"], self._cast_events = self._cast_events, []
             if self._manual_confirmed:
                 cue.setdefault("confirmed", self._manual_confirmed)
                 self._manual_confirmed = None

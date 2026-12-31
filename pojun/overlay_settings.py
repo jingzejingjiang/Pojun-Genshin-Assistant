@@ -29,6 +29,22 @@ def _flags(payload: dict) -> dict[str, bool]:
             for name, default in _DEFAULTS.items()}
 
 
+def read_theme(path: Path) -> str:
+    try:
+        return "classic" if _load(path).get("theme") == "classic" else "mint"
+    except OSError:
+        return "mint"
+
+
+def write_theme(path: Path, name: str) -> None:
+    if name not in ("classic", "mint"):
+        raise ValueError("请选择已有配色")
+    with _WRITE_LOCK:
+        settings = _load(path)
+        settings["theme"] = name
+        atomic_write_text(path, json.dumps(settings) + "\n")
+
+
 def read_settings(path: Path) -> dict[str, bool]:
     try:
         return _flags(_load(path))

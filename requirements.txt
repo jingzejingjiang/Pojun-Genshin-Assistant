@@ -4,4 +4,6 @@ scipy==1.18.1
 opencv-python==5.1.0.95
 onnxruntime==1.32.0
 rapidocr-onnxruntime==1.4.4
+sounddevice==0.5.6
+faster-whisper==1.2.1
 windows-capture==2.0.1 ; sys_platform == "win32"

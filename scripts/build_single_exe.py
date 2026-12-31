@@ -87,6 +87,13 @@ def run(work, site, sdk):
         for file in sorted(stage.rglob("*")):
             if file.is_file():
                 rel = file.relative_to(stage)
+                # The HTTP client used by local ASR ships certifi's public CA bundle.
+                if rel.as_posix() == "python-embed/Lib/site-packages/certifi/cacert.pem":
+                    bundle = file.read_bytes()
+                    if b"-----BEGIN CERTIFICATE-----" not in bundle or b"PRIVATE KEY" in bundle:
+                        raise ValueError("Unexpected contents in CA bundle")
+                    z.write(file, rel.as_posix())
+                    continue
                 if (rel.parts[0] in {"data","logs","tools"} or file.suffix in {".pid",".db",".log",".pem",".key"}
                         or file.name in {".env", "config.routes.json", "config.overlay.json"}):
                     raise ValueError(f"Unexpected runtime data {rel}")
@@ -106,6 +113,7 @@ def run(work, site, sdk):
     subprocess.run([str(python), "-B", "-c",
                     "import tkinter,cv2,scipy,windows_capture,rapidocr_onnxruntime,onnxruntime,pojun.hub_api;"
                     "from pojun.games.genshin_theater import live_session,shield_plan;"
+                    "import sounddevice, faster_whisper, pojun.battle_chat, pojun.voice_pack;"
                     "print('Runtime OK')"], cwd=unpacked, env=env, check=True, timeout=90)
     subprocess.run([str(python), "-B", "scripts/run_launcher.py", "--auto-close", "0.25"],
                    cwd=unpacked, env=env, check=True, timeout=40)

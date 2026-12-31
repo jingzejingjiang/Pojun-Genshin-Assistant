@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>破军 · 原神配队与自动战斗助手</title>
+<title>破军 · 原神助手</title>
 <link rel="icon" href="/favicon.ico" />
 <style>
 /* =====================================================================
@@ -12,7 +12,7 @@
    ===================================================================== */
 :root {
   /* WinUI 3 Dark Mica surfaces */
-  --bg-base: #202020;
+  --bg-base: #191c1b;
   --bg-mica-top: #24262b;
   --bg-sidebar: rgba(28, 28, 28, 0.72);
   --bg-card: rgba(255, 255, 255, 0.0512);
@@ -35,32 +35,32 @@
   --text-tertiary: rgba(255, 255, 255, 0.50);
 
   /* Fluent Accent & Semantic */
-  --accent: #60CDFF;
-  --accent-hover: #70D3FF;
-  --accent-pressed: #4BB8EA;
+  --accent: #96DFC3;
+  --accent-hover: #b1edd7;
+  --accent-pressed: #78c9ab;
   --accent-text-on: #001018;
   --gold: #C8A96A;
 
-  --ok-bg: rgba(108, 203, 95, 0.12);
-  --ok-fg: #6CCB5F;
-  --ok-bd: rgba(108, 203, 95, 0.28);
+  --ok-bg: rgba(150, 223, 195, 0.12);
+  --ok-fg: #96dfc3;
+  --ok-bd: rgba(150, 223, 195, 0.28);
 
-  --warn-bg: rgba(252, 225, 0, 0.10);
-  --warn-fg: #FCE100;
-  --warn-bd: rgba(252, 225, 0, 0.26);
+  --warn-bg: rgba(239, 193, 137, 0.10);
+  --warn-fg: #efc189;
+  --warn-bd: rgba(239, 193, 137, 0.26);
 
   --err-bg: rgba(255, 153, 164, 0.12);
   --err-fg: #FF99A4;
   --err-bd: rgba(255, 153, 164, 0.28);
 
-  --info-bg: rgba(96, 205, 255, 0.11);
-  --info-fg: #60CDFF;
-  --info-bd: rgba(96, 205, 255, 0.26);
+  --info-bg: rgba(150, 223, 195, 0.11);
+  --info-fg: #96DFC3;
+  --info-bd: rgba(150, 223, 195, 0.26);
 
   --nav-w: 224px;
   --nav-w-collapsed: 52px;
-  --radius-card: 8px;
-  --radius-ctrl: 4px;
+  --radius-card: 11px;
+  --radius-ctrl: 7px;
   --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
   --mono: "Cascadia Code", "Consolas", monospace;
 }
@@ -71,10 +71,7 @@ html, body {
   font-family: var(--font);
   font-size: 13px;
   color: var(--text-primary);
-  background:
-    radial-gradient(1100px 520px at 8% -10%, rgba(96, 205, 255, 0.08), transparent 60%),
-    radial-gradient(900px 480px at 92% 0%, rgba(200, 169, 106, 0.05), transparent 55%),
-    linear-gradient(180deg, var(--bg-mica-top) 0%, var(--bg-base) 260px);
+  background: var(--bg-base);
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -498,9 +495,9 @@ tr:hover td { background: rgba(255,255,255,0.028); }
   user-select: text;
 }
 .log-err  { color: #FF8E99; }
-.log-warn { color: #FCE100; }
+.log-warn { color: #efc189; }
 .log-ok   { color: #7EE06F; }
-.log-tag  { color: #60CDFF; }
+.log-tag  { color: #96DFC3; }
 
 /* ==================== Bottom Status Bar (BetterGI style) ==================== */
 .statusbar {
@@ -553,15 +550,15 @@ tr:hover td { background: rgba(255,255,255,0.028); }
 
 /* ==================== Scoped Roster Import & Irminsul Card (.tv-ri-*) ==================== */
 .tv-ri-card {
-  --ri-bg: #0D1522;
-  --ri-surface: #121D2E;
-  --ri-surface-hover: #18273D;
-  --ri-border: #2E4A6B;
-  --ri-border-soft: rgba(46, 74, 107, 0.55);
+  --ri-bg: #202423;
+  --ri-surface: #272d2b;
+  --ri-surface-hover: #303634;
+  --ri-border: #414a46;
+  --ri-border-soft: rgba(75, 88, 82, 0.55);
   --ri-text: #EAF1FA;
-  --ri-sub: #8FA6C4;
-  --ri-accent: #60CDFF;
-  --ri-accent-soft: rgba(96, 205, 255, 0.14);
+  --ri-sub: #b3bfba;
+  --ri-accent: #96DFC3;
+  --ri-accent-soft: rgba(150, 223, 195, 0.14);
   --ri-ok: #4CD495;
   --ri-ok-soft: rgba(76, 212, 149, 0.14);
   --ri-warn: #F5B84B;
@@ -670,6 +667,45 @@ tr:hover td { background: rgba(255,255,255,0.028); }
 @media (max-width: 600px) {
   .grid-3 { grid-template-columns: 1fr; }
 }
+[hidden] {display:none!important}
+:focus-visible {outline:2px solid #60CDFF;outline-offset:2px}
+#homeHero {display:flex;align-items:center;gap:18px;padding:26px 24px;background:#222926}
+#homeHero h2,dialog h2 {font-size:19px;font-weight:600;margin:0;letter-spacing:.02em}
+#homeHero p,dialog p {margin:8px 0 0;color:var(--text-secondary);font-size:13px;line-height:1.7}
+#homeHero button {padding:0 24px;height:39px;font-size:14px}
+#page-home .tile {padding:18px 20px;min-width:0}
+#page-home .tile-sub {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-home .tile-top .badge {display:none}
+#page-home .tile-val {font-size:17px;margin:10px 0 4px}
+#page-home .section-label {margin:24px 0 10px;color:var(--text-secondary)}
+#homeInfoBarContainer:not(:empty) {color:var(--warn-fg);padding:10px 2px 0}
+dialog {margin:auto;max-width:420px;width:86%;padding:22px;border-radius:14px;
+ border:1px solid var(--stroke-control);background:#202423;color:var(--text-primary)}
+dialog::backdrop {background:#0008}
+dialog p {white-space:pre-wrap;margin:12px 0 22px}
+dialog .card-actions {justify-content:flex-end}
+.snackbar {background:#252b29;border-radius:10px;font-size:13px}
+@media(max-width:700px) {
+ #homeHero {flex-wrap:wrap;padding:16px}
+ #page-home .grid-3 {grid-template-columns:1fr}
+ #page-home .tile {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px}
+ #page-home .tile-top,#page-home .tile-val {margin:0}
+ #page-home .tile-sub {display:none}
+}
+:root[data-theme="classic"] {
+  --bg-base:#101524;--bg-sidebar:#111726;--accent:#e2c68a;--accent-hover:#ffe0a0;--accent-pressed:#c3a26b;
+  --accent-text-on:#191923;--bg-card:#191f30;--bg-input-focus:#131828;--bg-footer:#0f1422;
+  --info-fg:var(--accent);--info-bg:#e2c68a16;--info-bd:#e2c68a40;
+}
+:root[data-theme="classic"] :is(#homeHero, dialog, .snackbar) {background:#1a2235}
+:root[data-theme="classic"] .tv-ri-card {
+  --ri-bg:#111726;--ri-surface:#192135;--ri-border:#343c50;--ri-accent:var(--accent);
+  --ri-surface-hover:#222b42;--ri-text:#f2efe8;--ri-sub:#a8b2c6;
+}
+.theme-picks {display:flex;gap:6px}
+.theme-picks .btn[aria-pressed=true] {border-color:var(--accent);color:var(--accent)}
+.theme-picks .btn:before {content:"";width:10px;height:10px;border-radius:50%;background:#96dfc3}
+.theme-picks .btn[data-palette=classic]:before {background:#e2c68a}
 </style>
 </head>
 <body>
@@ -680,8 +716,8 @@ tr:hover td { background: rgba(255,255,255,0.028); }
       <div class="nav-top">
         <button class="nav-toggle" id="btnNavToggle" title="折叠/展开导航栏"></button>
         <div class="nav-brand">
-          <span class="name">破军 · Pojun</span>
-          <span class="ver" id="brandVer">v0.6.0 · 原神战术助手</span>
+          <span class="name">破军 · 原神助手</span>
+          <span class="ver" id="brandVer">v0.6.0</span>
         </div>
       </div>
 
@@ -721,28 +757,30 @@ tr:hover td { background: rgba(255,255,255,0.028); }
       <!-- ==================== PAGE: HOME ==================== -->
       <section class="page active" id="page-home">
         <div class="page-header">
-          <h1 class="page-title">首页</h1>
-          <p class="page-sub">原神配队与自动战斗助手 · 幻想真境剧诗与日常遇敌</p>
+          <h1 class="page-title">幻想真境剧诗</h1>
+
         </div>
 
-        <div id="homeInfoBarContainer"></div>
-
-        <div class="card-stack">
-          <div class="card">
-            <div class="card-row">
-              <div class="card-icon accent" data-icon="play"></div>
-              <div class="card-meta">
-                <div class="card-title" id="heroTitle">金色浮窗 · 待机中</div>
-                <div class="card-desc">本机识别角色头像和画面文字，在线大模型根据文字数据推荐配队与选卡。</div>
-              </div>
-              <div class="card-actions">
-                <button class="btn" id="btnRecognizeNow">重新读取文字</button>
-                <button class="btn primary" id="btnToggleOverlay">启动浮窗</button>
-              </div>
-            </div>
+        <div class="card" id="homeHero">
+          <div class="card-meta"><h2 id="heroTitle">战斗浮窗</h2>
+            <p id="heroInfo">在游戏中查看队伍建议和下一步操作。</p></div>
+          <button class="btn primary" id="btnToggleOverlay">启动浮窗</button>
+        </div>
+        <div id="homeInfoBarContainer" role="status"></div>
+        <form id="battleForm" class="card" style="margin-top:12px;padding:14px 18px" hidden>
+          <div class="card-title" id="battleTitle">本场指令</div>
+          <div class="card-desc" role="status" id="battleFacts"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+            <input class="input" id="battleInput" maxlength="100" autocomplete="off" aria-label="本场指令"
+                   style="flex:1 1 240px;min-width:0" placeholder="破盾后再开大 / 2号留大 / 敌人血量到30%再开大">
+            <button class="btn primary" id="battleSend">应用到本场</button>
+            <button class="btn" type="button" id="battleUndo">撤销</button>
+            <button class="btn" type="button" id="battleClear">恢复原手法</button>
           </div>
-        </div>
-
+          <div class="card-desc"><label><input type="checkbox" id="battleOnline"> 本地无法解析时，交给当前模型理解指令和队员名</label>
+            <span id="battleReply" role="status"></span></div>
+        </form>
+        <div class="section-label">运行状态</div>
         <div class="grid-3">
           <div class="tile">
             <div class="tile-top">
@@ -754,7 +792,7 @@ tr:hover td { background: rgba(255,255,255,0.028); }
           </div>
           <div class="tile">
             <div class="tile-top">
-              <span class="tile-label">OCR 识别引擎</span>
+              <span class="tile-label">画面识别</span>
               <span class="badge neutral" id="tileOcrBadge">检测中</span>
             </div>
             <div class="tile-val" id="tileOcrVal">--</div>
@@ -762,7 +800,7 @@ tr:hover td { background: rgba(255,255,255,0.028); }
           </div>
           <div class="tile">
             <div class="tile-top">
-              <span class="tile-label">大脑网关</span>
+              <span class="tile-label">在线规划</span>
               <span class="badge neutral" id="tileGwBadge">检测中</span>
             </div>
             <div class="tile-val" id="tileGwVal">--</div>
@@ -770,17 +808,16 @@ tr:hover td { background: rgba(255,255,255,0.028); }
           </div>
         </div>
 
-        <div class="section-label">运行与热键设置</div>
+        <div class="section-label">操作说明</div>
         <div class="card-stack">
-          <div class="card expander open" id="expQuick">
+          <div class="card expander" id="expQuick">
             <div class="card-row clickable" data-toggle-exp="expQuick">
               <div class="card-icon" data-icon="sliders"></div>
               <div class="card-meta">
-                <div class="card-title">快速启动与合规选项</div>
-                <div class="card-desc">F8 开关自动战斗，暂停或失焦时松键，确认战斗后自动恢复。使用自动输入有账号风险。</div>
+                <div class="card-title">快捷键与辅助工具</div>
+                <div class="card-desc">F8 开关自动战斗，Esc 暂停。使用自动输入有账号风险。</div>
               </div>
               <div class="card-actions">
-                <span class="badge info">前台操作</span>
                 <span class="expander-chevron" data-icon="chevron"></span>
               </div>
             </div>
@@ -801,9 +838,10 @@ tr:hover td { background: rgba(255,255,255,0.028); }
               </div>
               <div class="sub-row">
                 <div class="card-meta">
-                  <div class="card-title">零记忆读取 / 零注入</div>
-                  <div class="card-desc">仅通过外部截屏 + BetterGI 1080p 坐标基准工作，不修改任何游戏文件与进程</div>
+                  <div class="card-title">本机识别</div>
+                  <div class="card-desc">通过截图识别游戏画面，不修改游戏文件或进程。</div>
                 </div>
+                <button class="btn" id="btnRecognizeNow">重新识别</button>
                 <button class="btn" id="btnQuickSelfCheck">执行合成画面自检</button>
               </div>
             </div>
@@ -816,6 +854,25 @@ tr:hover td { background: rgba(255,255,255,0.028); }
           <h1 class="page-title">浮窗设置</h1>
           <p class="page-sub">设置保存在本机，切换后立即生效。</p>
         </div>
+        <div class="section-label">外观</div>
+        <div class="card"><div class="card-row">
+          <div class="card-meta"><div class="card-title">界面配色</div>
+            <div class="card-desc">同步切换控制中心和游戏浮窗。</div></div>
+          <div class="theme-picks" role="group" aria-label="界面配色">
+            <button class="btn" data-palette="classic" aria-pressed="false">经典蓝金</button>
+            <button class="btn" data-palette="mint" aria-pressed="true">炭灰薄荷</button>
+          </div>
+        </div></div>
+        <div class="section-label">局内对话</div>
+        <div class="card"><div class="card-row">
+          <div class="card-meta"><div class="card-title">语音输入</div>
+            <div class="card-desc" id="voiceNote" role="status">默认使用文字。开启语音后，点击「语音」才会录音。</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn" hidden id="voiceRepair">重新下载</button>
+            <button class="btn" disabled id="voiceChange">读取中</button>
+          </div>
+        </div></div>
         <div class="section-label">战斗提示</div>
         <div class="card-stack">
           <div class="card">
@@ -1052,7 +1109,7 @@ tr:hover td { background: rgba(255,255,255,0.028); }
       <section class="page" id="page-gateway">
         <div class="page-header">
           <h1 class="page-title">大脑与网关</h1>
-          <p class="page-sub">自动模式在本机识别头像和文字，只发送规划所需的文字。点击浮窗「立即识别」或按 F9 时，还会将一帧遮挡 UID 的游戏画面发给当前在线模型复核。</p>
+          <p class="page-sub">自动模式在本机识别角色头像和文字，只发送规划所需的文字。点击浮窗「立即识别」或按 F9 时，还会将一帧遮挡 UID 的游戏画面发给当前在线模型复核。</p>
         </div>
 
         <div class="card-stack">
@@ -1293,7 +1350,14 @@ tr:hover td { background: rgba(255,255,255,0.028); }
   </footer>
 </div>
 
-<div class="snackbar-wrap" id="snackWrap"></div>
+<div class="snackbar-wrap" id="snackWrap" role="status"></div>
+<dialog id="confirmAction" aria-labelledby="confirmTitle">
+  <form method="dialog">
+    <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+    <div class="card-actions"><button value="no" class="btn" autofocus>取消</button>
+    <button id="confirmAccept" value="yes" class="btn primary">确认</button></div>
+  </form>
+</dialog>
 
 <script>
 /* =====================================================================
@@ -1307,7 +1371,7 @@ const ICONS = {
   calendar: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 3v3M13 3v3"/></svg>',
   terminal: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M6 8.5l2.5 2L6 12.5M10.5 12.5H14"/></svg>',
   play:     '<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.5l9.5 5.5L6 15.5z"/></svg>',
-  sliders:  '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/><circle cx="7" cy="6" r="1.6" fill="#202020"/><circle cx="13" cy="10" r="1.6" fill="#202020"/><circle cx="9" cy="14" r="1.6" fill="#202020"/></svg>',
+  sliders:  '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/><circle cx="7" cy="6" r="1.6" fill="#191c1b"/><circle cx="13" cy="10" r="1.6" fill="#191c1b"/><circle cx="9" cy="14" r="1.6" fill="#191c1b"/></svg>',
   folder:   '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 6a1.5 1.5 0 0 1 1.5-1.5h3.8l1.6 1.8h5.6A1.5 1.5 0 0 1 17 7.8v6.7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/></svg>',
   star:     '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 3l2.1 4.4 4.9.7-3.5 3.4.8 4.8L10 14l-4.3 2.3.8-4.8L3 8.1l4.9-.7z"/></svg>',
   chevron:  '<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l5 5 5-5"/></svg>',
@@ -1325,10 +1389,10 @@ function toast(msg, kind = "info") {
   const wrap = document.getElementById("snackWrap");
   const el = document.createElement("div");
   el.className = "snackbar";
-  const color = kind === "ok" ? "#6CCB5F" : kind === "err" ? "#FF99A4" : kind === "warn" ? "#FCE100" : "#60CDFF";
+  const color = kind === "err" ? "var(--err-fg)" : kind === "warn" ? "var(--warn-fg)" : "var(--accent)";
   el.innerHTML = `<span style="width:7px;height:7px;border-radius:50%;background:${color};flex-shrink:0;"></span><span></span>`;
   el.lastElementChild.textContent = msg;
-  wrap.appendChild(el);
+  wrap.replaceChildren(el);
   setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 180ms"; setTimeout(() => el.remove(), 200); }, 2800);
 }
 
@@ -1372,7 +1436,7 @@ let _irminsulWatchCount = 0;
 let _irminsulWatchSince = 0;
 
 function renderHome(s) {
-  document.getElementById("brandVer").textContent = `v${s.version} · 原神战术助手`;
+  document.getElementById("brandVer").textContent = `v${s.version}`;
   document.getElementById("sbVer").textContent = `v${s.version}`;
 
   const btn = document.getElementById("btnToggleOverlay");
@@ -1380,77 +1444,37 @@ function renderHome(s) {
   const sbRunDot = document.getElementById("sbRunDot");
   const sbRunText = document.getElementById("sbRunText");
   if (s.overlay_running) {
-    heroTitle.textContent = "金色浮窗 · 运行中";
+    heroTitle.textContent = "浮窗运行中";
     btn.textContent = "停止浮窗";
     btn.className = "btn danger";
     sbRunDot.className = "dot run";
     sbRunText.textContent = "浮窗运行中";
   } else {
-    heroTitle.textContent = "金色浮窗 · 待机中";
+    heroTitle.textContent = "战斗浮窗";
     btn.textContent = "启动浮窗";
     btn.className = "btn primary";
     sbRunDot.className = "dot";
     sbRunText.textContent = "待机";
   }
 
-  // Genshin tile
-  const g = s.genshin || {};
-  const gBadge = document.getElementById("tileGenshinBadge");
-  const gVal = document.getElementById("tileGenshinVal");
-  const gSub = document.getElementById("tileGenshinSub");
-  const sbGDot = document.getElementById("sbGenshinDot");
-  const sbGText = document.getElementById("sbGenshinText");
-  if (g.found) {
-    gBadge.textContent = "已检测"; gBadge.className = "badge ok";
-    gVal.textContent = `${g.width}×${g.height}`;
-    gSub.textContent = `${g.title} · DPI ${g.dpi} (${g.scale_pct}%)`;
-    sbGDot.className = "dot ok";
-    sbGText.textContent = `原神: ${g.width}×${g.height}`;
-  } else {
-    gBadge.textContent = "未打开"; gBadge.className = "badge warn";
-    gVal.textContent = "未检测到窗口";
-    gSub.textContent = "打开原神后将自动识别";
-    sbGDot.className = "dot warn";
-    sbGText.textContent = "原神: 未打开";
+  const g = s.genshin || {}, ocr = s.ocr || {}, gw = s.gateway || {};
+  function tile(id, text, detail) {
+    document.getElementById("tile"+id+"Val").textContent = text;
+    document.getElementById("tile"+id+"Sub").textContent = detail;
   }
-
-  // OCR tile
-  const ocr = s.ocr || {};
-  const oBadge = document.getElementById("tileOcrBadge");
-  const oVal = document.getElementById("tileOcrVal");
-  if (ocr.ready) {
-    oBadge.textContent = "就绪"; oBadge.className = "badge ok";
-    oVal.textContent = "RapidOCR 已安装";
-  } else {
-    oBadge.textContent = "缺少依赖"; oBadge.className = "badge warn";
-    oVal.textContent = "需安装 OCR";
-  }
-
-  // Gateway tile
-  const gw = s.gateway || {};
-  const gwBadge = document.getElementById("tileGwBadge");
-  const gwReady = gw.has_api_key && !gw.error;
-  document.getElementById("tileGwVal").textContent = gwReady ? gw.model : "请配置在线规划";
-  document.getElementById("tileGwSub").textContent = gw.error || (gwReady ? gw.base_url : "请在大脑与网关中填写文字模型和密钥");
-  gwBadge.textContent = gwReady ? "已配置" : "待配置";
-  gwBadge.className = gwReady ? "badge ok" : "badge err";
-
-  // Admin status
-  document.getElementById("sbAdminText").textContent = s.is_admin ? "权限: 管理员" : "权限: 普通（若热键失效请以管理员运行）";
-
-  // InfoBars
+  tile("Genshin", g.found ? "已连接" : "等待游戏", g.found ? g.width + " × " + g.height : "启动原神后自动连接");
+  tile("Ocr", ocr.ready ? "已就绪" : "未就绪", ocr.ready ? "本机识别游戏画面" : "请检查识别组件");
+  const ready = gw.has_api_key && !gw.error;
+  tile("Gw", ready ? "已配置" : "待配置", ready ? gw.model : "前往「大脑与网关」设置");
+  document.getElementById("sbGenshinDot").className = g.found ? "dot ok" : "dot";
+  document.getElementById("sbGenshinText").textContent = g.found ? "已连接原神" : "等待游戏";
+  document.getElementById("sbAdminText").textContent = s.is_admin ? "管理员" : "普通权限";
+  document.getElementById("sbAdminText").title = "若游戏以管理员身份运行，请使用相同权限启动助手。";
+  document.getElementById("heroInfo").textContent = s.overlay_running
+    ? "战斗中点浮窗上的「对话」，输入指令或撤销。"
+    : "查看配队与手法，在游戏内直接向破军发出指令。";
   const ib = document.getElementById("homeInfoBarContainer");
-  const bars = [];
-  if (!s.is_admin) {
-    bars.push(`<div class="infobar warn"><span class="infobar-dot">⚠</span><span>当前为普通权限。若原神以管理员权限运行，Windows UIPI 可能会拦截 Alt/F9/F10/F11 热键或浮窗置顶，建议右键以管理员身份运行 Pojun.exe。</span></div>`);
-  }
-  if (!ocr.ready) {
-    bars.push(`<div class="infobar warn"><span class="infobar-dot">⚠</span><span>当前 Python 环境缺少 rapidocr_onnxruntime / onnxruntime / numpy / cv2，实时卡牌 OCR 前需补装这些依赖。</span></div>`);
-  }
-  if (s.accounts && (s.accounts.accounts || []).length === 0) {
-    bars.push(`<div class="infobar info"><span class="infobar-dot">ℹ</span><span>尚无账号角色数据。启动助手后可在「账号与角色」查看 GOOD 自动导入进度。没有 GOOD 也能从已打开的剧诗页面读取角色等级。</span></div>`);
-  }
-  ib.innerHTML = bars.join("");
+  ib.textContent = !ocr.ready ? "请在「自检与日志」检查识别组件。" : gw.error || "";
 }
 
 function escapeHtml(val) {
@@ -1906,11 +1930,159 @@ async function refreshState() {
     renderShowcase(s);
     syncAccountOnGameOpen(s);
     renderHome(s);
+    renderBattle(s.battle);
     renderAccounts(s.accounts || {});
     renderGateway(s.gateway || {});
     renderSeason(s.season || {});
   } catch {}
 }
+
+const battleEl = id => document.getElementById("battle" + id);
+let battleState = {}, battleBusy = false;
+function renderBattle(s) {
+  if (!s || (s.session && s.session === battleState.session && (s.revision < battleState.revision ||
+      (s.revision === battleState.revision && s.at < battleState.at)))) return;
+  if (s.session !== battleState.session) {
+    battleEl("Input").value = "";
+    battleEl("Reply").textContent = "";
+  }
+  battleState = s;
+  battleEl("Form").hidden = !s.active;
+  if (!s.active) return;
+  const parts = [];
+  if (s.act) parts.push("第" + s.act + "幕");
+  if (s.enemies?.length) parts.push(s.enemies.join("、"));
+  if (s.shield === "present") parts.push("有盾 " + (s.shield_percent ?? "?") + "%");
+  else if (s.shield === "broken") parts.push("已确认破盾");
+  else if (s.element_bar) parts.push(s.element_bar.element + "盾 " + s.element_bar.percent + "%");
+  else parts.push(s.shield === "absent" ? "无盾，尚未见破盾过程" : "盾况未知");
+  if (s.target_hp != null) parts.push("敌方血量 " + s.target_hp + "%");
+  const cast = s.last_cast;
+  if (cast) {
+    const labels = {pressed:"已按待核对", retry:"待补按", confirmed:"已释放", unconfirmed:"未确认",
+                    pending_effect:"已按，等后续冷却"};
+    parts.push(cast.actor + " " + cast.action + " " + (labels[cast.state] || "待核对"));
+  }
+  const t = s.target;
+  if (t?.label) {
+    const pos = t.state === "located" ? "已定位 " + Math.round(t.x*100) + "% / " + Math.round(t.y*100) + "%"
+      : t.state === "suspected" ? "有 " + t.count + " 处疑似目标，需手动核对"
+      : (t.prompt ? "提示已见" : "待确认") + "，未定位";
+    parts.push(t.label + pos);
+  }
+  if (s.pending) parts.push("等待浮窗接收");
+  else if (s.blocking) parts.push("正在留大");
+  else if (s.rule) parts.push("按原手法检查释放时机");
+  battleEl("Title").textContent = "本场指令　" + s.order;
+  battleEl("Facts").textContent = parts.join(" · ");
+  battleEl("Send").disabled = battleBusy;
+  battleEl("Clear").disabled = !s.rule;
+  battleEl("Undo").disabled = !s.can_undo;
+}
+async function sendBattle(op) {
+  if (!battleState.active || (op === "chat" && battleBusy)) return;
+  const data = {op, session:battleState.session, revision:battleState.revision};
+  if (op === "chat") {
+    data.text = battleEl("Input").value.trim();
+    if (!data.text) return;
+    data.online = battleEl("Online").checked;
+    battleBusy = true;
+  }
+  renderBattle(battleState);
+  battleEl("Reply").textContent = " 正在核对…";
+  try {
+    const reply = await api("/api/battle", data);
+    if (battleState.session !== data.session) return;
+    if (reply.ok) {
+      renderBattle(reply);
+      battleEl("Reply").textContent = "";
+      if (op === "chat") battleEl("Input").value = "";
+    } else {
+      renderBattle(await api("/api/battle"));
+      battleEl("Reply").textContent = " " + reply.error;
+    }
+  } catch {
+    battleEl("Reply").textContent = " 连接中断，请核对战况";
+  } finally {
+    if (op === "chat") battleBusy = false;
+    renderBattle(battleState);
+  }
+}
+battleEl("Form").onsubmit = event => {event.preventDefault(); sendBattle("chat");};
+battleEl("Undo").onclick = () => sendBattle("undo");
+battleEl("Clear").onclick = () => sendBattle("clear");
+
+async function themeSetting(theme = null) {
+  const buttons = document.querySelectorAll("[data-palette]");
+  buttons.forEach(b => { b.disabled = true; });
+  try {
+    const s = await api("/api/theme", theme ? {theme} : null);
+    if (!s.ok) throw Error();
+    document.documentElement.dataset.theme = s.theme;
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.palette === s.theme)));
+  } catch { toast("无法读取或保存配色，请重试", "warn"); }
+  finally { buttons.forEach(b => { b.disabled = false; }); }
+}
+document.querySelectorAll("[data-palette]").forEach(b => b.onclick = () => themeSetting(b.dataset.palette));
+themeSetting();
+
+function confirmAction(title, message, label) {
+  const dialog = document.getElementById("confirmAction");
+  if (dialog.open) return Promise.resolve(false);
+  document.getElementById("confirmTitle").textContent = title;
+  document.getElementById("confirmText").textContent = message;
+  document.getElementById("confirmAccept").textContent = label;
+  dialog.returnValue = "";
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => resolve(dialog.returnValue === "yes"), {once:true});
+    dialog.showModal();
+  });
+}
+let voiceBusy = false;
+async function voiceSettings(action = null) {
+  const button = document.getElementById("voiceChange");
+  const repair = document.getElementById("voiceRepair");
+  const note = document.getElementById("voiceNote");
+  if (voiceBusy && action !== "cancel") return;
+  if (action === "download" && !await confirmAction("下载离线语音模型", "Whisper Small · 约 486 MB\n从 Hugging Face 下载到本机。录音只在本机转写，核对文字后再发送。","下载并启用")) return;
+  if (action === "cancel") {
+    button.disabled = true;
+    note.textContent = "正在取消下载…";
+    try { await api("/api/voice", {action}); } catch { toast("未能取消，请稍后重试","err"); }
+    finally { button.disabled = false; }
+    return;
+  }
+  voiceBusy = true;
+  repair.hidden = true;
+  button.disabled = action !== "download";
+  if (action === "download") {
+    note.textContent = "正在下载并校验模型，期间仍可输入文字。";
+    button.textContent = "取消下载";
+    button.onclick = () => voiceSettings("cancel");
+  } else if (action === "enable") note.textContent = "正在核验本机模型…";
+  try {
+    let v = await api("/api/voice", action ? {action} : null);
+    if (!v.ok) {
+      toast(v.error || "语音设置失败", "warn");
+      v = await api("/api/voice");
+      repair.hidden = !(v.cached || v.installed);
+    }
+    if (!v.ok) throw new Error();
+    const ready = v.installed || v.cached;
+    const next = v.busy ? "cancel" : v.enabled ? "disable" : ready ? "enable" : "download";
+    button.onclick = () => voiceSettings(next);
+    button.textContent = {enable:"启用语音", disable:"关闭语音", download:"下载模型",cancel:"取消下载"}[next];
+    note.textContent = v.busy ? "模型准备中 " + v.percent + "%" : v.enabled
+      ? "语音已开启。局内点「语音」录制，核对文字后发送。关闭后保留模型。"
+      : ready ? "当前仅文字输入。已找到本机 Whisper Small，无需下载。"
+      : "当前仅文字输入。可选下载 Whisper Small（约 486 MB），录音仅在本机转写。";
+  } catch {
+    note.textContent = "无法读取语音设置，仍可使用文字输入。";
+    button.textContent = "重试";
+    button.onclick = () => voiceSettings();
+  } finally { voiceBusy = false; button.disabled = false; }
+}
+document.getElementById("voiceRepair").onclick = () => voiceSettings("download");
 
 async function overlaySettings(page, changed = null) {
   const controls = document.querySelectorAll("#page-" + page + " [data-setting]");
@@ -2033,6 +2205,7 @@ async function planningRoutes(save = false) {
 }
 
 function switchPage(key) {
+  if (key === "settings") voiceSettings();
   if (key === "gateway") planningRoutes();
   if (key === "logs") diagnosticSettings();
   if (key === "settings" || key === "gateway") overlaySettings(key);
@@ -2081,10 +2254,10 @@ function bindEvents() {
   btnToggleOverlay.addEventListener("click", () => withBusy(btnToggleOverlay, async () => {
     if (stateCache && stateCache.overlay_running) {
       const r = await api("/api/overlay/stop", {});
-      toast(r.ok ? "已停止金色浮窗" : (r.error || "停止失败"), r.ok ? "info" : "err");
+      toast(r.ok ? "浮窗已停止" : (r.error || "停止失败"), r.ok ? "info" : "err");
     } else {
       const r = await api("/api/overlay/start", {});
-      toast(r.ok ? "已启动金色浮窗" : (r.error || "启动失败"), r.ok ? "ok" : "err");
+      toast(r.ok ? "浮窗已启动" : (r.error || "启动失败"), r.ok ? "ok" : "err");
     }
     await refreshState();
   }));
@@ -2405,7 +2578,8 @@ function bindEvents() {
       catch { throw new Error("请提供完整的 GOOD JSON 数据"); }
       if (payload?.format !== "GOOD") throw new Error("没有识别到 GOOD 格式");
       if (uid !== getLockedUid()) throw new Error("当前账号已变化，请重新导入");
-      if (fromClipboard && !window.confirm(`将剪贴板中的 GOOD 导入账号 ${uid}？\n角色 ${payload.characters?.length || 0} · 武器 ${payload.weapons?.length || 0} · 圣遗物 ${payload.artifacts?.length || 0}`)) return;
+      if (fromClipboard && !await confirmAction("导入剪贴板数据", `将剪贴板中的 GOOD 导入账号 ${uid}？\n角色 ${payload.characters?.length || 0} · 武器 ${payload.weapons?.length || 0} · 圣遗物 ${payload.artifacts?.length || 0}`, "导入")) return;
+      if (uid !== getLockedUid()) throw new Error("确认期间账号已变化，请重新导入");
       const res = await api("/api/roster/import-good", { uid, payload, filename });
       if (!res.ok) {
         setRiState("err", `GOOD 校验拦截（${res.error_count || 0} 错误）`, undefined, res.error || "");

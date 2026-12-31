@@ -41,6 +41,7 @@
   },
   "UI_MonsterIcon_Magbeast_Gecko": {
     "battle_tip": "中茧先回满血，蓄力时破月锚岩",
+    "target_event": {"label":"月锚岩","cue":"蓄力时手动破坏月锚岩，中茧先回满血"},
     "fact": "常态岩抗70%。蕴光之茧降低暴击率、伤害和受治疗加成。带足治疗，回满生命解茧后再爆发。蓄力时可破坏月锚岩打断。",
     "source": "https://wiki.biligame.com/ys/蕴光月守宫",
     "high_res": {

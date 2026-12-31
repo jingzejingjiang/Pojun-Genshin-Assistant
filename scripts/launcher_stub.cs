@@ -84,7 +84,7 @@ namespace PojunLauncher
 
         public FluentHubForm(string baseDir)
         {
-            Text = "破军 · 原神配队与自动战斗助手 v0.6.0";
+            Text = "破军 · 原神助手";
             Width = 1080;
             Height = 700;
             MinimumSize = new Size(880, 560);

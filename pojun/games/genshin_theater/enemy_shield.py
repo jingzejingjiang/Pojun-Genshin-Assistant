@@ -68,3 +68,59 @@ def read_enemy_shield(frame: Image.Image, bar: dict) -> dict | None:
             return None
     extent = 252-2*left
     return {"shield_element": "火", "shield_percent": min(100, round((end-left)*100/extent))}
+
+
+def clear_under_bar(frame, bar):
+    """Positive evidence of continuous background, not a failed color match."""
+    import numpy as np
+    if not isinstance(frame, Image.Image):
+        return False
+    x,y,w,h = (bar.get(k) for k in ("x","y","width","height"))
+    if (not all(type(v) is int for v in (x,y,w,h)) or h<4 or not 14*h<=w<=24*h
+            or x<0 or y<0 or x+w>frame.width or y+3*h>frame.height):
+        return False
+    pixels = np.asarray(frame.resize((192,36), Image.Resampling.BILINEAR,
+                                     (x,y,x+w,y+3*h)).convert("RGB"),dtype=np.int16)
+    r,g,b = pixels[4:8,8:14].transpose(2,0,1)
+    if ((r>=210) & (g<=135) & (b>=42) & (np.abs(g-b)<33)).mean()<.45:
+        return False
+    center = pixels[16:24,6:-6].mean(axis=0)
+    clear = (center.max(axis=1)>24) & (center.min(axis=1)<237)
+    for band in (pixels[13:15,6:-6],pixels[28:32,6:-6]):
+        clear &= np.abs(center-band.mean(axis=0)).max(axis=1)<24
+    return bool(clear.mean()>.88 and clear[:24].mean()>.9)
+
+
+class ElementBreak:
+    """One uninterrupted track, previously shielded, now visibly losing HP."""
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.track = self.last = self.hp = None
+        self.clear_count = 0
+        self.broken = False
+
+    def observe(self, frame, rows, stamp, confirmed_bar):
+        if len(rows)!=1 or rows[0].get("boss") or rows[0].get("track_id") is None:
+            self.reset()
+            return None
+        row = rows[0]
+        track = row["track_id"]
+        if track!=self.track or self.last is None or not 0 < stamp-self.last <= 300:
+            self.reset()
+        if row.get("shield_element"):
+            self.reset()
+            if confirmed_bar and confirmed_bar["track"] == track:
+                self.track, self.last, self.hp = track, stamp, row["percent"]
+            return None
+        if track != self.track:
+            return None
+        self.last = stamp
+        if not clear_under_bar(frame,row):
+            self.clear_count = 0
+            return None
+        self.clear_count += 1
+        if self.clear_count>=3 and self.hp-row["percent"]>2:
+            self.broken = True
+        return track if self.broken and self.clear_count>=3 else None

@@ -212,6 +212,10 @@ class HubBackend:
         db_path: str | Path | None = None,
     ) -> None:
         self.config_path = Path(config_path)
+        from .games.genshin_theater.battle_orders import OrderChannel
+        self.battle = OrderChannel(self.config_path)
+        from .voice_pack import VoicePack
+        self.voice = VoicePack(self.config_path)
         self.overlay_settings_path = settings_path(self.config_path)
         self.planning_routes_path = planning_routes.settings_path(self.config_path)
         self.diagnostic_settings_path = diagnostic_settings_path(self.config_path)
@@ -389,6 +393,8 @@ class HubBackend:
                 self.account_sync.cancel()
 
             env = os.environ.copy()
+            if getattr(self, "battle_port", None):
+                env["POJUN_BATTLE_PORT"] = str(self.battle_port)
             env["PYTHONUTF8"] = "1"
             env["PYTHONIOENCODING"] = "utf-8"
             env["OPENBLAS_NUM_THREADS"] = "1"
@@ -1044,6 +1050,7 @@ class HubBackend:
         ocr_ready = all(ocr.get(k, False) for k in ("rapidocr_onnxruntime", "onnxruntime", "numpy", "cv2"))
         return {
             "version": __version__,
+            "battle": self.battle.status() if hasattr(self, "battle") else {"active": False},
             "overlay_running": running,
             "overlay_mode": self._overlay_mode if running else "stopped",
             "is_admin": _is_windows_admin(),
@@ -1155,6 +1162,16 @@ def _make_handler(backend: HubBackend):
                 self.end_headers()
                 self.wfile.write(html)
                 return
+            if path == "/api/theme":
+                from .overlay_settings import read_theme
+                self._send_json({"ok": True, "theme": read_theme(backend.overlay_settings_path)})
+                return
+            if path == "/api/voice":
+                self._send_json({"ok": True, **backend.voice.status()})
+                return
+            if path == "/api/battle":
+                self._send_json({"ok": True, **backend.battle.status()})
+                return
             if path == "/api/state":
                 self._send_json(backend.get_state())
                 return
@@ -1225,6 +1242,31 @@ def _make_handler(backend: HubBackend):
                 return
             path = urlparse(self.path).path
             payload = self._read_json()
+            if path == "/api/theme":
+                from .overlay_settings import write_theme
+                try:
+                    write_theme(backend.overlay_settings_path, payload.get("theme"))
+                    self._send_json({"ok": True, "theme":payload["theme"]})
+                except (OSError, ValueError):
+                    self._send_json({"ok":False, "error":"配色未保存，请重试"}, status=400)
+                return
+            if path == "/api/voice":
+                try:
+                    backend.voice.change(payload.get("action"))
+                    self._send_json({"ok": True, **backend.voice.status()})
+                except ValueError as exc:
+                    self._send_json({"ok":False, "error":str(exc)}, status=400)
+                except Exception:
+                    self._send_json({"ok":False, "error":"无法准备语音模型，请检查网络和磁盘空间"}, status=503)
+                return
+            if path == "/api/battle":
+                try:
+                    self._send_json({"ok": True, **backend.battle.apply(payload)})
+                except ValueError as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=400)
+                except OSError:
+                    self._send_json({"ok": False, "error": "本场指令未保存，请重试"}, status=503)
+                return
             if path == "/api/account/showcase-export":
                 self._send_json(backend.account_sync.request(export=True))
                 return
@@ -1375,6 +1417,7 @@ class HubApiServer:
         self.httpd = ThreadingHTTPServer((host, port), _make_handler(self.backend))
         self.host = host
         self.port = int(self.httpd.server_address[1])
+        self.backend.battle_port = self.port
         self._thread: threading.Thread | None = None
 
     @property

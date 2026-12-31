@@ -12,7 +12,9 @@ def test_good_clipboard_requires_confirmed_good_and_stable_account():
     js = "async function importSelectedGood" + src + r"""
 const assert=require('node:assert/strict');
 let uid="123456789", approved=false;
-const calls=[], errors=[], window={confirm:()=>approved};
+const calls=[], errors=[];
+let duringConfirm = () => {};
+async function confirmAction() { duringConfirm(); return approved; }
 const getLockedUid=()=>uid;
 const setRiState=(s,...args)=>{ if(s==="err")errors.push(args) };
 const toast=()=>{};
@@ -28,6 +30,11 @@ const api=async(path,body)=>{calls.push([path,body]);return {ok:true,counts:{cha
  assert.equal(calls.length,0);
  assert.equal(errors.length,3);
  assert(!JSON.stringify(errors).includes("private clipboard"));
+ duringConfirm=()=>{uid="123456789"};
+ await run(good);
+ assert.equal(calls.length,0);
+ assert.equal(errors.length,4);
+ duringConfirm=()=>{};
  await run(good);
  assert.equal(calls.length,1);
  assert.equal(calls[0][0],"/api/roster/import-good");

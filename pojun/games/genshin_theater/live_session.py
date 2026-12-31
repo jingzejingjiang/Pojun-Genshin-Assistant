@@ -187,6 +187,7 @@ class LiveSessionConfig:
     min_combat_frames_for_act: int = _MIN_COMBAT_FRAMES_FOR_ACT
     exit_combat_frames_for_act: int = _EXIT_COMBAT_FRAMES_FOR_ACT
     idle_release_s: float = _IDLE_RELEASE_S
+    battle_config: str = ""
 
 
 @dataclass
@@ -392,7 +393,9 @@ class LiveTheaterSession:
         from .battle_meter import BattleMeter
         self.meter = BattleMeter(self.diagnostics)
         from .combat_director import CombatDirector
-        self._director = CombatDirector(self._coach,self.meter,self.diagnostics)
+        from .battle_orders import BattleOrders, OrderChannel
+        orders = BattleOrders(OrderChannel(self.config.battle_config)) if self.config.battle_config else None
+        self._director = CombatDirector(self._coach, self.meter, self.diagnostics, orders=orders)
         self._online = OnlineChoice(self, self.diagnostics)
         self._partner_samples = None
         from .season_library import SeasonLibrary
@@ -1495,6 +1498,8 @@ class LiveTheaterSession:
         self._telemetry_job.start()
 
     def close_diagnostics(self):
+        if self._director.orders:
+            self._director.orders.reset()
         if self._good_changes is not None:
             self._good_changes.close()
         if self._telemetry_job:
@@ -1568,6 +1573,13 @@ class LiveTheaterSession:
             self._ensure_rotation(party, now, world=True)
         bound = bool(target and self._coach.has_rotation(list(party.values())))
         if bound and gate.allowed(time.monotonic()) and auto.requested:
+            if self._director.orders:
+                # A new pack with the same party must not inherit the last pack's orders.
+                if now - getattr(self, "_world_order_seen", now) > 3350:
+                    self._director.orders.reset()
+                    self.meter.reset()
+                self._world_order_seen = now
+                self.meter.observe(frame, now, health_only=True)
             progress = f"大世界 · 可见敌人 {gate.count}"
             cue = self._director.step(frame, snapshot, party, now, True, auto,
                                       {"mode":"overworld"}, self.analyst, progress)

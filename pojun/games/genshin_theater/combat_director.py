@@ -278,14 +278,17 @@ class CombatReport:
 
 class CombatDirector:
     """One state owner for stable HUD observations, execution, and bounded replanning."""
-    def __init__(self, coach, meter, log):
+    def __init__(self, coach, meter, log, orders=None):
+        self.orders = orders
         self.coach, self.meter, self.log = coach, meter, log
         self.report = CombatReport()
         self._worker = None
         self._quick_worker = None
         self.reset()
 
-    def reset(self):
+    def reset(self, *, keep_orders=False):
+        if self.orders and not keep_orders:
+            self.orders.reset()
         self.report.reset()
         self.observer = CombatObserver()
         self._scope = self._last_checks = self._pending = self._condition = None
@@ -312,7 +315,7 @@ class CombatDirector:
                  context.get("team_plan"), context.get("builds"))
         if scope == self._scope:
             return
-        self.reset()
+        self.reset(keep_orders=self._scope is not None and self._scope[:3] == scope[:3])
         self._scope = scope
         from .strategy_reference import strategy_conditions
         self._rules = strategy_conditions(list(names))
@@ -558,13 +561,21 @@ class CombatDirector:
             reading = {}
         event = {}
         seen = False
+        target = {}
         if ready:
             from .request_time import route_model
             self.bind(names, context, route_model(analyst,"rotation"))
             event = getattr(self, "_event", {})
             track = getattr(self.meter, "track_target", None)
             if track:
-                seen = track(event.get("label", ""), now) is True and verified
+                label = event.get("label", "") if verified else ""
+                seen = track(label, now) is True and verified
+                if label:
+                    locate = getattr(self.meter, "target_location", None)
+                    location = locate(label, now) if locate else None
+                    target = dict(location if isinstance(location, dict) else {}, label=label, prompt=seen)
+                    if target.get("state") == "suspected" and not seen:
+                        target = dict(label=label, prompt=False, state="unknown")
             self.report.simulation = context.get("simulation")
             checks = dict(self.observer.observe(frame,snapshot,now))
             for field in ("shield_state", "shield_percent", "manual_override", "counter_actors"):
@@ -579,11 +590,19 @@ class CombatDirector:
                 if reading.get("shield_percent") is not None:
                     checks["shield_percent"] = reading["shield_percent"]
             checks.pop("target_hp", None)
-            if seen and event.get("actors") and not checks.get("counter_actors") and checks.get("shield_state")!="present":
+            if target:
+                checks["special_target"] = target
+            if (target.get("state") == "located" and event.get("actors")
+                    and not checks.get("counter_actors") and checks.get("shield_state")!="present"):
                 checks.update(counter_actors=event["actors"], target_event=event["label"])
             target_hp = single_target_hp(reading)
             if target_hp is not None:
                 checks["target_hp"] = target_hp
+            if self.orders and verified:
+                try:
+                    self.orders.update(now, names, context, reading, checks, target, snapshot=snapshot)
+                except OSError as exc:
+                    self.log.emit("battle_order_error", error=type(exc).__name__)
             override = auto.override_label if auto else ""
             if isinstance(override, str) and override:
                 checks["manual_override"] = True
@@ -599,13 +618,15 @@ class CombatDirector:
                 self._last_checks = active,checks
         elif ((getattr(snapshot, "extra", None) or {}).get("checks") or {}):
             checks = dict(snapshot.extra["checks"])
-            for field in ("target_hp","shield_state","shield_percent","manual_override","counter_actors"):
+            for field in ("target_hp","shield_state","shield_percent","manual_override","counter_actors",
+                          "hold_q","hold_reason","target_event","special_target"):
                 checks.pop(field, None)
             snapshot.extra["checks"] = checks
         w,h = frame.size
         icon = frame.crop((round(w*2230/2560),round(h*1286/1440),round(w*2302/2560),round(h*1358/1440)))
         left = self.meter.remaining(now)
         cue = self.coach.update(snapshot,party,now,remaining_s=left,skill_icon=icon)
+        cast_events = list(cue.get("cast_events", ()))
         for decision in cue.get("decisions", ()):
             self.log.emit("combat_decision", **decision)
         armed = bool(ready and verified and self.coach.has_rotation(list(names)))
@@ -617,6 +638,12 @@ class CombatDirector:
         if armed and self._receive(names,now,cue,permit):
             cue = self.coach.update(snapshot,party,now,remaining_s=left,skill_icon=icon)
             cue["review_applied"] = True
+            cast_events.extend(cue.get("cast_events", ()))
+        for event_result in cast_events:
+            self.log.emit("combat_cast_result", **event_result)
+            if self.orders:
+                self.orders.last_cast = event_result
+                self.orders.publish_at = -float("inf")
         if not ready or not cue.get("automation"):
             self._condition_offer = None
         if ready and cue.get("automation"):
@@ -626,6 +653,8 @@ class CombatDirector:
                               t=(now-self.report.started)/1000 if self.report.started is not None else 0,
                               since=(now-prev)/1000 if prev is not None else None)
             why = evaluate_condition(cmd,snapshot,conditions)
+            if cmd["action"] == "Q" and checks.get("hold_q") in (0, cmd["slot"]):
+                why = checks["hold_reason"]
             # A local conditional action can remain impossible indefinitely.
             # Never waive its predicate. Defer only this unissued occurrence
             # after continuous verified samples, and recheck the next frame.
@@ -688,14 +717,29 @@ class CombatDirector:
             label = event.get("label")
             actors = event.get("actors", ())
             slots = "/".join(f"{names.index(n)+1}号{n}" for n in actors)
-            lead = (("" if seen else "见") + label + " · " + (slots or "缺对应元素") + " · ") if label else ""
+            lead = ""
+            if label:
+                state = target.get("state")
+                if state == "located":
+                    lead = f"{label}已定位 {target['x']:.0%}/{target['y']:.0%}"
+                elif state == "suspected":
+                    points = target["candidates"]
+                    side = "、".join(dict.fromkeys("左" if p["x"]<.4 else "右" if p["x"]>.6 else "中" for p in points))
+                    lead = f"疑似{label} {target['count']}处 · {side} · 手动核对"
+                else:
+                    lead = label + ("提示已见" if seen else "待确认")
+                    lead += " · 缺模板" if state == "no_template" else " · 未定位"
+                if event.get("element"):
+                    lead += " · " + (slots or "缺对应元素")
+                lead += " · "
             cue["counter_tip"] = lead + event["cue"]
         if (ready and checks.get("counter_actors") and not checks.get("target_event")
                 and reading.get("element_bar") and not checks.get("manual_override")
                 and not checks.get("buttons_dim") and not checks.get("flight_controls")
                 and not checks.get("settling") and not cue.get("in_progress")):
             from .element_response import counter_tip
-            tip = counter_tip(reading["element_bar"], checks["counter_actors"], names, active, snapshot)
+            tip = counter_tip(reading["element_bar"], checks["counter_actors"], names, active, snapshot,
+                              allow_burst=checks.get("hold_q") not in (0, active))
             if not auto or not auto.requested:
                 cue.update(summary=tip, steps=[], active=-1, manual_counter=True)
             else:

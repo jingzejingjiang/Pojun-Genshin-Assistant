@@ -553,6 +553,7 @@ class LayeredHudRenderer:
         self._icon_cache: dict[tuple[str, int, bool], Image.Image] = {}
         self.close_rect: tuple[int, int, int, int] = (self.width - 42, 16, self.width - 16, 42)
         self.btn_rect: tuple[int, int, int, int] = (self.width - 118, self.height - 52, self.width - 22, self.height - 20)
+        self.chat_rect = None
 
     def set_theme(self, theme: ThemeProfile) -> None:
         """Hot-swap the active ThemeProfile without rebuilding the window."""
@@ -1072,7 +1073,10 @@ class LayeredHudRenderer:
         online = st_txt.startswith(("在线规划", "本地读图 · 在线规划", "手动发图", "已读图"))
         if W < 425 and vm.pill_tip and not online and "秒" not in st_txt:
             st_txt = ""
-        status_width = W - dot_x - pad - 64
+        self.chat_rect = None
+        if vm.action_mode:
+            self.chat_rect = (W-pad-112, pad+7, W-pad-56, pad+32)
+        status_width = W - dot_x - pad - (132 if self.chat_rect else 64)
         if vm.action_mode and td.textlength(st_txt, font=f_status) > status_width:
             f_status = _load_font(12, bold=True)
         st_txt, rest = _fit_line(td, st_txt, f_status, status_width)
@@ -1092,7 +1096,11 @@ class LayeredHudRenderer:
             for dy in (-5, 0, 5):
                 td.ellipse((cx1-15+dx, dot_y+dy-1, cx1-13+dx, dot_y+dy+1), fill=t.text_muted)
         # Optional compact header capsule pill
-        if vm.pill_tip and vm.pill_tip != vm.opponent:
+        if self.chat_rect:
+            x, y, x2, y2 = self.chat_rect
+            td.rounded_rectangle(self.chat_rect, radius=7, fill=t.accent_bright)
+            td.text(((x+x2)//2, (y+y2)//2), "对话", anchor="mm", font=f_ribbon, fill=t.btn_text)
+        elif vm.pill_tip and vm.pill_tip != vm.opponent:
             st_end_x = int(dot_x + 10 + td.textlength(st_txt, font=f_status)) + 10
             self._draw_pill_tip(
                 base,
@@ -1463,6 +1471,7 @@ class LayeredTheaterOverlay:
         """Hot-switch the active ThemeProfile and trigger a repaint."""
         self._theme = theme
         self.renderer.set_theme(theme)
+        self._rotation_data = None
         self._render_and_present(force=True)
 
     def _init_window(self) -> None:
@@ -1569,6 +1578,9 @@ class LayeredTheaterOverlay:
             return "close"
         if _hit((self.w - 28, self.h - 28, self.w - 5, self.h - 5), lx, ly):
             return "resize"
+        chat = getattr(self.renderer, "chat_rect", None)
+        if chat and getattr(self, "on_chat", None) and _hit(chat, lx, ly):
+            return "chat"
         if _hit(self.renderer.btn_rect, lx, ly):
             return "recognize"
         if _hit((10, 10, self.w - 10, 47), lx, ly):
@@ -1696,7 +1708,7 @@ class LayeredTheaterOverlay:
         # Cache the raster independently of the main HUD and its countdown.
         if data != self._rotation_data:
             from .rotation_panel import render_rotation_panel
-            self._rotation_image = render_rotation_panel(data)
+            self._rotation_image = render_rotation_panel(data, mint=getattr(getattr(self, "_theme", None), "theme_id", "") == "pojun_graphite")
             self._rotation_data = tuple(dict(row) for row in data)
         self._rotation_window.present(self._rotation_image)
 
@@ -1863,6 +1875,9 @@ class LayeredTheaterOverlay:
                 if target == "close":
                     self.close()
                     user32.PostQuitMessage(0)
+                    return 0
+                if target == "chat":
+                    self.on_chat()
                     return 0
                 if target == "recognize":
                     self._trigger_force_recognize()

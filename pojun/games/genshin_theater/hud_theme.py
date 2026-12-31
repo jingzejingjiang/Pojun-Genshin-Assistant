@@ -85,6 +85,43 @@ GENSHIN_GOLD_THEME = ThemeProfile(
 )
 
 
+POJUN_THEME = ThemeProfile(
+    theme_id="pojun_graphite",
+    bg=(28, 32, 31, 244),
+    bg_inner=(47, 54, 52, 235),
+    accent=(150, 223, 195, 244),
+    accent_dim=(144, 165, 157, 110),
+    accent_bright=(150, 223, 195, 255),
+    accent_glow=(150, 223, 195, 100),
+    btn_top=(150, 223, 195, 255),
+    btn_bot=(150, 223, 195, 255),
+    btn_text=(19, 34, 28, 255),
+    btn_outline=(150, 223, 195, 220),
+    secondary=(180, 192, 186, 190),
+    secondary_bg=(45, 51, 50, 235),
+    text=(242, 245, 243, 255),
+    text_muted=(179, 191, 186, 250),
+    info_dot=(186, 202, 194, 255),
+    ok_dot=(150, 223, 195, 255),
+    ribbon_bg=(42, 52, 48, 245),
+    pill_bg=(44, 51, 49, 236),
+    pill_border=(97, 122, 113, 220),
+    pill_text=(223, 235, 229, 255),
+    header_divider=(164, 192, 180, 65),
+    group_divider=(164, 192, 180, 50),
+    badge_border_default=(150, 223, 195, 170),
+    default_badge_style=DEFAULT_BADGE_STYLE,
+    badge_colors=dict(ELEMENT_BADGE_COLORS),
+    corner_radius=16,
+    padding=10,
+    button_radius=8,
+    show_corner_ornaments=False,
+    double_border=False,
+    font_scale=1.0,
+    action_button_labels={"立即识别": "立即识别 · 发图"},
+)
+
+
 def load_genshin_icon_map(
     icons_dir: Path | None = None,
     icon_to_zh_path: Path | None = None,

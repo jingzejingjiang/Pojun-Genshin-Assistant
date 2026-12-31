@@ -484,14 +484,14 @@ class MinimalTheaterOverlay:
 
             rec_btn = tk.Label(
                 self._top_row,
-                text=" 立即识别 ",
+                text=" 对话 " if state.in_combat and getattr(self,"on_chat",None) else " 立即识别 ",
                 bg=BG_ELEVATED,
                 fg=ACCENT_CYAN,
                 font=("Segoe UI", 7, "bold"),
                 cursor="hand2",
             )
             rec_btn.pack(side="right", padx=(6, 0))
-            rec_btn.bind("<Button-1>", lambda _e: self._trigger_force_recognize())
+            rec_btn.bind("<Button-1>", lambda _e: self.on_chat() if state.in_combat and getattr(self,"on_chat",None) else self._trigger_force_recognize())
 
             if state.source_tag:
                 self._source_lbl = tk.Label(

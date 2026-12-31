@@ -14,7 +14,7 @@ def target_event(enemies, party):
         return {"cue":rec["battle_tip"]} if rec.get("battle_tip") else {}
     element = _TYPES.get(event.get("element"))
     if not element:
-        return {}
+        return dict(event, actors=()) if "element" not in event else {}
     skills = _read(CATALOG, _stamp(CATALOG)).get("skills", {})
     eligible = {s.get("name") for s in skills.values() if isinstance(s,dict) and s.get("element")==element}
     return dict(event, actors=tuple(n for n in party if n in eligible))
@@ -67,7 +67,7 @@ def ready_visit(plan, cursor, actors, slots, active, skill, burst, optional, coo
     return None
 
 
-def counter_tip(bar, actors, names, active, snapshot):
+def counter_tip(bar, actors, names, active, snapshot, *, allow_burst=True):
     if not bar or not actors:
         return ""
     actor = next((n for n in actors if names[active-1] == n), actors[0])
@@ -77,7 +77,7 @@ def counter_tip(bar, actors, names, active, snapshot):
         return cue + "可破盾"
     if snapshot.skill_ready is True:
         return cue + " E"
-    if snapshot.burst_ready is True:
+    if allow_burst and snapshot.burst_ready is True:
         return cue + " Q可补附着"
     # Assistance only. Aimed shots still require manual targeting.
     units = _read(CATALOG, _stamp(CATALOG)).get("skills", {})

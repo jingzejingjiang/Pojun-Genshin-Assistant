@@ -193,6 +193,7 @@ def main(argv: list[str] | None = None) -> int:
     session = LiveTheaterSession(
         config=LiveSessionConfig(
             uid=args.uid,
+            battle_config=str(args.config),
             simulate_rotations=True,
             good_path=good_path,
             auto_discover_good=not bool(good_path),
@@ -216,7 +217,11 @@ def main(argv: list[str] | None = None) -> int:
     session.auto = AutoBattle(backend, session._coach, session.diagnostics)
     from pojun.games.genshin_theater.rotation_memory import RotationMemory
     session.rotation_memory = RotationMemory(ROOT / "data" / "online_rotations.json")
-    from pojun.overlay_settings import read_settings, settings_path
+    from pojun.overlay_settings import read_settings, settings_path, read_theme
+    from pojun.games.genshin_theater.hud_theme import GENSHIN_GOLD_THEME, POJUN_THEME
+
+    def selected_theme():
+        return GENSHIN_GOLD_THEME if read_theme(settings_path(args.config)) == "classic" else POJUN_THEME
     session.offline_enabled = lambda: read_settings(settings_path(args.config)).get("offline_rules",False)
     rotation_model = route_model(analyst, "rotation")
     session._resume_plan = session.rotation_memory.paused_plan(session.diagnostics.directory, rotation_model)
@@ -250,17 +255,37 @@ def main(argv: list[str] | None = None) -> int:
     from pojun.overlay_inventory import OverlayInventory
     from pojun.hub_api import _is_windows_admin
     inventory = OverlayInventory(session, flow, lambda: int(getattr(cap, "_hwnd", 0) or 0), _is_windows_admin)
+    from pojun.battle_chat import BattleChat
+    chat = BattleChat(session._director.orders.channel)
+
+    def open_chat():
+        if not overlay.state.in_combat or inventory.login or chat.opened.is_set():
+            return
+        session.auto.tick(visible=False)
+        parent = getattr(overlay, "root", None)
+        if parent is None:
+            chat.open(overlay.x + 10, overlay.y + 10)
+        else:
+            chat.open(parent.winfo_rootx(), parent.winfo_rooty(), parent)
+
     auto_edge, select_edge = _KeyEdge(), _KeyEdge()
     next_party_setting = 0.
     def combat_tick(visible):
         nonlocal next_party_setting
         if time.monotonic() >= next_party_setting:
+            next_party_setting = time.monotonic() + .5
             enabled = read_settings(settings_path(args.config))["auto_select_party"]
+            if hasattr(overlay, "set_theme"):
+                theme = selected_theme()
+                if overlay._theme is not theme:
+                    overlay.set_theme(theme)
             if enabled != flow.auto_select:
                 flow.auto_select = enabled
                 session.diagnostics.emit("auto_party_setting", enabled=enabled)
-            next_party_setting = time.monotonic() + .5
         toggle, cancel = auto_edge.hit(0x77), _pressed(0x1B)
+        if chat.opened.is_set():
+            session.auto.tick(visible=False)
+            return
         if inventory.handle_input(toggle, select_edge.hit(0x76), visible, cancel, _pressed(0x7B), _pressed(0x02)):
             return
         if visible and not session.auto.enabled:
@@ -276,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     f10_edge, f11_edge = _KeyEdge(), _KeyEdge()
 
     def _manual_recognize():
-        if inventory.login:
+        if inventory.login or chat.opened.is_set():
             return False
         hwnd = int(getattr(cap, "_hwnd", 0) or 0)
         if sys.platform != "win32" or not hwnd:
@@ -316,9 +341,9 @@ def main(argv: list[str] | None = None) -> int:
         def _layered_tick():
             nonlocal last_guide, last_menu, last_note
             combat_tick(overlay._is_visible and _is_target_active())
-            if f10_edge.hit(VK_F10):
+            if f10_edge.hit(VK_F10) and not chat.opened.is_set():
                 print(f"[v0.6] 手动推进到第{session.advance_act(1)}幕")
-            if f11_edge.hit(VK_F11):
+            if f11_edge.hit(VK_F11) and not chat.opened.is_set():
                 print(f"[v0.6] 手动回退到第{session.advance_act(-1)}幕")
             step = runtime.poll_step()
             # Repaint the same menu once when a background benchmark arrives.
@@ -346,6 +371,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             from pojun.overlay_settings import settings_path
             overlay = LayeredTheaterOverlay(
+                theme=selected_theme(),
                 overlay_settings_path=settings_path(args.config),
                 screen_w=screen_w,
                 screen_h=screen_h,
@@ -355,6 +381,7 @@ def main(argv: list[str] | None = None) -> int:
                 is_target_active=_is_target_active,
             )
             overlay.on_recognize = _manual_recognize
+            overlay.on_chat = open_chat
             overlay.on_combat_input = lambda: combat_tick(overlay._is_visible and _is_target_active())
             layered_ok = True
         except Exception as exc:
@@ -372,13 +399,14 @@ def main(argv: list[str] | None = None) -> int:
 
     overlay = MinimalTheaterOverlay(screen_w=screen_w, screen_h=screen_h, initial_uid=initial_uid, demo=False)
     overlay.on_recognize = _manual_recognize
+    overlay.on_chat = open_chat
 
     def _ui_tick() -> None:
         combat_tick(overlay.root.winfo_viewable() and ctypes.windll.user32.GetForegroundWindow()==getattr(cap,"_hwnd",0))
         # F9 is reserved exclusively for force-recognize in MinimalTheaterOverlay.
-        if f10_edge.hit(VK_F10):
+        if f10_edge.hit(VK_F10) and not chat.opened.is_set():
             print(f"[v0.6] 手动推进到第{session.advance_act(1)}幕")
-        if f11_edge.hit(VK_F11):
+        if f11_edge.hit(VK_F11) and not chat.opened.is_set():
             print(f"[v0.6] 手动回退到第{session.advance_act(-1)}幕")
 
         step = runtime.poll_step()

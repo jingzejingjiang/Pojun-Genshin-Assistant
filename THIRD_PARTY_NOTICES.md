@@ -39,3 +39,7 @@ The packaged Windows executable also includes the Python runtime, Python package
 - **Sudongzai (`neverclover/Sudongzai`) & MaaEnd (`MaaEnd/MaaEnd`)** (GNU AGPL-3.0): architectural inspiration only for sliding-window combat state stabilization, compact share-code timelines, and static aspect-ratio ONNX reshaping.
 - **FlavioForci/GenshinMapOverlay**: architectural inspiration for Alt-to-click translucent zero-injection overlay ergonomics.
 - **OpenCollectionReader (`Kwuasimoto/OpenCollectionReader`) & Inventory_Kamera (`rogerioth/Inventory_Kamera`)** (MIT): passive 1080p capture philosophy and GOOD JSON roster export compatibility.
+
+## Local dictation
+
+The Windows build includes [python-sounddevice](https://github.com/spatialaudio/python-sounddevice), [PortAudio](https://www.portaudio.com/), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and [CTranslate2](https://github.com/OpenNMT/CTranslate2). Their licenses and dependency notices remain with the bundled distributions. The [Whisper Small model](https://huggingface.co/Systran/faster-whisper-small) is an optional separate download. No weights are embedded in the executable.

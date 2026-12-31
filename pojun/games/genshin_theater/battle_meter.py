@@ -203,6 +203,8 @@ class BattleMeter:
         with self._lock:
             self._epoch += 1
             self._target_label = ""
+            self._location = self._discovery = None
+            self._label_epoch = 0
             self._target_seen = -float("inf")
             self._checked = self._sampled = self._hp_sampled = self._hp_committed = -float("inf")
             self._count_confirmed = self._clock_confirmed = -float("inf")
@@ -211,6 +213,8 @@ class BattleMeter:
             self._count = self._clock = self._hp = None
             self._stage = _StageCountdown()
             self._shield = _BossShield()
+            from .enemy_shield import ElementBreak
+            self._element_break = ElementBreak()
             self._element_sample = None
             self._tracker.reset()
             self._feedback = None
@@ -220,8 +224,21 @@ class BattleMeter:
         with self._lock:
             if label != self._target_label:
                 self._target_label = label
+                from .target_locator import TargetDiscovery
+                self._label_epoch += 1
+                self._location = None
+                self._discovery = TargetDiscovery() if label else None
                 self._target_seen = -float("inf")
             return bool(label and 0 <= now-self._target_seen < 1800)
+
+    def target_location(self, label, now):
+        with self._lock:
+            if label and label == self._target_label and self._location and 0 <= now-self._location[0] <= 550:
+                sample = self._location[1]
+                if sample.get("state") == "candidate":
+                    return {"state":"candidate"}
+                return dict(sample)
+            return {"state":"unknown"}
 
     def active(self, now_ms):
         with self._lock:
@@ -274,13 +291,14 @@ class BattleMeter:
                 result.pop("shield_state", None)
                 result.pop("shield_percent", None)
                 result.pop("element_bar", None)
+                result.pop("element_break", None)
             return result
 
     def _active(self, now):
         confirmed = max(self._count_confirmed, self._clock_confirmed, self._defense_confirmed)
         return not self._done and 0 <= now-confirmed <= _GATE_MS
 
-    def observe(self, frame, now_ms):
+    def observe(self, frame, now_ms, *, health_only=False):
         with self._lock:
             self._checked = max(now_ms, self._checked)
             # Confirm a newly observed objective promptly. Keep the slower cadence
@@ -288,7 +306,7 @@ class BattleMeter:
             first = (any(s and s[0] == self._sampled for s in (self._count, self._clock, self._stone))
                      and not self._active(now_ms))
             interval = _HEALTH_MS if first and not self._done else _INTERVAL_MS
-            if (frame is not None and now_ms == self._checked and now_ms-self._sampled >= interval
+            if (not health_only and frame is not None and now_ms == self._checked and now_ms-self._sampled >= interval
                     and (self._worker is None or not self._worker.is_alive())):
                 self._sampled = self._hp_sampled = now_ms
                 self._worker = threading.Thread(
@@ -369,12 +387,18 @@ class BattleMeter:
                            drop_pp=max(losses, default=None), compared_count=len(losses))
             if bars and bars[0].get("boss"):
                 metrics["boss_percent"] = bars[0]["percent"]
+                tracks = [row["track_id"] for row in rows if row.get("boss") and row.get("track_id") is not None]
+                if len(tracks) == 1:
+                    metrics["boss_track"] = tracks[0]
             metrics.update(self._shield.observe(rows, stamp))
             # An overhead secondary bar is independent of the boss meter.
             current = elemental_sample(rows, stamp)
             old = self._element_sample
             if current and old and current[:2] == old[:2] and 0 < stamp-old[2] <= _TARGET_MAX_AGE_MS:
                 metrics["element_bar"] = dict(element=current[1], percent=current[3], track=current[0])
+            cleared = self._element_break.observe(frame, rows, stamp, metrics.get("element_bar"))
+            if cleared is not None:
+                metrics["element_break"] = cleared
             self._element_sample = current
             self._feedback = (stamp, metrics) if visible_count is not None else None
         gap = round(stamp-previous[0]) if previous else None
@@ -388,6 +412,10 @@ class BattleMeter:
         start = time.monotonic()
         errors = []
         fields = self._read_health(frame, stamp, epoch, errors, False)
+        with self._lock:
+            label, generation = self._target_label, self._label_epoch
+            discovery = self._discovery
+            prompted = 0 <= stamp-self._target_seen < 1800
         stone = boss_clock = None
         try:
             raw = _progress(frame)
@@ -433,16 +461,29 @@ class BattleMeter:
                 self._stone = stamp,stone
             text = self._text(stamp)
             confirmed = self._active(stamp)
-            label = self._target_label
         if label and "boss_percent" in fields:
+            # Read the prompt before advancing the background reference. A
+            # target can spawn on the very frame which contains the first hint.
             try:
                 if _target_prompt(frame, label):
                     with self._lock:
-                        if epoch == self._epoch and self._target_label == label:
+                        if epoch == self._epoch and generation == self._label_epoch:
                             self._target_seen = stamp
+                            prompted = True
                             fields["target_prompt"] = label
             except Exception as exc:
                 errors.append("target_prompt:" + type(exc).__name__)
+            try:
+                from .target_locator import locate, confirm
+                result = locate(frame, label)
+                if result["state"] == "no_template" and discovery:
+                    result = discovery.observe(frame, stamp, prompted) or result
+                with self._lock:
+                    if epoch == self._epoch and generation == self._label_epoch:
+                        self._location = stamp, confirm(self._location, result, stamp)
+                        fields["special_target"] = dict(label=label, **self._location[1])
+            except Exception as exc:
+                errors.append("target_location:" + type(exc).__name__)
         if self._log:
             self._log.emit("battle_meter", message=text, active=confirmed, errors=errors,
                            monolith_percent=stone[0] if stone else None,monolith_target=stone[1] if stone else None,
